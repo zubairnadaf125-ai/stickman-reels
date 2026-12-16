@@ -11,7 +11,7 @@ Topic: $ARGUMENTS
 Follow the workflow in the repo's `CLAUDE.md` exactly. In short:
 
 ## Stage 1: Script (stop after this)
-1. If no topic was given, ask for one in one short line. Do not pick a topic yourself unless the user says to.
+1. **Ask about the topic first.** If no topic was given, suggest 4–5 catchy reel topics (facts, funny daily-life stories, motivation; each with a one-line hook) and ask the user to choose one, or give their own. Wait for their answer. Never pick a topic yourself.
 2. Write the script **only on that topic**: Hindi in Devanagari, no numbering, flowing like a story, 50–90 seconds when spoken.
    It should open with a hook line and end with a comment question. For a fact topic, use only facts you are sure are true.
 3. Save it to `scripts/<topic-slug>.md`, show it in chat, and give delivery tips (where to pause, the energy in each part).
