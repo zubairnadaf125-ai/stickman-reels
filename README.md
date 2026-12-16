@@ -9,6 +9,8 @@
 | Shahad kabhi kharab nahi hota | [scripts/shahad-kabhi-kharab-nahi-hota.md](scripts/shahad-kabhi-kharab-nahi-hota.md) | आवाज़ का इंतज़ार |
 
 ## तरीका
+इस रिपॉज़िटरी के साथ Claude Code सेशन में लिखें: `/reel <टॉपिक>`
+
 1. टॉपिक → स्क्रिप्ट (`scripts/`)
 2. वॉइस-ओवर (ElevenLabs, Bunty) → `reels/<slug>/voice.mp3`
 3. `engine/` से 9:16 रील, Hinglish कैप्शन, SFX और म्यूज़िक
