@@ -14,6 +14,13 @@ Follow the workflow in the repo's `CLAUDE.md` exactly. In short:
 Every reel is a **fact video**: one surprising, true fact (science, animals, the human body, history, food, space, everyday things).
 Topic suggestions are fact topics. Use only well-established facts. See "कंटेंट का दायरा" in `CLAUDE.md`.
 
+## Graphics standard v2 (every new reel)
+Every new reel must look better than "Subah Ki Jung" (v1). It needs: mood-based color grading, 3-layer parallax depth,
+lighting (gradient skies, glow, light rays, shadows), particles, a grain and vignette overlay, real transitions (whip-pan,
+zoom-through, wipe, match-cut), characters with idle breathing, blinks and eased motion, kinetic typography with 3D shadows,
+and constant camera motion with a new shot every 2–4 s. Show real historical people as plain stick figures or silhouettes.
+Never show hate symbols (e.g. the swastika), and never glorify dictators or atrocities. Full list: "ग्राफ़िक्स स्टैंडर्ड v2" in `CLAUDE.md`.
+
 ## Stage 1: Script (stop after this)
 1. **Ask about the topic first.** If no topic was given, suggest 4–5 fact topics (each with a one-line hook) and ask the user to choose one, or give their own. Wait for their answer. Never pick a topic yourself.
 2. Write the script **only on that topic**: Hindi in Devanagari, no numbering, flowing like a story, 50–90 seconds when spoken.
