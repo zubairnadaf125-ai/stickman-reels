@@ -6,7 +6,7 @@
 | रील | स्क्रिप्ट | फ़ाइल |
 |---|---|---|
 | Subah Ki Jung | [scripts/subah-ki-jung.md](scripts/subah-ki-jung.md) | [reels/subah-ki-jung/subah-ki-jung-reel.mp4](reels/subah-ki-jung/subah-ki-jung-reel.mp4) |
-| Hitler painter banna chahta tha | [scripts/hitler-painter-banna-chahta-tha.md](scripts/hitler-painter-banna-chahta-tha.md) | आवाज़ का इंतज़ार |
+| Hitler painter banna chahta tha | [scripts/hitler-painter-banna-chahta-tha.md](scripts/hitler-painter-banna-chahta-tha.md) | [reels/hitler/hitler-reel.mp4](reels/hitler/hitler-reel.mp4) |
 | Shahad kabhi kharab nahi hota | [scripts/shahad-kabhi-kharab-nahi-hota.md](scripts/shahad-kabhi-kharab-nahi-hota.md) | आवाज़ का इंतज़ार |
 
 ## तरीका
