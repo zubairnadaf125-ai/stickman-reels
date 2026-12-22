@@ -48,6 +48,7 @@ function route(force) {
 function show(v, title) {
   if (S.view === 'home') S.homeY = scrollY;
   if (S.view === 'lab') closeLab();
+  if ($('#own').open) $('#own').close();
   S.job++; S.busy = false; S.stage.stopDrill(); $('#toast').classList.remove('on');
   for (const id of ['home', 'phone', 'lab', 'saved']) $('#' + id).hidden = id !== v;
   S.view = v; document.title = title ? title + ' | Zubair Sensi' : 'Zubair Sensi';
@@ -490,5 +491,13 @@ async function start() {
     console.error(e); $('#load').textContent = 'Phone list nahi khuli. Internet dekho aur app dobara kholo.'; document.body.classList.add('stuck');
   }
 }
+/** Back button of the Android app. false = nothing left to go back to, the app may close. */
+window.zsBack = () => {
+  if ($('#own').open) { $('#own').close(); return true; }
+  if (!S.view) return false;
+  if (S.view === 'home') { if (!q.value) return false; q.value = ''; find(); return true; }
+  if (history.length > 1) history.back(); else go('#/home');
+  return true;
+};
 window.zs = S;
 start();

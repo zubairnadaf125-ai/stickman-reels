@@ -11,7 +11,7 @@ export class Stage {
     this.el = r.domElement; this.el.className = 'gl'; this.el.setAttribute('aria-hidden', 'true');
     this.env = studio(r);
     this.range = new Range(this.env);
-    this.view = this.range; this.dpr = Math.min(devicePixelRatio || 1, 2); this.slow = 0; this.tasks = [];
+    this.view = this.range; this.dpr = Math.min(devicePixelRatio || 1, 2); this.slow = 0; this.tasks = []; this.tweens = 0;
     this.ro = new ResizeObserver(() => this.size());
     this.io = new IntersectionObserver(e => { this.seen = e[e.length - 1].isIntersecting; this.kick(); });
     this.io.observe(this.el);
@@ -34,31 +34,33 @@ export class Stage {
     if (w === this.w && h === this.h && this.dpr === this.was) return;
     this.w = w; this.h = h; this.was = this.dpr; this.r.setPixelRatio(this.dpr); this.r.setSize(w, h, false); this.aim(); this.draw(0); this.kick();
   }
-  /** Starts the loop when there is something to see. */
-  kick() { if (!this.id && this.seen !== false && !document.hidden && !this.lost) { this.last = performance.now(); this.id = requestAnimationFrame(this.loop); } }
+  get visible() { return this.seen !== false && !document.hidden && !this.lost && !!this.box; }
+  /** Starts the loop when there is something to see, or something that must finish (the scan goes on while the player scrolls down). */
+  kick() { if (!this.id && (this.visible || this.tweens)) { this.last = performance.now(); this.id = requestAnimationFrame(this.loop); } }
   loop(ms) {
     this.id = 0;
-    if (this.seen === false || document.hidden || this.lost || !this.box) return;
-    const raw = (ms - this.last) / 1000, dt = clamp(raw, 0, 0.05); this.last = ms;
+    if (!this.visible && !this.tweens) return;
+    const raw = (ms - this.last) / 1000, dt = clamp(raw, 0, 0.05); this.last = ms; this.id = requestAnimationFrame(this.loop);
+    if (!this.visible) return this.step(dt);
     // weak phones: fewer pixels instead of fewer frames
     if (raw > 0.03) this.slow++; else this.slow = Math.max(0, this.slow - 0.5);
     if (this.slow > 28 && this.dpr > 1) { this.dpr = Math.max(1, this.dpr * 0.75); this.slow = 0; this.size(); }
     this.draw(dt);
-    this.id = requestAnimationFrame(this.loop);
   }
+  step(dt) { for (const f of [...this.tasks]) f(dt); }
   draw(dt) {
     if (!this.w) return;
-    for (const f of [...this.tasks]) f(dt);
+    this.step(dt);
     this.view.update(dt, this.w / this.h, this.h * this.dpr);
     this.after?.();
     this.r.render(this.view.scene, this.view.cam);
   }
   /** Runs fn(k) with k going from 0 to 1 over so many seconds, in step with the picture. */
   tween(sec, fn) {
-    let t = 0, stop;
+    let t = 0, stop; this.tweens++;
     const p = new Promise(done => {
       const step = dt => { t += dt; const k = clamp(t / sec); fn(k, t); if (k >= 1) stop(); };
-      stop = () => { this.tasks = this.tasks.filter(x => x !== step); done(); };
+      stop = () => { if (!this.tasks.includes(step)) return; this.tasks = this.tasks.filter(x => x !== step); this.tweens--; done(); };
       this.tasks.push(step);
     });
     p.stop = stop; this.kick();

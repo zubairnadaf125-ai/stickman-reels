@@ -23,6 +23,7 @@ export async function shareCard(p, tuning, set, fire, shot) {
   const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d'), M = 64;
   const text = (t, x, y, font, color, align = 'left') => { g.font = font; g.fillStyle = color; g.textAlign = align; g.fillText(t, x, y); };
+  const box = (x, y, w, h, r, color) => { g.fillStyle = color; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
   const fit = (t, x, y, size, min, width, color) => { let s = size; do { g.font = `600 ${s}px Teko`; s -= 2; } while (g.measureText(t).width > width && s > min); g.fillStyle = color; g.textAlign = 'left'; g.fillText(t, x, y); return s; };
   const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#3a0f0e'); bg.addColorStop(0.42, '#250a0c'); bg.addColorStop(1, '#16060a'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
   const sun = g.createRadialGradient(W * 0.76, 330, 20, W * 0.76, 330, 520); sun.addColorStop(0, 'rgba(255,106,38,.75)'); sun.addColorStop(0.45, 'rgba(255,90,31,.24)'); sun.addColorStop(1, 'rgba(255,90,31,0)'); g.fillStyle = sun; g.fillRect(0, 0, W, 900);
@@ -37,14 +38,12 @@ export async function shareCard(p, tuning, set, fire, shot) {
   const facts = [inch(p) && inch(p) + ' inch', p.h && p.h + ' Hz', (p.c || '').replace('MediaTek ', '')].filter(Boolean);
   text(facts.slice(0, 2).join(', '), M, y - size * 0.86 + 58, '400 36px Mukta', '#dcae99'); if (facts[2]) text(facts[2], M, y - size * 0.86 + 104, '400 36px Mukta', '#dcae99');
   // panel with the six numbers
-  const top = 592, ph = 594; g.fillStyle = '#2b0d10'; g.beginPath(); g.roundRect(M - 20, top, W - 2 * M + 40, ph, 28); g.fill();
+  const top = 592; box(M - 20, top, W - 2 * M + 40, 594, 28, '#2b0d10');
   text(tuning.name, M + 20, top + 80, '600 70px Teko', '#ff8a3d'); text(tuning.what, W - M - 20, top + 74, '400 32px Mukta', '#dcae99', 'right');
   SLIDERS.forEach((s, i) => {
     const cw = (W - 2 * M - 40 - 52) / 2, x = M + 20 + (i % 2) * (cw + 52), yy = top + 206 + Math.floor(i / 2) * 158;
     text(s.name, x, yy, '600 38px Mukta', '#fff1e4'); text(String(set[s.id]), x + cw, yy + 4, '600 108px Teko', '#fff1e4', 'right');
-    g.fillStyle = '#14060a'; g.beginPath(); g.roundRect(x, yy + 28, cw, 18, 9); g.fill();
-    g.fillStyle = '#ff5a1f'; g.beginPath(); g.roundRect(x, yy + 28, Math.max(18, cw * set[s.id] / MAX), 18, 9); g.fill();
-    g.fillStyle = '#fff1e4'; g.beginPath(); g.roundRect(x + cw * set[s.id] / MAX - 8, yy + 20, 16, 34, 6); g.fill();
+    box(x, yy + 28, cw, 18, 9, '#14060a'); box(x, yy + 28, Math.max(18, cw * set[s.id] / MAX), 18, 9, '#ff5a1f'); box(x + cw * set[s.id] / MAX - 8, yy + 20, 16, 34, 6, '#fff1e4');
   });
   text(`Fire button ${fire}%, DPI default, Aim Precision Default`, W / 2, 1252, '600 36px Mukta', '#fff1e4', 'center');
   text('Unofficial fan app. Phone ki detail se calculate kiya gaya.', W / 2, 1306, '400 30px Mukta', '#dcae99', 'center');

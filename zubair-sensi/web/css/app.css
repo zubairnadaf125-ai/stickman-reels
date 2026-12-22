@@ -259,12 +259,12 @@ dl.table > div { display: flex; justify-content: space-between; gap: 18px; paddi
 .sheet fieldset { border: 0; padding: 0; margin: 0; }
 .sheet legend, .sheet label > span { display: block; font-weight: 600; margin-bottom: 6px; padding: 0; }
 .sheet label input { width: 100%; height: 52px; border-radius: 12px; border: 1.5px solid #8a4b38; background: var(--deep); padding: 0 14px; font-size: 17px; }
+.sheet .chip { position: relative; padding: 0; background: none; border: 0; }
+.sheet .chip > span { margin: 0; min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--panel2); display: flex; align-items: center; gap: 5px; }
 .sheet .chip small { font-weight: 400; }
 .chip input { position: absolute; opacity: 0; pointer-events: none; }
-.chip:has(input:checked) { background: var(--ink); color: #2b0d10; }
-.chip:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
-.sheet .chip { display: inline-flex; align-items: center; position: relative; }
-.sheet .chip > span { margin: 0; }
+.chip input:checked + span { background: var(--ink); color: #2b0d10; }
+.chip input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
 
 /* flat pictures without WebGL */
 .flat svg { width: 100%; height: 100%; display: block; }
@@ -277,8 +277,22 @@ dl.table > div { display: flex; justify-content: space-between; gap: 18px; paddi
 @keyframes pulse { to { filter: brightness(1.5); } }
 .noscript { padding: 24px; }
 
-/* ---------- wide screens */
-@media (min-width: 900px) {
+/* ---------- very narrow phones */
+@media (max-width: 350px) {
+  :root { --pad: 14px; }
+  .head-row h2 { font-size: 25px; }
+  .set { column-gap: 16px; padding: 2px 12px 4px; }
+  .slider b { font-size: 15px; }
+  .slider small { font-size: 12.5px; }
+  .slider output { font-size: 40px; }
+  .bar.done .btn { padding: 4px 6px 0; gap: 6px; font-size: 22px; }
+  .bar.done .btn.hot { font-size: 22px; }
+  .bar.done .ic { width: 18px; }
+  .stamp { font-size: 44px; }
+}
+
+/* ---------- wide screens, and phones held sideways */
+@media (min-width: 900px), (min-width: 640px) and (max-height: 520px) {
   :root { --pad: 32px; }
   .hero { height: 420px; }
   .home .stage { border-radius: 0 0 22px 22px; }
@@ -305,6 +319,25 @@ dl.table > div { display: flex; justify-content: space-between; gap: 18px; paddi
   .lab-top, .dots { left: 28px; right: 28px; }
   .lab-top { top: 26px; }
   .sheet { margin: auto; border-radius: 20px; }
+}
+@media (min-width: 640px) and (max-height: 520px) {
+  :root { --pad: 20px; }
+  .hero { height: calc(100vh - 146px); min-height: 190px; }
+  .hero-text { bottom: 16px; }
+  .hero-text h1 { font-size: 46px; }
+  .rest { padding-left: 24px; }
+  .phone { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 22px; padding-top: 10px; }
+  .phone-side { top: 71px; display: flex; flex-direction: column; }
+  .screen { height: calc(100vh - 151px); min-height: 180px; }
+  .credit { order: 3; }
+  .bar { padding-top: 10px; }
+  .set { column-gap: 22px; padding: 2px 16px 4px; }
+  .slider b { font-size: 16px; }
+  .slider output { font-size: 46px; }
+  .stamp { font-size: 46px; }
+  .sheets { grid-template-columns: minmax(0, 1fr); }
+  .lab-box { height: calc(100vh - 61px); margin: 0 calc(var(--pad) * -1); }
+  .lab-box .stage { border-radius: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }

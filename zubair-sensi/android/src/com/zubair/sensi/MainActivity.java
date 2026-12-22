@@ -11,6 +11,7 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.webkit.RenderProcessGoneDetail;
+import android.webkit.ValueCallback;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -28,6 +29,7 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String START = "https://" + HOST + "/index.html";
     private WebView web;
+    private boolean asking;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -75,9 +77,18 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** The page decides: close a dialog, go one page back, or (answer false) leave the app. No answer from a stuck page: the second press leaves. */
     @Override
     public void onBackPressed() {
-        if (web != null && web.canGoBack()) web.goBack(); else super.onBackPressed();
+        if (web == null || asking) { finish(); return; }
+        asking = true;
+        web.evaluateJavascript("window.zsBack ? zsBack() : false", new ValueCallback<String>() {
+            @Override
+            public void onReceiveValue(String handled) {
+                asking = false;
+                if (!"true".equals(handled)) finish();
+            }
+        });
     }
     @Override
     protected void onPause() { super.onPause(); if (web != null) web.onPause(); }

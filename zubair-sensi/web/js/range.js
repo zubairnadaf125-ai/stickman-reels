@@ -46,14 +46,15 @@ export class Range {
       for (const [k, c] of [[0, '#12050a'], [0.3, '#260a0c'], [0.52, '#5a180e'], [0.66, '#b83a14'], [0.735, '#ff7a35'], [0.755, '#d9501f'], [0.78, '#4a140d'], [1, '#1a0708']]) l.addColorStop(k, c);
       g.fillStyle = l; g.fillRect(0, 0, w, h);
     });
-    const back = new THREE.Mesh(new THREE.PlaneGeometry(130, 60), new THREE.MeshBasicMaterial({ map: sky, fog: false })); back.position.set(0, 15.2, -52);
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(300, 60), new THREE.MeshBasicMaterial({ map: sky, fog: false })); back.position.set(0, 15.2, -52);
     const sun = glowSprite(0xff8a45, 34, 0.75); sun.position.set(2, 3.6, -50);
     this.scene.add(back, sun);
     // three rows of huts and towers, the far ones closer to the colour of the sky
     const row = (z, color, seed, hi) => {
       let d = 'M-40 -1', x = -40, r = seed; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
       while (x < 40) { const w = 1.4 + rnd() * 3.4, h = hi * (0.35 + rnd() * 0.65), tower = rnd() > 0.72; d += `L${x} ${h * 0.5}` + (tower ? `L${x + w * 0.3} ${h * 0.5}L${x + w * 0.3} ${h * 1.5}L${x + w * 0.62} ${h * 1.5}L${x + w * 0.62} ${h * 0.6}` : `L${x + w * 0.5} ${h * 0.72}`) + `L${x + w} ${h * 0.5}`; x += w; }
-      const m = new THREE.Mesh(new THREE.ShapeGeometry(toPath(d + 'L40 -1Z')), new THREE.MeshBasicMaterial({ color, fog: false })); m.position.z = z; this.scene.add(m);
+      const shape = new THREE.ShapeGeometry(toPath(d + 'L40 -1Z')), mat = new THREE.MeshBasicMaterial({ color, fog: false });
+      for (const x of [-80, 0, 80]) { const m = new THREE.Mesh(shape, mat); m.position.set(x, 0, z); this.scene.add(m); }   // the outer two only show on very wide screens
     };
     row(-46, 0x8a2a12, 77, 2.6); row(-38, 0x571a10, 4242, 2.5); row(-29, 0x320f0c, 919, 2);
   }
@@ -68,7 +69,7 @@ export class Range {
     });
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(1, 6);
     const f = new THREE.Mesh(new THREE.PlaneGeometry(9, 60), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.72, metalness: 0.1, envMapIntensity: 0.5 })); f.rotation.x = -Math.PI / 2; f.position.z = -20;
-    const far = new THREE.Mesh(new THREE.PlaneGeometry(130, 60), new THREE.MeshBasicMaterial({ color: 0x1d0909 })); far.rotation.x = -Math.PI / 2; far.position.set(0, -0.02, -22);
+    const far = new THREE.Mesh(new THREE.PlaneGeometry(300, 60), new THREE.MeshBasicMaterial({ color: 0x1d0909 })); far.rotation.x = -Math.PI / 2; far.position.set(0, -0.02, -22);
     this.scene.add(f, far);
     const n = 13, posts = new THREE.InstancedMesh(new THREE.BoxGeometry(0.09, 0.62, 0.09), new THREE.MeshStandardMaterial({ color: 0x3a1512, roughness: 0.6 }), n * 2);
     const lamps = new THREE.InstancedMesh(new THREE.BoxGeometry(0.13, 0.12, 0.13), new THREE.MeshBasicMaterial({ color: 0xffa35c }), n * 2);

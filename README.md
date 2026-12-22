@@ -18,6 +18,9 @@
 
 पूरी जानकारी और setup: [CLAUDE.md](CLAUDE.md)
 
+## App
+[zubair-sensi/](zubair-sensi/): Free Fire की headshot sensitivity बनाने वाला Android ऐप।
+
 ## Credits
 Music: "Sneaky Snitch" & "Morning" by Kevin MacLeod (incompetech.com), CC BY 4.0.
 Fonts, SFX and the music library come from [stickman-video-director](https://github.com/kaomei/stickman-video-director) (MIT; asset licenses inside).
