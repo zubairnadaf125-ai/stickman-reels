@@ -19,14 +19,11 @@ export const SLIDERS = [
   { id: 'free', name: 'Free Look', use: 'Sirf dekhna' },
 ];
 
-// The player sees one kind of set, "Headshot". Every refresh moves to the next mix below. Numbers are percent of the phone's own base.
-const ONE = { name: 'Headshot', what: 'Halka sa drag, seedha head.' };
+// The two kinds of set. The same phone, RAM and kind always give the same numbers, however often the player refreshes.
+// Numbers are percent of the phone's own base.
 export const TUNINGS = [
-  { id: 'light', ...ONE, d: {} },
-  { id: 'lock', ...ONE, d: { general: -2.2, red: -4.2, x2: -3, x4: -2.4, sniper: -2 } },
-  { id: 'tap', ...ONE, d: { general: 1.6, red: 1.4, x2: -1, x4: -1, sniper: 4 } },
-  { id: 'spray', ...ONE, d: { general: -1.4, red: 1.9, x2: 1.8, x4: 1, sniper: 0 } },
-  { id: 'long', ...ONE, d: { general: -1, red: -1.6, x2: 2.6, x4: 4.2, sniper: 6 } },
+  { id: 'head', name: 'Only Headshot', what: 'Halka sa drag, seedha head.', d: {} },
+  { id: 'long', name: 'Long Range Headshot', what: 'Door ke dushman, chhota head.', d: { general: -1, red: -1.6, x2: 2.6, x4: 4.2, sniper: 6 } },
 ];
 
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -65,17 +62,16 @@ export const pickRam = p => p.m && p.m.length ? p.m[Math.floor((p.m.length - 1) 
 
 /**
  * Looks at everything about the phone that changes how the aim moves.
- * live = what was measured on the phone in hand: { hz, touch, ram, saver, hot }
+ * Only fixed facts count. Nothing measured live may go in here, or the numbers would change from one refresh to the next.
  */
-export function analyse(p, { ram = null, live = null } = {}) {
-  const L = live || {};
+export function analyse(p, { ram = null } = {}) {
   const size = clamp(p.s || 6.6, 4, 12);
   const scr = screenSize(p);
   const ppi = p.p || Math.round(Math.hypot(scr.px, scr.py) / size);
-  const hz = clamp(L.hz || p.h || 60, 30, 240);
-  const touch = clamp(L.touch || touchRate({ ...p, h: L.hz || p.h }), 60, 1000);
+  const hz = clamp(p.h || 60, 30, 240);
+  const touch = clamp(touchRate(p), 60, 1000);
   const chip = chipScore(p.v);
-  const gb = L.ram || ram || pickRam(p) || 4;
+  const gb = ram || pickRam(p) || 4;
 
   const f = [];
   const add = (id, label, value, points, why, guess) =>
@@ -90,18 +86,16 @@ export function analyse(p, { ram = null, live = null } = {}) {
     `Ungli 1 mm chale to ${pxmm.toFixed(1)} pixel`, p.rq);
   add('hz', 'Refresh rate', `${Math.round(hz)} Hz`,
     clamp(-5.2 * log2(hz / 90), -5, 6),
-    `Har ${(1000 / hz).toFixed(1)} ms me nayi tasveer`, !L.hz && p.hq);
+    `Har ${(1000 / hz).toFixed(1)} ms me nayi tasveer`, p.hq);
   add('touch', 'Touch response', `${Math.round(touch)} Hz`,
     clamp(-3.2 * log2(touch / 180), -5, 5),
-    `Ungli har ${(1000 / touch).toFixed(1)} ms me padhi jaati hai`, !L.touch && !p.tr);
+    `Ungli har ${(1000 / touch).toFixed(1)} ms me padhi jaati hai`, !p.tr);
   add('chip', 'Chip speed', `${chip}/100`,
     -0.16 * (chip - 55),
     chip < 38 ? 'Fight me frame girte hain, aim bhaari lagti hai' : chip > 78 ? 'Frame nahi girte, aim tez chalti hai' : 'Game theek chalta hai');
   add('ram', 'RAM', `${gb} GB`,
     gb <= 2 ? 2.5 : gb <= 3 ? 1.5 : gb <= 4 ? 0.6 : gb >= 12 ? -1 : gb >= 8 ? -0.5 : 0,
     gb <= 3 ? 'Baaki apps band karke khelo' : gb >= 8 ? 'Game ke liye bahut hai' : 'Game ke liye theek hai');
-  if (L.saver) add('saver', 'Battery saver', 'On hai', 3, 'Isse phone dheema chalta hai, band kar do');
-  if (L.hot) add('heat', 'Garmi', `${Math.round(L.hot)} \u00b0C`, 2, 'Phone garam hai, frame gir sakte hain');
 
   const total = f.reduce((s, x) => s + x.points, 0);
   // fast screen + fast touch + fast chip = the aim flies past the head sooner
@@ -126,27 +120,17 @@ function shape(general, quick) {
   };
 }
 
-// How strongly the player's own correction moves each slider.
-const SHARE = { general: 0.6, red: 1, x2: 0.85, x4: 0.7, sniper: 0.35, free: 0 };
-
-/** Final whole numbers. off = the player's correction in points (from the buttons and from the drag test). */
-export function build(an, tuning, off = 0) {
+/** Final whole numbers. */
+export function build(an, tuning) {
   const t = TUNINGS.find(x => x.id === tuning) || TUNINGS[0];
   const out = {};
   for (const { id } of SLIDERS)
-    out[id] = Math.round(clamp(an.base[id] * (1 + (t.d[id] || 0) / 100) + off * SHARE[id], 1, MAX));
+    out[id] = Math.round(clamp(an.base[id] * (1 + (t.d[id] || 0) / 100), 1, MAX));
   // a stronger scope never gets a higher number than a weaker one
   out.red = Math.min(out.red, out.general - (out.general > 20 ? 2 : 0));
   out.x2 = Math.min(out.x2, out.red - 4);
   out.x4 = Math.min(out.x4, out.x2 - 4);
   for (const { id } of SLIDERS) out[id] = clamp(out[id], 1, MAX);
-  return out;
-}
-
-/** A saved set opens with the numbers it was saved with and is tuned on from there, even if a newer app would start elsewhere. */
-export function resume(an, tuning, off, old) {
-  const now = build(an, tuning, off), then = build(an, tuning, old.off), out = {};
-  for (const { id } of SLIDERS) out[id] = clamp(old.set[id] + now[id] - then[id], 1, MAX);
   return out;
 }
 
@@ -172,24 +156,4 @@ export const verdict = y => y > HEAD.high ? 'over' : y < HEAD.low ? 'under' : 'h
 export function dragWindow(an, set, scope = 'red') {
   const k = landing(an, set, 1, scope);
   return { from: HEAD.low / k, to: HEAD.high / k, best: 1 / k };
-}
-
-// ------------------------------------------------------------------ learning from the player
-
-export const FRESH = { off: 0, step: 6, last: 0, taps: 0, ok: false, drag: null };
-
-/** "Head ke upar gaya" / "Chest pe ruk gaya". Steps get smaller each time the direction flips. */
-export function nudge(st, what) {
-  const s = { ...FRESH, ...st };
-  if (what === 'ok') return { ...s, ok: true };
-  const dir = what === 'over' ? -1 : 1;
-  if (s.last && s.last !== dir) s.step = Math.max(2, Math.round(s.step / 2));
-  return { ...s, off: clamp(s.off + dir * s.step, -40, 30), last: dir, taps: s.taps + 1, ok: false };
-}
-
-/** The player's own light drag in mm gives the correction: long drags need lower numbers, short ones higher. */
-export function fromDrag(st, drags) {
-  const d = [...drags].sort((a, b) => a - b), mid = d[d.length >> 1];
-  const k = Math.sqrt(LIGHT_DRAG / clamp(mid, 3, 40));
-  return { ...FRESH, ...st, off: Math.round(clamp(BASE.red * (k - 1), -14, 12)), step: 4, last: 0, drag: Math.round(mid * 10) / 10, ok: false };
 }

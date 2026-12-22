@@ -12,14 +12,12 @@ Sensi X Esports works out headshot sensitivity values for your own phone. Type t
 • 8,100+ phones: screen, chip, RAM, battery, camera and more, with a 3D model
 • Six values: General, Red Dot, 2x, 4x, Sniper and Free Look
 • Always on default DPI, nothing to change on your phone
-• One button, one kind of set: headshot only
-• Refresh analyses the phone again and makes the next set
-• Drag Lab measures your own drag and fits the numbers to your hand
-• "Went over the head" and "stopped at the chest" buttons fine-tune the set
+• Two choices: Only Headshot and Long Range Headshot
+• Same phone, same numbers: refreshing never changes them
 • Save sets, copy them or share them as a picture
 • No account and no ads
 
-The numbers are a calculated starting point. Every hand is different, so play a few matches and fine-tune. No setting can guarantee headshots.
+The numbers are a calculated starting point. Every hand is different, so try them in training first. No setting can guarantee headshots.
 
 Sensi X Esports does not change any game file and does not play for you. It is an unofficial app for Free Fire players and is not made, approved or sponsored by Garena. Free Fire is a trademark of its owner.
 

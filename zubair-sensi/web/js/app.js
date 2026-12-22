@@ -2,15 +2,14 @@
 import { $, $$, h, fill, icon, mini, toast, count, calm } from './dom.js';
 import { store } from './store.js';
 import { buildIndex, byName, search } from './search.js';
-import { SLIDERS, TUNINGS, MAX, FRESH, analyse, build, resume, landing, dragWindow, nudge, toHundred, fireButton, signed, BASE } from './engine.js';
+import { SLIDERS, TUNINGS, MAX, analyse, build, landing, dragWindow, toHundred, fireButton, signed, BASE } from './engine.js';
 import { brief, sheet, when, inch } from './fmt.js';
 import { native, facts, whoAmI, measureHz, buzz } from './device.js';
 import { photo, pictures } from './photo.js';
 import { shareText, shareCard } from './share.js';
 import { sound } from './sound.js';
-import { openLab, closeLab } from './lab.js';
 
-const S = { phones: [], index: null, stage: null, mine: null, view: '', p: null, an: null, set: null, ti: 0, st: { ...FRESH }, ram: null, pin: null, live: {}, job: 0, homeY: 0, hundred: store.get('hundred', false) };
+const S = { phones: [], index: null, stage: null, mine: null, view: '', p: null, an: null, set: null, ti: 0, ram: null, pin: null, ownRam: null, job: 0, homeY: 0, hundred: store.get('hundred', false) };
 const BRANDS = ['Redmi', 'realme', 'vivo', 'OPPO', 'Samsung', 'POCO', 'Infinix', 'TECNO', 'iQOO', 'Motorola', 'OnePlus', 'iPhone', 'Nothing', 'Lava', 'itel'];
 const BYTES = 3.6e6;                                  // size of the phone list, for the loading line
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -25,19 +24,20 @@ const key = p => (p.own ? '~' : '') + p.n;
 const byKey = k => k[0] === '~' ? store.get('own', []).find(p => p.n === k.slice(1)) : byName(S.phones, k);
 const link = p => '#/phone=' + encodeURIComponent(key(p));          // the slash keeps the browser from jumping to an element of that name
 function memory(p, v) {
-  const all = store.get('tune', {}), k = key(p);
+  const all = store.get('sets', {}), k = key(p);
   if (!v) return all[k] || {};
   delete all[k]; all[k] = v;
   for (const old of Object.keys(all).slice(0, -40)) delete all[old];
-  store.set('tune', all);
+  store.set('sets', all);
 }
-const keep = () => memory(S.p, { ti: S.ti, st: S.st, ram: S.ram, made: !!S.set, pin: S.pin });
+const keep = () => memory(S.p, { ti: S.ti, ram: S.ram, made: !!S.set, pin: S.pin });
 /** The six numbers for what is chosen now. S.pin is the saved set the page was opened from, until another style or RAM is chosen. */
 function numbers() {
   const id = TUNINGS[S.ti].id;
   if (S.pin && (S.pin.ti !== S.ti || S.pin.ram !== S.ram)) S.pin = null;
-  return S.pin ? resume(S.an, id, S.st.off, S.pin) : build(S.an, id, S.st.off);
+  return S.pin ? S.pin.set : build(S.an, id);
 }
+const ramOf = p => S.ram || (isMine(p) && S.ownRam) || null;
 const isMine = p => !!S.mine && key(S.mine) === key(p);
 
 // ------------------------------------------------------------------ pages
@@ -47,16 +47,14 @@ function route(force) {
   const raw = (typeof force === 'string' ? force : location.hash).replace(/^#\/?/, ''), i = raw.indexOf('='), name = i < 0 ? raw : raw.slice(0, i);
   let arg = ''; try { arg = i < 0 ? '' : decodeURIComponent(raw.slice(i + 1)); } catch { /* broken link */ }
   if (name === 'phone') { const p = byKey(arg); if (p) return openPhone(p); }
-  if (name === 'lab') return showLab();
   if (name === 'saved') return showSaved();
   showHome();
 }
 function show(v, title) {
   if (S.view === 'home') S.homeY = scrollY;
-  if (S.view === 'lab') closeLab();
   if ($('#own').open) $('#own').close();
   S.job++; S.busy = false; S.stage.stopDrill(); $('#toast').classList.remove('on');
-  for (const id of ['home', 'phone', 'lab', 'saved']) $('#' + id).hidden = id !== v;
+  for (const id of ['home', 'phone', 'saved']) $('#' + id).hidden = id !== v;
   S.view = v; document.title = title ? title + ' | Sensi X Esports' : 'Sensi X Esports';
   scrollTo(0, v === 'home' ? S.homeY : 0);
 }
@@ -74,8 +72,7 @@ function paintRest() {
   const recent = [...new Set(store.get('recent', []).map(byKey).filter(Boolean))].slice(0, 4);
   fill($('#rest'),
     recent.length > 0 && h('section', null, h('h2', null, 'Pichhle phone'), h('div', { class: 'list' }, recent.map(p => row(p)))),
-    h('section', null, h('h2', null, 'Brand se chuno'), h('div', { class: 'brands' }, BRANDS.map(b => h('button', { type: 'button', onclick: () => { q.value = b; find(); $('#find').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' }); } }, b)))),
-    h('a', { class: 'lab-card', href: '#/lab' }, h('h2', { style: { margin: 0 } }, 'Drag Lab'), h('p', null, 'Apna halka drag naapo. Sensitivity tumhare haath ke hisaab se set ho jayegi.'), icon('aim', 40)));
+    h('section', null, h('h2', null, 'Brand se chuno'), h('div', { class: 'brands' }, BRANDS.map(b => h('button', { type: 'button', onclick: () => { q.value = b; find(); $('#find').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' }); } }, b)))));
 }
 
 const q = $('#q'), results = $('#results');
@@ -161,27 +158,28 @@ function openPhone(p) {
   if (again) return;
   show('phone', p.n);
   const m = memory(p);
-  Object.assign(S, { p, an: null, set: null, ti: m.ti || 0, st: { ...FRESH, ...m.st }, ram: m.ram && p.m?.includes(m.ram) ? m.ram : null, pin: m.pin || null, want: false, photo: null });
+  Object.assign(S, { p, an: null, set: null, ti: m.ti || 0, ram: m.ram && p.m?.includes(m.ram) ? m.ram : null, pin: m.pin || null, want: false, photo: null });
   store.set('recent', [key(p), ...store.get('recent', []).filter(k => k !== key(p))].slice(0, 6)); store.set('last', key(p));
 
   P.stage = h('div', { class: 'stage' }); P.photo = h('div', { class: 'photo', hidden: true }); P.credit = h('p', { class: 'credit' }); P.stamp = h('p', { class: 'stamp', 'aria-hidden': 'true' }, 'HEADSHOT');
   P.thumb = h('div', { class: 'thumb', hidden: true, 'aria-hidden': 'true' }, h('b'), h('span', null, 'Halka drag, 10 mm')); P.tabs = h('div', { class: 'tabs', role: 'group', 'aria-label': 'Picture' }); P.snap = h('button', { type: 'button', class: 'snap', hidden: true, 'aria-label': 'Asli photo dekho', onclick: () => tab('photo') });
   P.screen = h('div', { class: 'screen' }, P.stage, P.photo, P.snap, P.stamp, P.thumb, h('a', { class: 'round back', href: '#/home', 'aria-label': 'Wapas' }, icon('back')), P.tabs);
   P.bar = h('div', { class: 'bar' });
-  P.result = h('section', { class: 'result', hidden: true }); P.tune = h('section', { class: 'tune', hidden: true }); P.extra = h('section', { hidden: true });
+  P.result = h('section', { class: 'result', hidden: true }); P.extra = h('section', { hidden: true });
   P.facts = h('div', { class: 'table' }); P.about = h('p', { class: 'about' });
   P.ram = h('div', { class: 'chips ram' });
+  P.kind = h('div', { class: 'kind', role: 'radiogroup', 'aria-label': 'Kaunsi sensitivity chahiye' }, TUNINGS.map((t, i) => h('button', { type: 'button', role: 'radio', onclick: () => pick(i) }, t.name)));
   const line = [inch(p) && inch(p) + '\u2033', p.h && p.h + ' Hz', (p.c || '').replace('MediaTek ', ''), !p.own && when(p)?.replace(/^(\w{3})\w+/, '$1')].filter(Boolean).join(' · ');
   fill($('#phone'),
     h('div', { class: 'phone-side' }, P.screen, P.credit, P.bar),
     h('div', { class: 'body' },
-      h('section', { class: 'name' }, h('h1', null, p.n), h('p', null, line)),
-      P.result, P.tune,
+      h('section', { class: 'name' }, h('h1', null, p.n), h('p', null, line)), P.kind,
+      P.result,
       h('section', null, h('h2', { style: { 'margin-bottom': '12px' } }, 'Phone ka analysis'), p.m?.length > 1 && P.ram, P.facts, P.about),
       P.extra,
       h('section', null, h('h2', { style: { 'margin-bottom': '12px' } }, 'Phone ki poori detail'), h('div', { class: 'sheets' }, sheet(p).map(t => h('dl', { class: 'table' }, h('h3', null, t.title), t.rows.map(([a, b, guess]) => h('div', null, h('dt', null, a), h('dd', null, String(b), guess ? h('small', null, 'andaza') : null)))))),
         h('p', { class: 'about' }, p.own ? 'Ye detail tumne khud bhari hai.' : p.id ? ['Source: ', h('a', { href: `https://phonedb.net/index.php?m=device&id=${p.id}`, target: '_blank', rel: 'noopener noreferrer' }, 'PhoneDB'), (p.x ? ' aur phone ke spec pages' : '') + '. RAM aur storage ke options jagah ke hisaab se alag ho sakte hain.'] : 'Source: phone ke spec pages. Kuch baatein market ke hisaab se alag ho sakti hain.'))));
-  paintRam();
+  paintRam(); paintKind();
   S.stage.mount(P.stage); S.stage.showPhone(p); S.tab = 'phone'; paintTabs(); paintCredit();
   photo(p).then(r => { if (S.p !== p || !r) return; S.photo = r; fill(P.photo, r.img); r.img.alt = 'Photo: ' + p.n; const t = r.img.cloneNode(); t.alt = ''; fill(P.snap, t); paintTabs(); paintCredit(); });
   const made = m.made;
@@ -190,8 +188,8 @@ function openPhone(p) {
 
 function paintRam() {
   const p = S.p; if (!(p.m?.length > 1)) return;
-  const on = S.ram || S.live.ram || p.m[Math.floor((p.m.length - 1) / 2)];
-  fill(P.ram, h('span', null, 'RAM'), p.m.map(v => h('button', { type: 'button', class: 'chip', 'aria-pressed': v === on ? 'true' : 'false', onclick: () => { S.ram = v; keep(); paintRam(); if (!S.busy) { S.an = analyse(p, { ram: v, live: S.live }); paintFacts(S.an, 9); if (S.set) generate({ quiet: true }); } } }, v + ' GB')));
+  const on = ramOf(p) || p.m[Math.floor((p.m.length - 1) / 2)];
+  fill(P.ram, h('span', null, 'RAM'), p.m.map(v => h('button', { type: 'button', class: 'chip', 'aria-pressed': v === on ? 'true' : 'false', onclick: () => { S.ram = v; keep(); paintRam(); if (!S.busy) { S.an = analyse(p, { ram: v }); paintFacts(S.an, 9); if (S.set) generate({ quiet: true }); } } }, v + ' GB')));
 }
 
 function paintTabs() {
@@ -240,25 +238,24 @@ async function check({ again = false } = {}) {
   const job = ++S.job, p = S.p, mine = isMine(p), f = mine ? facts() : null;
   S.busy = true; S.an = null; S.again = again; S.k = 0;
   if (S.tab !== 'phone') tab('phone');
-  const live = {};
-  if (f) { if (f.ram) live.ram = f.ram; if (f.saver) live.saver = true; if (f.temp >= 41) live.hot = f.temp; }
-  if (mine && S.touch) live.touch = S.touch;
+  if (f?.ram) S.ownRam = f.ram;
   const speed = mine ? measureHz(again ? 800 : 1300) : null;
   P.result.classList.add('wait');
-  let an = analyse(p, { ram: S.ram, live });
+  const an = analyse(p, { ram: ramOf(p) });
   P.an = null; paintFacts(an, 0); paintBar();
-  const lines = an.factors.filter(x => x.id !== 'saver' && x.id !== 'heat').map(x => x.value).concat(p.c || []);
+  const lines = an.factors.map(x => x.value).concat(p.c || []);
   await S.stage.scan(calm() ? 0.4 : again ? 1.7 : 2.6, k => k >= 1 ? [] : lines.slice(0, Math.floor(k * (lines.length + 0.5))), k => {
     if (job !== S.job) return;
     S.k = k; paintProgress(); paintFacts(an, Math.floor(k * (an.factors.length + 0.6)));
   });
   if (job !== S.job) return false;
-  let tip = '';
+  // what is true only right now becomes advice, never a different number
+  let tip = [f?.saver && 'Battery saver on hai, phone dheema chalega. Band kar do.', f?.temp >= 41 && `Phone garam hai (${Math.round(f.temp)} \u00b0C), frame gir sakte hain.`].filter(Boolean).join(' ');
   if (speed) {
     const hz = await speed; if (job !== S.job) return false;
-    if (hz && (p.hq || hz > p.h)) live.hz = hz; else if (hz && hz < p.h - 15) tip = `Screen abhi ${hz} Hz par chal rahi hai. Phone ki Display settings me ${p.h} Hz on karo.`;
+    if (hz && !p.hq && hz < p.h - 15) tip += `${tip && ' '}Screen abhi ${hz} Hz par chal rahi hai. Phone ki Display settings me ${p.h} Hz on karo.`;
   }
-  S.live = live; S.busy = false; an = S.an = analyse(p, { ram: S.ram, live });
+  S.busy = false; S.an = an;
   paintFacts(an, 99);
   P.about.textContent = tip || (an.factors.some(x => x.guess) ? '"Andaza" wali cheez company nahi batati, isliye phone ke baaki parts se nikaali gayi hai.' : '');
   paintRam(); paintBar();
@@ -281,12 +278,19 @@ function paintProgress() {
 
 // ---- the numbers
 
+function paintKind() { $$('button', P.kind).forEach((b, i) => b.setAttribute('aria-checked', i === S.ti ? 'true' : 'false')); }
+function pick(i) {
+  if (i === S.ti) return;
+  S.ti = i; paintKind(); sound.tick(); buzz(8);
+  if (S.set && !S.busy) { S.set = null; generate({ quiet: true }); } else keep();
+}
+
 function generate({ quiet = false } = {}) {
   if (!S.an) { S.want = true; return; }
   const before = S.set;
   S.set = numbers(); S.want = false; keep();
   P.result.classList.remove('wait'); if (P.result.hidden) buildResult();
-  P.result.hidden = P.tune.hidden = P.extra.hidden = false;
+  P.result.hidden = P.extra.hidden = false;
   paintResult(before); paintBar();
   if (!quiet) { replay(true); if (scrollY > 40) scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); }
 }
@@ -304,23 +308,18 @@ function buildResult() {
   fill(P.result,
     h('div', { class: 'head-row' }, h('h2', null, 'Headshot sensitivity'), P.save), set, P.what,
     h('div', { class: 'switch' }, h('span', null, 'Game me slider 100 tak hi hai'), sw));
-  P.said = h('p', { role: 'status' });
-  fill(P.tune, h('h2', null, 'Game me khel kar batao'), P.said,
-    h('div', { class: 'three' }, [['over', 'Head ke upar gaya'], ['under', 'Chest par ruk gaya'], ['ok', 'Head par laga']].map(([id, t]) => h('button', { type: 'button', onclick: () => correct(id) }, t))),
-    h('a', { class: 'lab-card', href: '#/lab', style: { 'margin-top': '8px' } }, h('h3', null, 'Drag Lab me naapo'), h('p', null, 'Apna halka drag naap kar set ko apne haath ke hisaab se karo.'), icon('aim', 40)));
 }
 
 const games = () => { try { return native ? JSON.parse(native.games()) : []; } catch { return []; } };
 const shown = v => S.hundred ? toHundred(v) : v;
 function paintResult(before) {
   const T = TUNINGS[S.ti], w = dragWindow(S.an, S.set), fire = fireButton(S.an);
-  fill(P.what, h('p', null, T.what), h('p', null, `Set ${S.ti + 1} / ${TUNINGS.length}. Hisaab se ${w.from.toFixed(0)} se ${w.to.toFixed(0)} mm ka drag head par rukta hai.`));
+  fill(P.what, h('p', null, T.what), h('p', null, `Refresh karne par ye number nahi badalte. Hisaab se ${w.from.toFixed(0)} se ${w.to.toFixed(0)} mm ka drag head par rukta hai.`));
   for (const { id } of SLIDERS) {
     const x = P.sliders[id], v = shown(S.set[id]);
     count(x.o, v); x.tr.style.setProperty('--w', S.set[id] / MAX * 100 + '%');
     const was = before && before[id] !== S.set[id]; x.note.textContent = was ? 'pehle ' + shown(before[id]) : x.use; x.note.classList.toggle('was', !!was);
   }
-  P.said.textContent = S.st.ok ? 'Badhiya. Ye set isi phone ke liye yaad rahega.' : S.st.taps || S.st.drag ? `Tumhare haath ke hisaab se Red Dot ${signed(S.st.off)} kiya hai. 2-3 match aur khelo.` : '2-3 match khelo, fir batao aim kahan ruki. Numbers usi hisaab se badlenge.';
   const hz = S.p.h || 60;
   fill(P.extra, h('h2', { style: { 'margin-bottom': '12px' } }, 'Game me ye bhi rakho'), h('dl', { class: 'table' }, [
     ['DPI', 'Default, mat badlo'], ['Aim Precision', 'Default'], ['Fire button size', fire + '%'], ['Graphics', 'Smooth'], ['High FPS', S.an.chip >= 38 ? 'High ya Max' : 'Normal, taaki frame na gire'], hz > 60 && ['Phone ki refresh rate', `${hz} Hz`],
@@ -330,18 +329,10 @@ function paintResult(before) {
   paintSave();
 }
 
-function correct(what) {
-  const before = S.set; S.st = nudge(S.st, what); buzz(12); sound.tick();
-  S.set = numbers(); keep(); paintResult(before);
-  if (what === 'ok') return toast('Set yaad rahega. Dost ko bhi bhejo.', ['Share', share]);
-  const d = S.set.red - before.red;
-  toast(d ? `Red Dot ${shown(before.red)} se ${shown(S.set.red)} kar diya.` : 'Is se aage number nahi jaate. Drag thoda badlo.');
-}
-
 /** The target again, this time with the drag that these numbers allow. */
 function replay(first) {
   S.tab = 'head'; P.photo.hidden = true; P.thumb.hidden = false; paintTabs(); paintCredit();
-  const y = landing(S.an, build(S.an, TUNINGS[S.ti].id, 0)); let stamp = first;
+  const y = landing(S.an, build(S.an, TUNINGS[S.ti].id)); let stamp = first;
   const px = 10 * Math.max(screen.width, screen.height) / 150;       // 10 mm on a usual phone
   S.stage.showRange(RESULT); if (first) S.stage.rise();
   S.stage.drill({ y, from: 0.95, ondrag: k => P.thumb.style.setProperty('--pull', (k * px * 0.8).toFixed(1) + 'px'), onshot: hit => {
@@ -350,11 +341,11 @@ function replay(first) {
   } });
 }
 
-/** Looks at the phone again and makes the next set. */
+/** Looks at the phone again. The numbers stay what they are: same phone, same set. */
 async function refresh() {
   if (S.busy || !S.p) return;
   sound.wake(); scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' });
-  if (await check({ again: true })) { S.ti = (S.ti + 1) % TUNINGS.length; generate(); }
+  if (await check({ again: true })) { generate(); toast('Phir se check kiya. Is phone ke number wahi hain.'); }
 }
 
 // pulling the page down does the same
@@ -413,7 +404,7 @@ const sameSet = x => x.k === key(S.p) && SLIDERS.every(s => x.set[s.id] === S.se
 function paintSave() { const on = saved().some(sameSet); fill(P.save, icon(on ? 'check' : 'save', 20), h('span', { style: { 'margin-left': '8px' } }, on ? 'Saved' : 'Save')); P.save.setAttribute('aria-pressed', on); }
 function save() {
   const all = saved(), i = all.findIndex(sameSet);
-  if (i >= 0) { all.splice(i, 1); toast('Saved se hata diya.'); } else { all.unshift({ k: key(S.p), n: S.p.n, ti: S.ti, st: S.st, ram: S.ram, set: S.set, at: Date.now() }); toast('Save ho gaya.', ['Dekho', () => go('#/saved')]); }
+  if (i >= 0) { all.splice(i, 1); toast('Saved se hata diya.'); } else { all.unshift({ k: key(S.p), n: S.p.n, v: 2, ti: S.ti, ram: S.ram, set: S.set, at: Date.now() }); toast('Save ho gaya.', ['Dekho', () => go('#/saved')]); }
   store.set('saved', all.slice(0, 60)); paintSave();
 }
 
@@ -421,23 +412,11 @@ function showSaved() {
   show('saved', 'Saved');
   const all = saved(), root = $('#saved');
   fill(root, h('h1', null, 'Saved sensitivity'), all.length ? h('div', { class: 'list' }, all.map(x => {
-    const p = byKey(x.k), T = TUNINGS[x.ti] || TUNINGS[0];
-    return h('div', { class: 'item' }, h('button', { type: 'button', class: 'row', onclick: () => { if (!p) return toast('Ye phone ab list me nahi hai.'); memory(p, { ti: x.ti, st: x.st, ram: x.ram, made: true, pin: { ti: x.ti, ram: x.ram, off: x.st?.off || 0, set: x.set } }); S.p = null; go(link(p)); } }, h('span', { class: 'slot' }, mini(p || {})), h('span', null, h('b', null, x.n), h('small', null, `${T.name}, ${new Date(x.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })}`), h('span', { class: 'six' }, SLIDERS.map(s => shown(x.set[s.id])).join('  ')))),
+    const p = byKey(x.k), ti = x.v === 2 ? x.ti : 0, T = TUNINGS[ti];
+    return h('div', { class: 'item' }, h('button', { type: 'button', class: 'row', onclick: () => { if (!p) return toast('Ye phone ab list me nahi hai.'); memory(p, { ti, ram: x.ram, made: true, pin: { ti, ram: x.ram, set: x.set } }); S.p = null; go(link(p)); } }, h('span', { class: 'slot' }, mini(p || {})), h('span', null, h('b', null, x.n), h('small', null, `${T.name}, ${new Date(x.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })}`), h('span', { class: 'six' }, SLIDERS.map(s => shown(x.set[s.id])).join('  ')))),
       h('button', { type: 'button', class: 'round', 'aria-label': `${x.n} hatao`, onclick: () => { const now = saved(); store.set('saved', now.filter(y => y.at !== x.at)); showSaved(); toast('Hata diya.', ['Wapas lao', () => { store.set('saved', now); showSaved(); }]); } }, icon('trash')));
   })) : h('div', { class: 'empty' }, h('p', null, 'Abhi koi set save nahi hai. Phone chuno, sensitivity banao aur Save dabao.'), h('a', { class: 'btn hot', href: '#/home' }, 'Phone chuno')),
     all.length > 0 && h('p', { class: 'about' }, 'Number is order me hain: ' + SLIDERS.map(s => s.name).join(', ') + '.'));
-}
-
-// ------------------------------------------------------------------ drag test
-
-function showLab() {
-  const last = store.get('last', ''), p = S.p || S.mine || (last && byKey(last)) || null;
-  show('lab', 'Drag Lab');
-  openLab($('#lab'), {
-    stage: S.stage, phone: p, mine: S.mine, an: p ? analyse(p, { ram: memory(p).ram, live: isMine(p) ? S.live : null }) : analyse({}), state: p ? { ...FRESH, ...memory(p).st } : { ...FRESH }, tuning: p ? TUNINGS[memory(p).ti || 0] : TUNINGS[0],
-    onTouch: hz => { S.touch = hz; },
-    onApply: st => { if (!p) { toast('Pehle apna phone chuno.'); return go('#/home'); } const m = memory(p); memory(p, { ti: m.ti || 0, ram: m.ram || null, st, made: true }); S.p = null; go(link(p)); },
-  });
 }
 
 // ------------------------------------------------------------------ start
@@ -490,11 +469,10 @@ async function start() {
   });
   known.catch(() => {});
   try {
-    // a reload on a phone's page means "look at my phone again": no opening, straight to the next set
+    // a reload on a phone's page means "look at my phone again": no opening, straight to the numbers
     const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload' && /^#\/?phone=/.test(location.hash);
     if (reload) {
-      await known; const p = byKey(decodeURIComponent(location.hash.slice(location.hash.indexOf('=') + 1))), m = p && memory(p);
-      if (m?.made) memory(p, { ...m, ti: ((m.ti || 0) + 1) % TUNINGS.length });
+      await known;
       route(); document.body.classList.remove('boot'); $('#opening').remove();
     } else { await Promise.race([data, wait(1500)]); await opening(S.stage, known); }
     addEventListener('hashchange', () => route());

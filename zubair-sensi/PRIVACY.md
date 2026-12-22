@@ -7,7 +7,7 @@ Sensi X Esports calculates headshot sensitivity values from the details of a pho
 
 ## What stays on your phone
 
-When you press "Mera phone khud pehchano", the app reads the phone's model, screen, refresh rate, RAM, battery saver state and battery temperature. This is used only on the phone for the calculation. Saved sets, recent phones and settings are also stored on the phone. If Android backup is on, Android may include them in your own Google backup. You can delete them by clearing the app's data or uninstalling the app.
+When you press "Mera phone khud pehchano", the app reads the phone's model, screen, refresh rate, RAM, battery saver state and battery temperature. This is used only on the phone, for the calculation and for tips such as "battery saver is on". Saved sets, recent phones and settings are also stored on the phone. If Android backup is on, Android may include them in your own Google backup. You can delete them by clearing the app's data or uninstalling the app.
 
 
 ## What uses the internet

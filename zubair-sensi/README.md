@@ -14,8 +14,7 @@ Free Fire की headshot sensitivity बनाने वाला Android ऐ�
 - फिर screen size, pixel density, refresh rate, touch response, chip और RAM के हिसाब से नंबर बढ़ते या घटते हैं।
   ऐप हर बदलाव की वजह दिखाता है।
 - लक्ष्य: करीब 10 mm का हल्का drag छाती से सिर तक जाए, उसके ऊपर नहीं।
-- हर Refresh पर फ़ोन फिर से analyse होता है और नया headshot set बनता है।
-- "Head ke upar gaya" / "Chest par ruk gaya" बटन और Drag Lab नंबरों को खिलाड़ी के हाथ के हिसाब से ठीक करते हैं।
+- दो option हैं: Only Headshot और Long Range Headshot। Refresh पर फ़ोन फिर से देखा जाता है, पर उसी फ़ोन के नंबर कभी नहीं बदलते।
 
 ये हिसाब से निकले शुरुआती नंबर हैं। कोई भी setting 100% headshot की गारंटी नहीं देती।
 Touch response कंपनियाँ कम ही बताती हैं। जहाँ पता है वहाँ वही लिया है, बाकी जगह अंदाज़ा है और ऐप में "andaza" लिखा आता है।
