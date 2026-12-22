@@ -31,10 +31,11 @@ export function letterShapes(ch) {
 }
 /** One word as separate letter meshes, scaled to a width, base line at y = 0, centred on x. */
 export function word(text, width, depth, face, side) {
-  const total = [...text].reduce((s, c) => s + LETTERS[c].w, 0), k = width / total;
+  const total = [...text].reduce((s, c) => s + (c === ' ' ? 0.3 : LETTERS[c].w), 0), k = width / total;
   const g = new THREE.Group();
   let x = -width / 2;
   for (const c of text) {
+    if (c === ' ') { x += 0.3 * k; continue; }
     const geo = new THREE.ExtrudeGeometry(letterShapes(c), { depth: depth / k, bevelEnabled: true, bevelThickness: 0.028, bevelSize: 0.02, bevelSegments: 2, curveSegments: 5 });
     geo.translate(-LETTERS[c].w / 2, 0, -depth / k / 2);
     const m = new THREE.Mesh(geo, [face, side]);

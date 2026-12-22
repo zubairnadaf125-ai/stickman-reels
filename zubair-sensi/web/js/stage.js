@@ -7,7 +7,7 @@ export class Stage {
   constructor() {
     const r = this.r = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.12;
-    r.setClearColor(0x1a070a, 1);
+    r.setClearColor(0x0b071b, 1);
     this.el = r.domElement; this.el.className = 'gl'; this.el.setAttribute('aria-hidden', 'true');
     this.env = studio(r);
     this.range = new Range(this.env);

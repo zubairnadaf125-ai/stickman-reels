@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.zubair.sensi" android:versionCode="2" android:versionName="1.1">
-    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.zubair.sensix" android:versionCode="3" android:versionName="2.0">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36" />
     <!-- INTERNET: only for the real photo of a phone. VIBRATE: short buzz on a headshot. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.VIBRATE" />
@@ -15,6 +15,7 @@
         android:theme="@style/App"
         android:allowBackup="true"
         android:hardwareAccelerated="true"
+        android:enableOnBackInvokedCallback="false"
         android:networkSecurityConfig="@xml/network"
         android:appCategory="productivity">
         <activity
@@ -28,6 +29,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <provider android:name=".CardProvider" android:authorities="com.zubair.sensi.card" android:exported="false" android:grantUriPermissions="true" />
+        <provider android:name=".CardProvider" android:authorities="com.zubair.sensix.card" android:exported="false" android:grantUriPermissions="true" />
     </application>
 </manifest>

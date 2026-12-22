@@ -1,4 +1,4 @@
-"""Cuts the letters of the opening and of the ZUBAIR wordmark out of Teko Bold (OFL).
+"""Cuts the letters of the opening (SENSI X ESPORTS), of HEADSHOT and of the ZUBAIR wordmark out of Teko Bold (OFL).
 
 python3 tools/cut_letters.py <teko-latin-700-normal.woff2>
 Writes web/js/letters.js: for each letter its width and its shapes, in units of the capital height.
@@ -9,7 +9,7 @@ from fontTools.pens.recordingPen import DecomposingRecordingPen, RecordingPen
 import pathops                                       # pip install skia-pathops
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'web', 'js', 'letters.js')
-TEXT = 'FREIZUBAHDSOT'
+TEXT = 'ZUBAIRHEDSOTNXP'
 
 
 def contours(font, ch):

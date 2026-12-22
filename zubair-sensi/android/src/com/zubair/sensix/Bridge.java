@@ -1,4 +1,4 @@
-package com.zubair.sensi;
+package com.zubair.sensix;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -74,7 +74,7 @@ public final class Bridge {
 
     @JavascriptInterface
     public void copy(final String text) {
-        app.runOnUiThread(new Runnable() { @Override public void run() { ((ClipboardManager) app.getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Zubair Sensi", text)); } });
+        app.runOnUiThread(new Runnable() { @Override public void run() { ((ClipboardManager) app.getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Sensi X Esports", text)); } });
     }
 
     @JavascriptInterface

@@ -1,4 +1,4 @@
-# Zubair Sensi
+# Sensi X Esports (creator: Zubair)
 
 Free Fire की headshot sensitivity बनाने वाला Android ऐप। फ़ोन का नाम लिखो, ऐप उसकी पूरी जानकारी और 3D मॉडल दिखाता है,
 फ़ोन को analyse करता है और **default DPI** पर General, Red Dot, 2x, 4x, Sniper और Free Look के नंबर बनाता है।
@@ -6,7 +6,7 @@ Free Fire की headshot sensitivity बनाने वाला Android ऐ�
 यह unofficial fan ऐप है। Garena से इसका कोई संबंध नहीं है और यह गेम की कोई फ़ाइल नहीं बदलता।
 
 ## इंस्टॉल
-[`release/ZubairSensi.apk`](release/ZubairSensi.apk) फ़ोन में खोलो और "Install unknown apps" की इजाज़त दो। Android 7 या नया चाहिए।
+[`release/SensiXEsports.apk`](release/SensiXEsports.apk) फ़ोन में खोलो और "Install unknown apps" की इजाज़त दो। Android 7 या नया चाहिए।
 फ़ोन की लिस्ट और sensitivity बिना इंटरनेट चलती है। इंटरनेट सिर्फ़ असली फ़ोटो के लिए लगता है।
 
 ## नंबर कैसे बनते हैं (`web/js/engine.js`)
@@ -14,7 +14,7 @@ Free Fire की headshot sensitivity बनाने वाला Android ऐ�
 - फिर screen size, pixel density, refresh rate, touch response, chip और RAM के हिसाब से नंबर बढ़ते या घटते हैं।
   ऐप हर बदलाव की वजह दिखाता है।
 - लक्ष्य: करीब 10 mm का हल्का drag छाती से सिर तक जाए, उसके ऊपर नहीं।
-- हर Refresh पर फ़ोन फिर से analyse होता है और पाँच में से अगला तरीका बनता है (Light Drag, Head Lock, One Tap, Spray Head, Long Range)।
+- हर Refresh पर फ़ोन फिर से analyse होता है और नया headshot set बनता है।
 - "Head ke upar gaya" / "Chest par ruk gaya" बटन और Drag Lab नंबरों को खिलाड़ी के हाथ के हिसाब से ठीक करते हैं।
 
 ये हिसाब से निकले शुरुआती नंबर हैं। कोई भी setting 100% headshot की गारंटी नहीं देती।
@@ -34,10 +34,13 @@ Touch response कंपनियाँ कम ही बताती हैं�
 ```bash
 apt-get install -y aapt2 dalvik-exchange zipalign apksigner zip openjdk-21-jdk-headless
 curl -LO https://repo1.maven.org/maven2/org/robolectric/android-all/13-robolectric-9030017/android-all-13-robolectric-9030017.jar
-ANDROID_JAR=$PWD/android-all-13-robolectric-9030017.jar KEYSTORE=/path/zubair-sensi.jks KEYSTORE_PASS=... android/build.sh release/ZubairSensi.apk
+ANDROID_JAR=$PWD/android-all-13-robolectric-9030017.jar KEYSTORE=/path/zubair-sensi.jks KEYSTORE_PASS=... android/build.sh release/SensiXEsports.apk
 ```
 Signing key इस repo में **नहीं** है और होनी भी नहीं चाहिए। पुराने ऐप के ऊपर update तभी इंस्टॉल होता है जब वही key लगे।
 नया version बनाते समय `android/AndroidManifest.xml` में `versionCode` बढ़ाओ।
+
+वही script Play Store के लिए `release/SensiXEsports.aab` भी बनाती है। Icon, banner, screenshots और लिखावट `store/` में हैं, privacy policy [`PRIVACY.md`](PRIVACY.md) में।
+**Upload से पहले PhoneDB का licence ज़रूरी है** (नीचे Credits देखो)।
 
 ## फ़ोन की लिस्ट (`web/data/phones.json`)
 ```bash

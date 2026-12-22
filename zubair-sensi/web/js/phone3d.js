@@ -55,13 +55,13 @@ export class Phone3D {
     const key = new THREE.DirectionalLight(0xffeadb, 1.7); key.position.set(4, 7, 9);
     const rim = new THREE.DirectionalLight(0xff5a1f, 4.5); rim.position.set(-8, 3, -6);
     const wash = new THREE.PointLight(0xff6a2a, 60, 30, 1.7); wash.position.set(0, -5.2, 2.5);
-    s.add(key, rim, wash, new THREE.HemisphereLight(0xffd0b0, 0x200807, 0.55));
-    const bg = canvasTexture(8, 256, (g, w, h) => { const l = g.createLinearGradient(0, 0, 0, h); for (const [k, c] of [[0, '#12060a'], [0.4, '#230a0c'], [0.7, '#4d150f'], [0.8, '#6a1f10'], [0.805, '#240c0b'], [1, '#120508']]) l.addColorStop(k, c); g.fillStyle = l; g.fillRect(0, 0, w, h); });
+    s.add(key, rim, wash, new THREE.HemisphereLight(0xffd0b0, 0x0d0821, 0.55));
+    const bg = canvasTexture(8, 256, (g, w, h) => { const l = g.createLinearGradient(0, 0, 0, h); for (const [k, c] of [[0, '#090613'], [0.4, '#100a25'], [0.7, '#1e124e'], [0.8, '#281868'], [0.805, '#110c26'], [1, '#080513']]) l.addColorStop(k, c); g.fillStyle = l; g.fillRect(0, 0, w, h); });
     const back = new THREE.Mesh(new THREE.PlaneGeometry(150, 46), new THREE.MeshBasicMaterial({ map: bg })); back.position.set(0, 5.2, -26); s.add(back);
     const halo = glowSprite(0xff5a1f, 23, 0.62); halo.position.set(0, 0.8, -9); s.add(halo);
     // stage
     this.stage = new THREE.Group();
-    const disc = new THREE.Mesh(new THREE.CylinderGeometry(4.1, 4.5, 0.5, 72), new THREE.MeshStandardMaterial({ color: 0x33110f, metalness: 0.35, roughness: 0.62 }));
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(4.1, 4.5, 0.5, 72), new THREE.MeshStandardMaterial({ color: 0x171036, metalness: 0.35, roughness: 0.62 }));
     this.ringMat = new THREE.MeshBasicMaterial({ color: 0xff6a2a });
     const rg = new THREE.Mesh(new THREE.TorusGeometry(3.86, 0.045, 8, 96), this.ringMat); rg.rotation.x = Math.PI / 2; rg.position.y = 0.26;
     this.sh = shadow(5, 3, 0.95); this.sh.position.y = 0.27;
@@ -70,7 +70,7 @@ export class Phone3D {
     this.screen = document.createElement('canvas'); this.screen.width = 420; this.screen.height = 910;
     this.tex = new THREE.CanvasTexture(this.screen); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 8;
     // scanning sheet
-    const sheet = canvasTexture(8, 128, (g, w, h) => { const l = g.createLinearGradient(0, 0, 0, h); l.addColorStop(0, 'rgba(255,255,255,0)'); l.addColorStop(0.9, 'rgba(255,255,255,.55)'); l.addColorStop(0.97, 'rgba(255,255,255,1)'); l.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = l; g.fillRect(0, 0, w, h); });
+    const sheet = canvasTexture(8, 128, (g, w, h) => { const l = g.createLinearGradient(0, 0, 0, h); l.addColorStop(0, 'rgba(255, 255, 255,0)'); l.addColorStop(0.9, 'rgba(255, 255, 255,.55)'); l.addColorStop(0.97, 'rgba(255, 255, 255,1)'); l.addColorStop(1, 'rgba(255, 255, 255,0)'); g.fillStyle = l; g.fillRect(0, 0, w, h); });
     this.sheet = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 2.2), new THREE.MeshBasicMaterial({ map: sheet, color: 0xff7a32, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); s.add(this.sheet);
     this.dust = particles({ count: 46, color: 0xff8a45, size: 0.05, loop: 9, soft: 1, make: () => [[(Math.random() - 0.5) * 11, -4.5 + Math.random() * 2, -3 + Math.random() * 6], [0, 0.35 + Math.random() * 0.4, 0]] }); s.add(this.dust);
     this.decor = [back, halo, this.dust, this.sheet, rg];                 // left out of the share card
@@ -94,7 +94,7 @@ export class Phone3D {
     const scr = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ map: this.tex, toneMapped: false })); scr.position.set(0, mm(g.dy * 0.4), mm(H + 0.04)); B.add(scr);
     const dot = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(mm(x), mm(y), mm(z)); B.add(m); return m; };
     const top = g.dy * 0.4 + g.sl / 2, island = p.b === 'Apple' && /1[4-9]|Air/.test(p.n) && p.cut === 'hole';
-    if (g.fold) { const c = canvasTexture(64, 4, (x, w, h) => { const l = x.createLinearGradient(0, 0, w, 0); l.addColorStop(0, 'rgba(0,0,0,0)'); l.addColorStop(0.45, 'rgba(0,0,0,.35)'); l.addColorStop(0.55, 'rgba(255,255,255,.18)'); l.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = l; x.fillRect(0, 0, w, h); }); dot(new THREE.PlaneGeometry(mm(9), mm(g.sl)), new THREE.MeshBasicMaterial({ map: c, transparent: true }), 0, g.dy * 0.4, H + 0.07); if (p.cut === 'hole') dot(new THREE.CircleGeometry(mm(1.9), 24), black, g.sw * 0.25, top - 4.5, H + 0.08); }
+    if (g.fold) { const c = canvasTexture(64, 4, (x, w, h) => { const l = x.createLinearGradient(0, 0, w, 0); l.addColorStop(0, 'rgba(0, 0, 0,0)'); l.addColorStop(0.45, 'rgba(0, 0, 0,.35)'); l.addColorStop(0.55, 'rgba(255, 255, 255,.18)'); l.addColorStop(1, 'rgba(0, 0, 0,0)'); x.fillStyle = l; x.fillRect(0, 0, w, h); }); dot(new THREE.PlaneGeometry(mm(9), mm(g.sl)), new THREE.MeshBasicMaterial({ map: c, transparent: true }), 0, g.dy * 0.4, H + 0.07); if (p.cut === 'hole') dot(new THREE.CircleGeometry(mm(1.9), 24), black, g.sw * 0.25, top - 4.5, H + 0.08); }
     else if (island) dot(new THREE.ShapeGeometry(roundRect(mm(20), mm(6), mm(3)), 12), black, 0, top - 5.4, H + 0.08);
     else if (p.cut === 'hole') dot(new THREE.CircleGeometry(mm(1.9), 24), black, 0, top - 4, H + 0.08);
     else if (p.cut === 'notch' && p.b === 'Apple') dot(new THREE.ShapeGeometry(roundRect(mm(g.sw * 0.48), mm(9), mm(3.4)), 12), black, 0, top - 1.2, H + 0.08);
@@ -112,7 +112,7 @@ export class Phone3D {
     const L = cam.lens[cam.lens.length - 1], fl = new THREE.Mesh(new THREE.CircleGeometry(mm(1.9), 20), new THREE.MeshStandardMaterial({ color: 0xfff6de, emissive: 0xffe2a8, emissiveIntensity: 0.5 })); fl.rotation.y = Math.PI;
     const fx = cam.style === 'bare' ? 27 : cam.box[0] + cam.box[2] / 2 - 4.6, fy = cam.style === 'bare' ? 14 : cam.style === 'circle' ? cam.box[1] + cam.box[3] / 2 + 5 : cam.box[1] - cam.box[3] / 2 + 4.6; fl.position.set(mm(bx(clamp(fx, 5, g.w - 5))), mm(by(fy)), -mm(H + bump + 0.62)); if (L) B.add(fl);
     // maker's name on the back
-    const logo = canvasTexture(512, 96, (x, w, h) => { x.font = '600 62px Teko, "Arial Narrow", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; const lum = ((paint >> 16) + ((paint >> 8) & 255) + (paint & 255)) / 3; x.fillStyle = lum > 150 ? 'rgba(40,30,30,.62)' : 'rgba(255,255,255,.62)'; x.fillText(p.b === 'Apple' ? 'iPhone' : p.b, w / 2, h / 2 + 4); });
+    const logo = canvasTexture(512, 96, (x, w, h) => { x.font = '600 62px Teko, "Arial Narrow", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; const lum = ((paint >> 16) + ((paint >> 8) & 255) + (paint & 255)) / 3; x.fillStyle = lum > 150 ? 'rgba(40, 30, 30,.62)' : 'rgba(255, 255, 255,.62)'; x.fillText(p.b === 'Apple' ? 'iPhone' : p.b, w / 2, h / 2 + 4); });
     const lg = new THREE.Mesh(new THREE.PlaneGeometry(mm(34), mm(6.4)), new THREE.MeshBasicMaterial({ map: logo, transparent: true, depthWrite: false })); lg.rotation.y = Math.PI; lg.position.set(0, mm(-g.l / 2 + 22), -mm(H + 0.06)); B.add(lg);
     // buttons
     for (const [y, h] of [[g.l * 0.16, 10], [g.l * 0.29, 21]]) { const m = new THREE.Mesh(new THREE.BoxGeometry(mm(0.9), mm(h), mm(Math.min(2.6, g.t * 0.32))), chrome); m.position.set(mm(g.w / 2 + 0.25), mm(y), 0); B.add(m); }
@@ -130,11 +130,11 @@ export class Phone3D {
     const u = Math.min(w, h * 0.5), r = u * 0.115, cx = w / 2, top = h * 0.3 - r * 1.2, base = top + r * 5;
     const l = g.createLinearGradient(0, base - h * 0.1, 0, h); l.addColorStop(0, '#ff7a35'); l.addColorStop(1, '#e23a0c'); g.fillStyle = l;
     g.beginPath(); g.moveTo(0, base + w * 0.06); g.lineTo(w, base - w * 0.12); g.lineTo(w, h); g.lineTo(0, h); g.fill();
-    g.fillStyle = '#3d0f0d'; g.beginPath(); g.ellipse(cx, top, r * 0.86, r, 0, 0, 7); g.fill();
+    g.fillStyle = '#180f3f'; g.beginPath(); g.ellipse(cx, top, r * 0.86, r, 0, 0, 7); g.fill();
     g.beginPath(); g.moveTo(cx - r * 2.7, base); g.bezierCurveTo(cx - r * 2.9, top + r * 2.1, cx - r * 2, top + r * 1.65, cx - r * 0.5, top + r * 1.35); g.lineTo(cx + r * 0.5, top + r * 1.35); g.bezierCurveTo(cx + r * 2, top + r * 1.65, cx + r * 2.9, top + r * 2.1, cx + r * 2.7, base); g.closePath(); g.fill();
     g.lineWidth = u * 0.024; g.strokeStyle = '#ffc400'; g.beginPath(); g.arc(cx, top, r * 1.5, 0, 7); g.stroke();
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { g.beginPath(); g.moveTo(cx + dx * r * 1.5, top + dy * r * 1.5); g.lineTo(cx + dx * r * 2.1, top + dy * r * 2.1); g.stroke(); }
-    if (k > 0 && !done) { g.strokeStyle = 'rgba(61,15,13,.22)'; g.lineWidth = 1.5; const s = w / 12; g.beginPath(); for (let x = s; x < w; x += s) { g.moveTo(x, 0); g.lineTo(x, h * k); } for (let y = s; y < h * k; y += s) { g.moveTo(0, y); g.lineTo(w, y); } g.stroke(); }
+    if (k > 0 && !done) { g.strokeStyle = 'rgba(24, 15, 63,.22)'; g.lineWidth = 1.5; const s = w / 12; g.beginPath(); for (let x = s; x < w; x += s) { g.moveTo(x, 0); g.lineTo(x, h * k); } for (let y = s; y < h * k; y += s) { g.moveTo(0, y); g.lineTo(w, y); } g.stroke(); }
     g.textAlign = 'center'; g.fillStyle = '#fff6ec';
     let y = base + (h - base) * 0.3; const fit = (t, size) => { let s = size; do { g.font = `600 ${s}px Teko, "Arial Narrow", sans-serif`; s -= 2; } while (g.measureText(t).width > w * 0.86 && s > 16); g.fillText(t, cx, y); y += size * 0.98; };
     if (lines.length) lines.slice(-4).forEach(t => fit(t, u * 0.135)); else {

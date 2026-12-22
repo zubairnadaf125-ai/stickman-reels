@@ -27,7 +27,7 @@ test('a phone typed in by hand has a sheet and numbers too', () => {
   const p = { n: 'Mera phone', b: '', y: '2024', s: 6.6, r: '720x1600', p: 266, h: 90, v: 330, m: [4], own: 1 };
   for (const t of sheet(p)) for (const r of t.rows) assert.ok(!BAD.test(r.join(' ')), r.join(' '));
   const a = analyse(p), s = build(a, 'light'); assert.ok(s.red > 150);
-  const text = shareText(p, TUNINGS[0], s, fireButton(a)); assert.ok(/ZUBAIR/.test(text) && /General: \d+/.test(text) && /DPI: default/.test(text) && !BAD.test(text));
+  const text = shareText(p, TUNINGS[0], s, fireButton(a)); assert.ok(/SENSI X/.test(text) && /ZUBAIR/.test(text) && !/free fire/i.test(text) && /General: \d+/.test(text) && /DPI: default/.test(text) && !BAD.test(text));
 });
 test('a photo is only used when the page is about exactly this phone', () => {
   assert.ok(sameName('Redmi Note 12', 'Redmi Note 12')); assert.ok(sameName('File:Samsung Galaxy S24 Ultra back.jpg', 'Galaxy S24 Ultra')); assert.ok(sameName('Redmi_Note_12_5G.jpg', 'Redmi Note 12 5G'));

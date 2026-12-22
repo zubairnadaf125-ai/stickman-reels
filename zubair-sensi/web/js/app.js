@@ -1,4 +1,4 @@
-// Zubair Sensi: pages, buttons and the order things happen in.
+// Sensi X Esports: pages, buttons and the order things happen in.
 import { $, $$, h, fill, icon, mini, toast, count, calm } from './dom.js';
 import { store } from './store.js';
 import { buildIndex, byName, search } from './search.js';
@@ -57,7 +57,7 @@ function show(v, title) {
   if ($('#own').open) $('#own').close();
   S.job++; S.busy = false; S.stage.stopDrill(); $('#toast').classList.remove('on');
   for (const id of ['home', 'phone', 'lab', 'saved']) $('#' + id).hidden = id !== v;
-  S.view = v; document.title = title ? title + ' | Zubair Sensi' : 'Zubair Sensi';
+  S.view = v; document.title = title ? title + ' | Sensi X Esports' : 'Sensi X Esports';
   scrollTo(0, v === 'home' ? S.homeY : 0);
 }
 
@@ -292,7 +292,6 @@ function generate({ quiet = false } = {}) {
 }
 
 function buildResult() {
-  P.sets = h('div', { class: 'chips scroll', role: 'radiogroup', 'aria-label': 'Tarika' }, TUNINGS.map((t, i) => h('button', { type: 'button', class: 'chip', role: 'radio', onclick: () => { S.ti = i; generate(); } }, t.name)));
   P.what = h('div', { class: 'what' }); P.count = h('p');
   P.save = h('button', { type: 'button', class: 'pill', style: { border: 0 }, onclick: save });
   P.sliders = {};
@@ -303,7 +302,7 @@ function buildResult() {
   }));
   const sw = h('button', { type: 'button', role: 'switch', 'aria-checked': S.hundred ? 'true' : 'false', 'aria-label': '0 se 100 wale slider', onclick: () => { S.hundred = store.set('hundred', !S.hundred); sw.setAttribute('aria-checked', S.hundred); paintResult(null); } });
   fill(P.result,
-    h('div', { class: 'head-row' }, h('h2', null, 'Headshot sensitivity'), P.save), set, P.sets, P.what,
+    h('div', { class: 'head-row' }, h('h2', null, 'Headshot sensitivity'), P.save), set, P.what,
     h('div', { class: 'switch' }, h('span', null, 'Game me slider 100 tak hi hai'), sw));
   P.said = h('p', { role: 'status' });
   fill(P.tune, h('h2', null, 'Game me khel kar batao'), P.said,
@@ -315,8 +314,7 @@ const games = () => { try { return native ? JSON.parse(native.games()) : []; } c
 const shown = v => S.hundred ? toHundred(v) : v;
 function paintResult(before) {
   const T = TUNINGS[S.ti], w = dragWindow(S.an, S.set), fire = fireButton(S.an);
-  $$('button', P.sets).forEach((b, i) => { b.setAttribute('aria-checked', i === S.ti ? 'true' : 'false'); if (i === S.ti && P.sets.scrollWidth > P.sets.clientWidth) P.sets.scrollTo({ left: b.offsetLeft - 60, behavior: calm() ? 'auto' : 'smooth' }); });
-  fill(P.what, h('p', null, `${T.what} Best: ${T.best}.`), h('p', null, `Set ${S.ti + 1} / ${TUNINGS.length}. Hisaab se ${w.from.toFixed(0)} se ${w.to.toFixed(0)} mm ka drag head par rukta hai.`));
+  fill(P.what, h('p', null, T.what), h('p', null, `Set ${S.ti + 1} / ${TUNINGS.length}. Hisaab se ${w.from.toFixed(0)} se ${w.to.toFixed(0)} mm ka drag head par rukta hai.`));
   for (const { id } of SLIDERS) {
     const x = P.sliders[id], v = shown(S.set[id]);
     count(x.o, v); x.tr.style.setProperty('--w', S.set[id] / MAX * 100 + '%');
@@ -391,7 +389,7 @@ async function share() {
   try {
     const c = await shareCard(S.p, TUNINGS[S.ti], S.set, fireButton(S.an), S.stage.snapshot(S.p, 480, 560)), text = asText();
     if (native) { native.share(c.toDataURL('image/png').split(',')[1], text); return; }
-    const blob = await new Promise(r => c.toBlob(r, 'image/png')), file = new File([blob], 'zubair-sensi.png', { type: 'image/png' });
+    const blob = await new Promise(r => c.toBlob(r, 'image/png')), file = new File([blob], 'sensi-x.png', { type: 'image/png' });
     if (navigator.canShare?.({ files: [file] })) try { await navigator.share({ files: [file], text }); return; } catch (e) { if (e.name === 'AbortError') return; }
     showCard(blob, text);
   } catch { toast('Card nahi bana. Copy button se text bhej do.'); } finally { sharing = false; }
@@ -399,7 +397,7 @@ async function share() {
 // The preview on claude.ai blocks normal downloads and offers its own way to save a file. Elsewhere this is null.
 const saver = window.claude?.use ? window.claude.use('downloads').catch(() => null) : null;
 function showCard(blob, text) {
-  const d = $('#own'), url = URL.createObjectURL(blob), name = 'zubair-sensi.png', note = h('p', { class: 'about', role: 'status', hidden: true, style: { margin: 0 } });
+  const d = $('#own'), url = URL.createObjectURL(blob), name = 'sensi-x.png', note = h('p', { class: 'about', role: 'status', hidden: true, style: { margin: 0 } });
   const viaClaude = async () => {
     try { const s = await Promise.race([saver, wait(2000)]); await s.save({ filename: name, data: blob }); d.close(); toast('Photo save ho gayi.'); }
     catch (e) { if (e?.code === 'declined') return; note.hidden = false; note.textContent = 'Yahan save nahi hua. Photo ko daba kar rakho aur save karo.'; }

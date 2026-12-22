@@ -1,14 +1,19 @@
-package com.zubair.sensi;
+package com.zubair.sensix;
 
+import android.annotation.TargetApi;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
+import android.graphics.Insets;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.Display;
+import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ValueCallback;
@@ -17,6 +22,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import android.widget.TextView;
 
 import java.io.ByteArrayInputStream;
@@ -45,7 +51,7 @@ public class MainActivity extends Activity {
             setContentView(t);
             return;
         }
-        web.setBackgroundColor(0xFF14060A);
+        web.setBackgroundColor(0xFF0A0719);
         web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
         web.setVerticalScrollBarEnabled(false);
         WebSettings s = web.getSettings();
@@ -59,8 +65,27 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new Pages());
         web.addJavascriptInterface(new Bridge(this), "ZS");
         if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
-        setContentView(web, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        FrameLayout frame = new FrameLayout(this);
+        frame.setBackgroundColor(color(R.color.bar));
+        frame.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        setContentView(frame, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        if (Build.VERSION.SDK_INT >= 35) keepClearOfBars(frame);
         if (state == null || web.restoreState(state) == null) web.loadUrl(START);
+    }
+
+    private int color(int id) { return getResources().getColor(id, getTheme()); }
+
+    /** Android 15 and newer draw the app under the status bar, the buttons and the keyboard: keep the page out of there. */
+    @TargetApi(30)
+    private static void keepClearOfBars(View frame) {
+        frame.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            @Override
+            public WindowInsets onApplyWindowInsets(View v, WindowInsets all) {
+                Insets i = all.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+                v.setPadding(i.left, i.top, i.right, i.bottom);
+                return WindowInsets.CONSUMED;
+            }
+        });
     }
 
     /** Asks for the highest refresh rate the screen has, at the resolution it already uses. */

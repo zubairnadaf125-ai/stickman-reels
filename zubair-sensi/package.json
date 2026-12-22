@@ -1,7 +1,7 @@
 {
-  "name": "zubair-sensi",
+  "name": "sensi-x",
   "private": true,
   "type": "module",
-  "description": "Headshot sensitivity for Free Fire, worked out from the phone. Unofficial fan app.",
+  "description": "Sensi X Esports: headshot sensitivity for Free Fire players, worked out from the phone. Unofficial fan app.",
   "scripts": { "test": "node --test test/*.test.mjs" }
 }

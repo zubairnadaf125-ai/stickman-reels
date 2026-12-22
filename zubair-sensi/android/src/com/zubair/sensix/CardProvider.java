@@ -1,4 +1,4 @@
-package com.zubair.sensi;
+package com.zubair.sensix;
 
 import android.content.ContentProvider;
 import android.content.ContentValues;
@@ -15,10 +15,10 @@ import java.util.List;
 
 /** Lends the share card to the app the player picks in the share sheet. Serves that one picture and nothing else. */
 public final class CardProvider extends ContentProvider {
-    private static final String NAME = "zubair-sensi.png";
+    private static final String NAME = "sensi-x.png";
 
     /** A new address each time, so that no app shows an old card from its cache. */
-    static Uri uri() { return Uri.parse("content://com.zubair.sensi.card/" + System.currentTimeMillis() + "/" + NAME); }
+    static Uri uri() { return Uri.parse("content://com.zubair.sensix.card/" + System.currentTimeMillis() + "/" + NAME); }
     static File file(Context c) { return new File(c.getCacheDir(), NAME); }
     private static boolean ours(Uri u) { List<String> p = u.getPathSegments(); return p.size() == 2 && NAME.equals(p.get(1)); }
 

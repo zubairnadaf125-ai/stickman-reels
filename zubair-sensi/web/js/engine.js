@@ -19,13 +19,14 @@ export const SLIDERS = [
   { id: 'free', name: 'Free Look', use: 'Sirf dekhna' },
 ];
 
-// Every refresh moves to the next one. Numbers are percent of the phone's own base.
+// The player sees one kind of set, "Headshot". Every refresh moves to the next mix below. Numbers are percent of the phone's own base.
+const ONE = { name: 'Headshot', what: 'Halka sa drag, seedha head.' };
 export const TUNINGS = [
-  { id: 'light', name: 'Light Drag', what: 'Halka sa drag, seedha head.', best: 'MP40, UMP, SCAR, AK', d: {} },
-  { id: 'lock', name: 'Head Lock', what: 'Aim head par ruk jaati hai, upar nahi jaati.', best: 'M4A1, Groza, XM8', d: { general: -2.2, red: -4.2, x2: -3, x4: -2.4, sniper: -2 } },
-  { id: 'tap', name: 'One Tap', what: 'Ek goli, ek headshot.', best: 'Desert Eagle, M1887, Woodpecker', d: { general: 1.6, red: 1.4, x2: -1, x4: -1, sniper: 4 } },
-  { id: 'spray', name: 'Spray Head', what: 'Lagataar firing me bhi aim head par.', best: 'MP40, Thompson, AK', d: { general: -1.4, red: 1.9, x2: 1.8, x4: 1, sniper: 0 } },
-  { id: 'long', name: 'Long Range', what: 'Door ke dushman, chhota head.', best: 'SVD, AC80, Woodpecker', d: { general: -1, red: -1.6, x2: 2.6, x4: 4.2, sniper: 6 } },
+  { id: 'light', ...ONE, d: {} },
+  { id: 'lock', ...ONE, d: { general: -2.2, red: -4.2, x2: -3, x4: -2.4, sniper: -2 } },
+  { id: 'tap', ...ONE, d: { general: 1.6, red: 1.4, x2: -1, x4: -1, sniper: 4 } },
+  { id: 'spray', ...ONE, d: { general: -1.4, red: 1.9, x2: 1.8, x4: 1, sniper: 0 } },
+  { id: 'long', ...ONE, d: { general: -1, red: -1.6, x2: 2.6, x4: 4.2, sniper: 6 } },
 ];
 
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
