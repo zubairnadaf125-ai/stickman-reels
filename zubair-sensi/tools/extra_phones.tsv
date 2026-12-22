@@ -1,0 +1,746 @@
+# Phones PhoneDB does not carry, typed in by hand and compared with shop listings.
+# name|brand|yyyy-mm|inch|resolution|Hz|panel|cut-out|chip|RAM GB|storage GB|battery mAh|rear MP|front MP|Android|WxHxD mm|grams
+# ~ in front of Hz or resolution = not confirmed, the app says so.
+
+# ---------------------------------------------------------------- Infinix
+Infinix Hot 8|Infinix|2019-09|6.52|720x1600|60|IPS LCD|notch|MediaTek Helio P22|2,4|32,64|5000|13,2|8|Android 9|76.3x165x8.7|179
+Infinix Hot 10|Infinix|2020-10|6.78|720x1640|60|IPS LCD|hole|MediaTek Helio G70|4,6|64,128|5200|16,2,2|8|Android 10|77.6x171.1x8.88|204
+Infinix Hot 10S|Infinix|2021-05|6.82|720x1640|90|IPS LCD|notch|MediaTek Helio G85|4,6|64,128|6000|48,2|8|Android 11|77.96x171.5x9.2|211
+Infinix Hot 10 Play|Infinix|2021-04|6.82|720x1640|60|IPS LCD|notch|MediaTek Helio G35|2,4|32,64|6000|13|8|Android 10|78x171.8x8.9|207
+Infinix Hot 10 Lite|Infinix|2020-10|6.6|720x1600|60|IPS LCD|hole|MediaTek Helio A20|2|32|5000|13|8|Android 10||
+Infinix Hot 10i|Infinix|2021-04|6.52|720x1600|60|IPS LCD|notch|MediaTek Helio P65|4|64,128|6000|13|8|Android 11||
+Infinix Hot 11|Infinix|2021-09|6.6|1080x2408|60|IPS LCD|notch|MediaTek Helio G70|4,6|64,128|5200|13,2|8|Android 11||201
+Infinix Hot 11S|Infinix|2021-09|6.78|1080x2460|90|IPS LCD|hole|MediaTek Helio G88|4,6|64,128|5000|50,2|8|Android 11|76.9x168.9x8.82|205
+Infinix Hot 11 2022|Infinix|2022-04|6.7|1080x2400|60|IPS LCD|hole|Unisoc T610|4|64|5000|13,2|8|Android 11|76.6x166x8.8|199
+Infinix Hot 11 Play|Infinix|2021-11|6.82|720x1640|60|IPS LCD|notch|MediaTek Helio G35|4|64,128|6000|13|8|Android 11||
+Infinix Hot 12|Infinix|2022-08|6.82|720x1640|90|IPS LCD|notch|MediaTek Helio G37|4|64|6000|50,2|8|Android 11|77.5x171.5x9.2|209
+Infinix Hot 12 Play|Infinix|2022-05|6.82|720x1640|90|IPS LCD|hole|Unisoc T610|4|64|6000|13,2|8|Android 11|77.9x172.7x8.9|210
+Infinix Hot 12 Pro|Infinix|2022-08|6.6|720x1612|90|IPS LCD|notch|Unisoc T616|6,8|64,128|5000|50,2|8|Android 12|75.75x164.22x8.42|191
+Infinix Hot 12i|Infinix|2022-05|6.6|720x1612|60|IPS LCD|notch|MediaTek Helio A22|2,4|32,64|5000|13|8|Android 11|75.6x164.2x8.7|
+Infinix Hot 20|Infinix|2022-10|6.82|720x1640|90|IPS LCD|hole|MediaTek Helio G85|4,6|64,128|5000|50,2|8|Android 12||
+Infinix Hot 20i|Infinix|2022-10|6.6|720x1612|60|IPS LCD|notch|MediaTek Helio G25|4|64,128|5000|13|8|Android 12||
+Infinix Hot 20S|Infinix|2022-10|6.78|1080x2460|120|IPS LCD|hole|MediaTek Helio G96|8|128|5000|50,2|8|Android 12|76.9x168.7x8.5|202
+Infinix Hot 20 5G|Infinix|2022-12|6.6|1080x2408|120|IPS LCD|notch|MediaTek Dimensity 810|4,6|64,128|5000|50|8|Android 12|76.45x166.25x8.9|204
+Infinix Hot 20 Play|Infinix|2022-12|6.82|720x1640|90|IPS LCD|hole|MediaTek Helio G37|4|64|6000|13|8|Android 12|78x171x8.85|210
+Infinix Hot 30|Infinix|2023-03|6.78|1080x2460|90|IPS LCD|hole|MediaTek Helio G88|4,8|128|5000|50|8|Android 13|76.9x168.9x8.4|196
+Infinix Hot 30i|Infinix|2023-03|6.6|720x1612|90|IPS LCD|notch|MediaTek Helio G37|4,8|64,128|5000|50|5|Android 12|75.75x164x8.65|191
+Infinix Hot 30 Play|Infinix|2023-03|6.82|720x1640|90|IPS LCD|hole|MediaTek Helio G37|4,8|64,128|6000|16|8|Android 13||205
+Infinix Hot 30 5G|Infinix|2023-07|6.78|1080x2460|120|IPS LCD|hole|MediaTek Dimensity 6020|4,8|128|6000|50|8|Android 13|76.51x168.51x9.19|215
+Infinix Hot 40|Infinix|2023-12|6.78|1080x2460|90|IPS LCD|hole|MediaTek Helio G88|4,8|128,256|5000|50,2|32|Android 13|76.6x168.6x8.3|196
+Infinix Hot 40i|Infinix|2024-02|6.56|720x1612|90|IPS LCD|hole|Unisoc T606|4,8|128,256|5000|50|32|Android 13|75.6x163.6x8.3|195
+Infinix Hot 40 Pro|Infinix|2023-12|6.78|1080x2460|120|IPS LCD|hole|MediaTek Helio G99|8|128,256|5000|108,2|32|Android 13|76.6x168.6x8.3|195
+Infinix Hot 50|Infinix|2024-10|6.78|1080x2460|120|IPS LCD|hole|MediaTek Helio G100|4,6,8|128,256|5000|50,2|8|Android 14|76.7x167.9x7.7|
+Infinix Hot 50 5G|Infinix|2024-09|6.7|720x1600|120|IPS LCD|hole|MediaTek Dimensity 6300|4,8|128|5000|48|8|Android 14|77.1x165.7x7.8|188
+Infinix Hot 50i|Infinix|2024-09|6.7|720x1600|120|IPS LCD|hole|MediaTek Helio G81|4,6|128,256|5000|48|8|Android 14|77.1x165.7x7.7|184
+Infinix Hot 50 Pro|Infinix|2024-10|6.78|1080x2460|120|IPS LCD|hole|MediaTek Helio G100|8|128,256|5000|50,2|8|Android 14|76.7x167.9x7.4|
+Infinix Hot 50 Pro+|Infinix|2024-10|6.78|1080x2436|120|AMOLED|hole|MediaTek Helio G100|8|128,256|5000|50,2|13|Android 14|74.6x164.1x6.8|162
+Infinix Hot 60 5G+|Infinix|2025-07|6.7|720x1600|120|IPS LCD|hole|MediaTek Dimensity 7020|6|128|5200|50|8|Android 15|75.8x166x7.8|193
+Infinix Hot 60i|Infinix|2025-07|6.7|720x1600|120|IPS LCD|hole|MediaTek Helio G81 Ultimate|4,6,8|128,256|5160|50|8|Android 15|75.8x166x7.7|188
+Infinix Hot 60i 5G|Infinix|2025-08|6.75|720x1600|120|IPS LCD|hole|MediaTek Dimensity 6400|4|128|6000|50|5|Android 15|77x167.6x8.14|199
+Infinix Hot 60 Pro|Infinix|2025-07|6.78|1224x2720|144|AMOLED|hole|MediaTek Helio G200|8|128,256|5160|50|13|Android 15|75.8x164x6.6|170
+Infinix Hot 60 Pro+|Infinix|2025-07|6.78|1224x2720|144|AMOLED|hole|MediaTek Helio G200|8|128,256|5160|50|13|Android 15|75.8x164x5.95|155
+Infinix Hot 70|Infinix|2026-06|6.78|720x1576|~120|IPS LCD|hole|MediaTek Helio G100 Ultimate|6,8|128,256|6000||||
+Infinix Hot 70 Pro 5G|Infinix|2026-10|6.76|1080x2344|144|IPS LCD|hole|MediaTek Dimensity 7100|8|128,256|||||
+Infinix Note 10|Infinix|2021-06|6.95|1080x2460|60|IPS LCD|hole|MediaTek Helio G85|4,6|64,128|5000|48,2,2|16|Android 11|78.7x173.2x8.8|208
+Infinix Note 10 Pro|Infinix|2021-06|6.95|1080x2460|90|IPS LCD|hole|MediaTek Helio G95|6,8|128,256|5000|64,8,2,2|16|Android 11|78.3x172.7x7.8|208
+Infinix Note 11|Infinix|2021-12|6.7|1080x2400|60|AMOLED|notch|MediaTek Helio G88|4,6|64,128|5000|50,2|16|Android 11|76.8x164.4x7.9|184
+Infinix Note 11i|Infinix|2021-12|6.95|1080x2460|60|IPS LCD|hole|MediaTek Helio G85|4,6|64,128|5000|48,2|16|Android 11||
+Infinix Note 11S|Infinix|2021-12|6.95|1080x2460|120|IPS LCD|hole|MediaTek Helio G96|6,8|64,128|5000|50,2|16|Android 11|78.6x173x8.6|213
+Infinix Note 11 Pro|Infinix|2021-10|6.95|1080x2460|120|IPS LCD|hole|MediaTek Helio G96|8|128|5000|64,13,2|16|Android 11|78.4x173.1x8.7|
+Infinix Note 12|Infinix|2022-05|6.7|1080x2400|60|AMOLED|notch|MediaTek Helio G88|4,6|64,128|5000|50,2|16|Android 11|76.6x164.43x8.03|185
+Infinix Note 12 Turbo|Infinix|2022-05|6.7|1080x2400|60|AMOLED|notch|MediaTek Helio G96|8|128|5000|50,2|16|Android 12|76.7x164.4x7.9|185
+Infinix Note 12 5G|Infinix|2022-07|6.7|1080x2400|60|AMOLED|notch|MediaTek Dimensity 810|6|64|5000|50,2|16|Android 12|76.9x164.67x7.98|188
+Infinix Note 12 Pro|Infinix|2022-08|6.7|1080x2400|60|AMOLED|notch|MediaTek Helio G99|8|256|5000|108,2|16|Android 12|76.7x164.6x7.8|190
+Infinix Note 12 Pro 5G|Infinix|2022-07|6.7|1080x2400|60|AMOLED|notch|MediaTek Dimensity 810|8|128|5000|108,2,2|16|Android 12|76.9x164.67x7.98|188
+Infinix Note 12i|Infinix|2023-01|6.7|1080x2400|60|AMOLED|notch|MediaTek Helio G85|4|64|5000|50,2|8|Android 12|76.6x164.43x8.03|188
+Infinix Note 12 2023|Infinix|2022-11|6.7|1080x2400|60|AMOLED|notch|MediaTek Helio G99|8|128,256|5000|50,2|16|Android 12||
+Infinix Note 12 VIP|Infinix|2022-05|6.7|1080x2400|120|AMOLED|hole|MediaTek Helio G96|8|256|4500|108,13,2|16|Android 12|74.4x163.5x7.9|199
+Infinix Note 30|Infinix|2023-05|6.78|1080x2460|120|IPS LCD|hole|MediaTek Helio G99|8|128,256|5000|64,2|16|Android 13|76.6x168.6x8.6|219
+Infinix Note 30i|Infinix|2023-05|6.66|1080x2400|~60|AMOLED|hole|MediaTek Helio G85|8|128,256|5000|64,2|16|Android 13||
+Infinix Note 30 5G|Infinix|2023-06|6.78|1080x2460|120|IPS LCD|hole|MediaTek Dimensity 6080|4,8|128,256|5000|108,2|16|Android 13|76.51x168.51x8.45|205
+Infinix Note 30 Pro|Infinix|2023-05|6.67|1080x2400|120|AMOLED|hole|MediaTek Helio G99|8|256|5000|108,2|32|Android 13|75x162.7x8.1|203
+Infinix Note 30 VIP|Infinix|2023-06|6.67|1080x2400|120|AMOLED|hole|MediaTek Dimensity 8050|8,12|256|5000|108,2|32|Android 13|75.9x162.7x8.2|190
+Infinix Note 40|Infinix|2024-03|6.78|1080x2436|120|AMOLED|hole|MediaTek Helio G99 Ultimate|8|256|5000|108,2|32|Android 14|76.6x168.6x8.2|196
+Infinix Note 40 5G|Infinix|2024-06|6.78|1080x2436|120|AMOLED|hole|MediaTek Dimensity 7020|8|256|5000|108,2|32|Android 14|76.1x163.1x7.8|179
+Infinix Note 40 Pro|Infinix|2024-03|6.78|1080x2436|120|AMOLED|hole|MediaTek Helio G99 Ultimate|8,12|256|5000|108,2|32|Android 14|74.4x164.3x8.1|190
+Infinix Note 40 Pro 5G|Infinix|2024-04|6.78|1080x2436|120|AMOLED|hole|MediaTek Dimensity 7020|8,12|256|5000|108,2|32|Android 14|74.5x164.4x8.2|190
+Infinix Note 40 Pro+ 5G|Infinix|2024-04|6.78|1080x2436|120|AMOLED|hole|MediaTek Dimensity 7020|12|256|4600|108,2|32|Android 14|74.5x164.4x8.2|190
+Infinix Note 40S|Infinix|2024-10|6.78|1080x2436|120|AMOLED|hole|MediaTek Helio G99 Ultimate|8|256|5000|108,2|32|Android 14|74.4x164.3x8.2|176
+Infinix Note 40X 5G|Infinix|2024-08|6.78|1080x2460|120|IPS LCD|hole|MediaTek Dimensity 6300|8,12|256|5000|108,2|8|Android 14|76.8x168.2x8.3|201
+Infinix Note 50|Infinix|2025-03|6.78|1080x2436|144|AMOLED|hole|MediaTek Helio G100 Ultimate|8|256|5200|50,2|13|Android 15|75x163.4x7.1|180
+Infinix Note 50 Pro|Infinix|2025-03|6.78|1080x2436|144|AMOLED|hole|MediaTek Helio G100 Ultimate|8,12|256|5200|50,8|32|Android 15|74.4x163.3x7.3|198
+Infinix Note 50 Pro+ 5G|Infinix|2025-03|6.78|1080x2436|144|AMOLED|hole|MediaTek Dimensity 8350|12|256|5200|50,50,8|32|Android 15|74.4x163.4x8|209
+Infinix Note 50x 5G|Infinix|2025-03|6.67|720x1600|120|IPS LCD|hole|MediaTek Dimensity 7300|6,8|128|5500|50|8|Android 15|75.8x165x8|198
+Infinix Note 50s 5G|Infinix|2025-04|6.78|1080x2436|144|AMOLED|hole|MediaTek Dimensity 7300|8|128,256|5500|64,2|13|Android 15|74.4x164.2x7.6|180
+Infinix Note Edge|Infinix|2026-01|6.78|1208x2644|120|AMOLED|hole|MediaTek Dimensity 7100|8|128,256|6500|50|13|Android 16||
+Infinix Note 60|Infinix|2026-03|6.78|1208x2644|~144|AMOLED|hole|MediaTek Dimensity 7400|8|256|6500|50,8|13|Android 16||
+Infinix Note 60 Pro|Infinix|2026-03|6.78|1208x2644|~144|AMOLED|hole|Snapdragon 7s Gen 4|8,12|256|6500|50,8|13|Android 16||
+Infinix Zero 8i|Infinix|2020-12|6.85|1080x2460|90|IPS LCD|hole|MediaTek Helio G90T|8|128|4500|48,8,2|16|Android 10|76.1x168.7x9.1|210
+Infinix Zero X Neo|Infinix|2021-09|6.78|1080x2460|90|IPS LCD|hole|MediaTek Helio G95|8|128|5000|48,8,2|16|Android 11|76.4x168.9x8.7|
+Infinix Zero X Pro|Infinix|2021-09|6.67|1080x2400|120|AMOLED|hole|MediaTek Helio G95|8|128,256|4500|108,8,8|16|Android 11|75.7x164.1x7.8|193
+Infinix Zero 5G|Infinix|2022-02|6.78|1080x2460|120|IPS LCD|hole|MediaTek Dimensity 900|8|128|5000|48,13,2|16|Android 11|76.5x168.7x8.8|199
+Infinix Zero 5G 2023|Infinix|2023-02|6.78|1080x2460|120|IPS LCD|hole|MediaTek Dimensity 920|8|128|5000|50,2,2|16|Android 12|76.53x168.73x8.9|199
+Infinix Zero 5G 2023 Turbo|Infinix|2023-02|6.78|1080x2460|120|IPS LCD|hole|MediaTek Dimensity 1080|8|256|5000|50,2,2|16|Android 12|76.53x168.73x8.9|199
+Infinix Zero 20|Infinix|2022-12|6.7|1080x2400|90|AMOLED|notch|MediaTek Helio G99|8|128,256|4500|108,13,2|60|Android 12|76.66x164.43x7.98|196
+Infinix Zero Ultra|Infinix|2022-12|6.8|1080x2400|120|AMOLED|hole|MediaTek Dimensity 920|8|256|4500|200,13,2|32|Android 12|75.08x165.5x9.16|213
+Infinix Zero 30|Infinix|2023-09|6.78|1080x2400|120|AMOLED|hole|MediaTek Helio G99|8|256|5000|108,2|50|Android 13||
+Infinix Zero 30 5G|Infinix|2023-09|6.78|1080x2400|144|AMOLED|hole|MediaTek Dimensity 8020|8,12|256|5000|108,13,2|50|Android 13|75x164.5x7.9|185
+Infinix Zero 40|Infinix|2024-09|6.78|1080x2436|120|AMOLED|hole|MediaTek Helio G100|8|256|5000|108,50,2|50|Android 14|74.5x164.3x7.9|196
+Infinix Zero 40 5G|Infinix|2024-09|6.78|1080x2436|144|AMOLED|hole|MediaTek Dimensity 8200|12|256,512|5000|108,50,2|50|Android 14|74.5x164.3x7.9|195
+Infinix Zero Flip|Infinix|2024-10|6.9|1080x2640|120|AMOLED|hole|MediaTek Dimensity 8020|8|512|4720|50,50|50|Android 14|73.4x170.8x7.6|195
+Infinix GT 10 Pro|Infinix|2023-08|6.67|1080x2400|120|AMOLED|hole|MediaTek Dimensity 8050|8|256|5000|108,2,2|32|Android 13|75.89x162.66x8.1|187
+Infinix GT 20 Pro|Infinix|2024-05|6.78|1080x2436|144|AMOLED|hole|MediaTek Dimensity 8200|8,12|256|5000|108,2,2|32|Android 14|75.4x164.3x8.2|194
+Infinix GT 30|Infinix|2025-08|6.78|1224x2720|144|AMOLED|hole|MediaTek Dimensity 7400|8|128,256|5500|64,8|13|Android 15|75.8x163.7x7.7|187
+Infinix GT 30 Pro|Infinix|2025-06|6.78|1224x2720|144|AMOLED|hole|MediaTek Dimensity 8350|8,12|256,512|5500|108,8|13|Android 15|75.8x163.7x8|188
+Infinix GT 50 Pro|Infinix|2026-06|6.78|~1208x2644|~144|AMOLED|hole|MediaTek Dimensity 8400|12|256,512||||||198
+Infinix Smart 4 Plus|Infinix|2020-07|6.82|720x1640|60|IPS LCD|notch|MediaTek Helio A25|3|32|6000|13|8|Android 10|78x171.8x8.9|207
+Infinix Smart 5|Infinix|2021-02|6.82|720x1640|60|IPS LCD|notch|MediaTek Helio G25|2|32|6000|13|8|Android 10|78x171.8x8.9|207
+Infinix Smart 5A|Infinix|2021-08|6.52|720x1560|60|IPS LCD|notch|MediaTek Helio A20|2|32|5000|8|8|Android 11|76.4x165.5x8.75|183
+Infinix Smart 6|Infinix|2022-04|6.6|720x1600|60|IPS LCD|notch|MediaTek Helio A22|2|64|5000|8|5|Android 11|75.6x164.6x8.75|191
+Infinix Smart 6 HD|Infinix|2022-08|6.6|720x1600|60|IPS LCD|notch|MediaTek Helio A22|2|32|5000|8|5|Android 11|75.6x164.6x8.75|191
+Infinix Smart 6 Plus|Infinix|2022-08|6.82|720x1640|60|IPS LCD|notch|MediaTek Helio G25|3|64|5000|8|5|Android 12|77.4x171.6x8.8|
+Infinix Smart 7|Infinix|2023-02|6.6|720x1612|60|IPS LCD|notch|Unisoc SC9863A|3,4|64,128|6000|13|5|Android 12|75.63x164.2x9.37|207
+Infinix Smart 7 HD|Infinix|2023-04|6.6|720x1612|60|IPS LCD|notch|Unisoc SC9863A|2|64|5000|8|5|Android 12|75.51x163.88x8.65|196
+Infinix Smart 8|Infinix|2024-01|6.6|720x1612|90|IPS LCD|hole|MediaTek Helio G36|4,8|64,128|5000|50|8|Android 13|75.6x163.6x8.5|184
+Infinix Smart 8 HD|Infinix|2023-12|6.6|720x1612|90|IPS LCD|hole|Unisoc T606|3|64|5000|13|8|Android 13|75.6x163.6x8.5|184
+Infinix Smart 8 Plus|Infinix|2024-03|6.6|720x1612|90|IPS LCD|hole|MediaTek Helio G36|4|128|6000|50|8|Android 13|75.6x163.6x9.1|201
+Infinix Smart 9|Infinix|2024-10|6.7|720x1600|120|IPS LCD|hole|MediaTek Helio G81|3,4|64,128|5000|13|8|Android 14|77.1x165.7x7.8|
+Infinix Smart 9 HD|Infinix|2025-01|6.7|720x1600|90|IPS LCD|hole|MediaTek Helio G50|3|64|5000|13|8|Android 14|77.7x165.8x8.35|188
+Infinix Smart 10|Infinix|2025-07|6.67|720x1600|120|IPS LCD|hole|Unisoc T7250|4|64|5000|8|8|Android 15|77x165.6x8.25|187
+Infinix Smart 10 HD|Infinix|2025-07|6.6|~720x1612|90|IPS LCD|hole|Unisoc T7100|2,3|64|5000|8|8|Android 15||
+Infinix Smart 10 Plus|Infinix|2025-08|6.67|720x1600|120|IPS LCD|hole|Unisoc T7250|4,8|128|6000|8|8|Android 15||
+Infinix Smart 20|Infinix|2026-02|6.78|~720x1576|~120|IPS LCD|hole|MediaTek Helio G81 Ultimate|4|64,128|5200|13|8|Android 16||
+
+# ---------------------------------------------------------------- Tecno
+TECNO Spark 6 Air|TECNO|2020-07|7|720x1640|60|IPS LCD|notch|MediaTek Helio A22|2,3|32,64|6000|13,2|8|Android 10|79.3x174.7x9.3|216
+TECNO Spark Go 2020|TECNO|2020-09|6.52|720x1600|60|IPS LCD|notch|MediaTek Helio A20|2|32|5000|13|8|Android 10||
+TECNO Spark 6 Go|TECNO|2020-12|6.52|720x1600|60|IPS LCD|notch|MediaTek Helio A25|3,4|32,64|5000|13|8|Android 10|76.3x165.6x9.1|193
+TECNO Spark 7|TECNO|2021-04|6.52|720x1600|60|IPS LCD|notch|MediaTek Helio A25|2,3|32,64|6000|16|8|Android 11|76.1x164.8x9.5|
+TECNO Spark 7 Pro|TECNO|2021-05|6.6|720x1600|90|IPS LCD|hole|MediaTek Helio G80|4,6|64,128|5000|48,2|8|Android 11|75.9x164.9x8.8|
+TECNO Spark 7T|TECNO|2021-06|6.52|720x1600|60|IPS LCD|notch|MediaTek Helio G35|4|64|6000|48|8|Android 11|76.1x164.8x9.5|
+TECNO Spark 8|TECNO|2021-09|6.52|720x1600|60|IPS LCD|notch|MediaTek Helio A25|2,3,4|32,64|5000|16|8|Android 11|76x164.8x8.9|
+TECNO Spark 8C|TECNO|2022-02|6.6|720x1612|90|IPS LCD|notch|Unisoc T606|3,4|64,128|5000|13|8|Android 11|76x164.6x8.9|
+TECNO Spark 8T|TECNO|2021-12|6.6|1080x2408|60|IPS LCD|notch|MediaTek Helio G35|4|64|5000|50|8|Android 11|75.9x164.3x8.9|
+TECNO Spark 8 Pro|TECNO|2021-12|6.8|1080x2460|60|IPS LCD|hole|MediaTek Helio G85|4,6|64,128|5000|48,2|8|Android 11|76.8x169x8.8|
+TECNO Spark Go 2021|TECNO|2021-07|6.52|720x1600|60|IPS LCD|notch|MediaTek Helio A20|2|32|5000|13|8|Android 11|76.3x165.6x9.1|
+TECNO Spark Go 2022|TECNO|2021-12|6.52|720x1600|60|IPS LCD|notch|MediaTek Helio A20|2|32|5000|13|8|Android 11||
+TECNO Spark Go 2023|TECNO|2023-01|6.56|720x1612|60|IPS LCD|notch|MediaTek Helio A22|3,4|32,64|5000|13|5|Android 12|75.6x163.7x8.9|
+TECNO Spark Go 2024|TECNO|2023-12|6.56|720x1612|90|IPS LCD|hole|Unisoc T606|3,4,8|64,128|5000|13|8|Android 13|75.6x163.7x8.6|
+TECNO Spark Go 1|TECNO|2024-09|6.67|720x1600|120|IPS LCD|hole|Unisoc T615|3,4,6,8|64,128|5000|13|8|Android 14|77x165.6x8.4|
+TECNO Spark Go 2|TECNO|2025-06|6.67|720x1600|120|IPS LCD|hole|Unisoc T7250|4|64,128|5000|13|8|Android 15|77x165.6x8.3|186
+TECNO Spark Go 3|TECNO|2026-01|6.75|720x1600|120|IPS LCD|hole|Unisoc T7250|4|64|5000|13|8|Android 15||
+TECNO Spark Go 5G|TECNO|2025-08|6.76|720x1600|120|IPS LCD|hole|MediaTek Dimensity 6400|4|128|6000|50|5|Android 15|77.6x167.8x7.99|194
+TECNO Spark 9|TECNO|2022-07|6.6|720x1612|90|IPS LCD|notch|MediaTek Helio G37|3,4,6|64,128|5000|13|8|Android 12|76x164.6x8.8|
+TECNO Spark 9T|TECNO|2022-08|6.6|1080x2408|60|IPS LCD|notch|MediaTek Helio G35|4|64|5000|50,2|8|Android 12|75.9x164.3x8.9|
+TECNO Spark 9 Pro|TECNO|2022-06|6.6|1080x2408|60|IPS LCD|notch|MediaTek Helio G85|4,6|128|5000|50|32|Android 12|75.8x164.2x8.4|
+TECNO Spark 10|TECNO|2023-03|6.6|720x1612|90|IPS LCD|notch|MediaTek Helio G37|4,8|64,128|5000|50|8|Android 13|75.8x163.9x8.4|
+TECNO Spark 10C|TECNO|2023-03|6.6|720x1612|90|IPS LCD|notch|Unisoc T606|4,8|64,128|5000|16|8|Android 12|75.8x163.9x8.4|
+TECNO Spark 10 5G|TECNO|2023-04|6.6|720x1612|90|IPS LCD|notch|MediaTek Dimensity 6020|4,8|64,128|5000|50|8|Android 13|76.2x164.6x8.6|
+TECNO Spark 10 Pro|TECNO|2023-03|6.8|1080x2460|90|IPS LCD|hole|MediaTek Helio G88|4,8|128,256|5000|50|32|Android 13|76.2x168.4x8.4|
+TECNO Spark 20|TECNO|2024-01|6.56|720x1612|90|IPS LCD|hole|MediaTek Helio G85|8|128,256|5000|50|32|Android 13|75.6x163.7x8.5|
+TECNO Spark 20C|TECNO|2024-02|6.56|720x1612|90|IPS LCD|hole|MediaTek Helio G36|4,8|128|5000|50|8|Android 13|75.6x163.7x8.5|
+TECNO Spark 20 Pro|TECNO|2023-12|6.78|1080x2460|120|IPS LCD|hole|MediaTek Helio G99|8|256|5000|108,2|32|Android 13|76.6x168.6x8.4|
+TECNO Spark 20 Pro+|TECNO|2024-01|6.78|1080x2436|120|AMOLED|hole|MediaTek Helio G99 Ultimate|8|256|5000|108,2|32|Android 14|75x164.7x7.6|179
+TECNO Spark 20 Pro 5G|TECNO|2024-07|6.78|1080x2460|120|IPS LCD|hole|MediaTek Dimensity 6080|8|128,256|5000|108,2|8|Android 14|76.8x168.5x8.2|
+TECNO Spark 30|TECNO|2024-09|6.78|1080x2460|90|IPS LCD|hole|MediaTek Helio G91|8|128,256|5000|64|13|Android 14|77x168.6x7.7|
+TECNO Spark 30C|TECNO|2024-09|6.67|720x1600|120|IPS LCD|hole|MediaTek Helio G81|4,6,8|128,256|5000|50|8|Android 14|77x165x8.2|
+TECNO Spark 30 5G|TECNO|2024-10|6.67|720x1600|120|IPS LCD|hole|MediaTek Dimensity 6300|4,6,8|128,256|5000|108|8|Android 14|77x165x8.2|
+TECNO Spark 30C 5G|TECNO|2024-10|6.67|720x1600|120|IPS LCD|hole|MediaTek Dimensity 6300|4,6,8|64,128|5000|48|8|Android 14|76.1x165x8.1|190
+TECNO Spark 30 Pro|TECNO|2024-09|6.78|1080x2436|120|AMOLED|hole|MediaTek Helio G100|8|128,256|5000|108|13|Android 14|74.7x163.1x7.4|
+TECNO Spark 40|TECNO|2025-07|6.67|720x1600|120|IPS LCD|hole|MediaTek Helio G81|4,6,8|128,256|5200|50|8|Android 15|77x165.6x7.67|
+TECNO Spark 40C|TECNO|2025-07|6.67|720x1600|120|IPS LCD|hole|MediaTek Helio G81|4,8|128,256|6000|13|8|Android 15||
+TECNO Spark 40 5G|TECNO|2025-08|6.75|~720x1600|120|IPS LCD|hole|MediaTek Dimensity 6400|4,8|128,256|6000|50|8|Android 15||
+TECNO Spark 40 Pro|TECNO|2025-07|6.78|1224x2720|144|AMOLED|hole|MediaTek Helio G100 Ultimate|8|128,256|5200|50|13|Android 15|75.9x164x6.69|
+TECNO Spark 40 Pro+|TECNO|2025-07|6.78|1224x2720|144|AMOLED|hole|MediaTek Helio G200|8|128,256|5200|50|13|Android 15|75.9x164x6.49|160
+TECNO Spark 50 5G|TECNO|2026-03|6.78|720x1576|120|IPS LCD|hole|MediaTek Dimensity 6400|4,6|128|6500|50|8|Android 16||
+TECNO Spark 50|TECNO|2026-03|6.78|720x1576|~120|IPS LCD|hole|MediaTek Helio G81|6|128|7000|50|8|Android 16||
+TECNO Spark 50 Pro|TECNO|2026-05|6.78|720x1560|144|IPS LCD|hole|MediaTek Helio G100 Ultimate|8|256|6000|50|13|Android 16||
+TECNO Pop 5 LTE|TECNO|2022-01|6.52|720x1560|60|IPS LCD|notch|Unisoc SC9863A|2|32|5000|8|5|Android 11|75.9x166x8.5|
+TECNO Pop 5 Pro|TECNO|2022-03|6.52|720x1600|60|IPS LCD|notch|MediaTek Helio A22|3|32|6000|8|5|Android 11|76x164.8x9.9|
+TECNO Pop 6 Pro|TECNO|2022-10|6.56|720x1612|60|IPS LCD|notch|MediaTek Helio A22|2,3|32|5000|8|5|Android 12|75.6x163.7x8.9|
+TECNO Pop 7|TECNO|2023-01|6.6|720x1612|60|IPS LCD|notch|Unisoc SC9863A|2|64|5000|8|5|Android 12||
+TECNO Pop 7 Pro|TECNO|2023-02|6.56|720x1612|60|IPS LCD|notch|MediaTek Helio A22|2,3|64|5000|12|5|Android 12|75.6x163.7x8.9|
+TECNO Pop 8|TECNO|2024-01|6.56|720x1612|90|IPS LCD|hole|Unisoc T606|3,4|64,128|5000|12|8|Android 13|75.6x163.7x8.6|
+TECNO Pop 9|TECNO|2024-11|6.67|720x1600|90|IPS LCD|hole|MediaTek Helio G50|3|64|5000|13|8|Android 14|77x165.6x8.4|
+TECNO Pop 9 5G|TECNO|2024-09|6.67|720x1600|120|IPS LCD|hole|MediaTek Dimensity 6300|4,8|64,128|5000|48|8|Android 14|77x165x8|189
+TECNO Pop X 5G|TECNO|2026-06|6.78|720x1576|120|IPS LCD|hole|MediaTek Dimensity 6400|4,6|128|6500|50|8|Android 16||
+TECNO Pova 2|TECNO|2021-08|6.95|1080x2460|60|IPS LCD|hole|MediaTek Helio G85|4,6|64,128|7000|48,2,2|8|Android 11|78.8x173.3x9.6|232
+TECNO Pova 3|TECNO|2022-06|6.9|1080x2460|90|IPS LCD|hole|MediaTek Helio G88|4,6|64,128|7000|50,2,2|8|Android 12|78.46x173.1x9.44|230
+TECNO Pova 4|TECNO|2022-12|6.82|720x1640|90|IPS LCD|hole|MediaTek Helio G99|8|128|6000|50,2|8|Android 12|77.4x170.6x9|
+TECNO Pova 4 Pro|TECNO|2022-10|6.66|1080x2400|90|AMOLED|hole|MediaTek Helio G99|8|256|6000|50,2|8|Android 12|76.7x162.1x9.1|
+TECNO Pova 5|TECNO|2023-08|6.78|1080x2460|120|IPS LCD|hole|MediaTek Helio G99|8|128,256|6000|50|8|Android 13|76.7x168.6x9.2|217
+TECNO Pova 5 Pro 5G|TECNO|2023-08|6.78|1080x2460|120|IPS LCD|hole|MediaTek Dimensity 6080|8|128,256|5000|50|16|Android 13|76.5x168.4x9|
+TECNO Pova 5G|TECNO|2022-02|6.9|1080x2460|120|IPS LCD|hole|MediaTek Dimensity 900|8|128|6000|50,2|16|Android 11|78.2x172.8x9.1|
+TECNO Pova Neo|TECNO|2022-01|6.8|720x1640|60|IPS LCD|notch|MediaTek Helio P22|4,6|64,128|6000|13|8|Android 11|77.3x171.4x9.2|
+TECNO Pova Neo 2|TECNO|2022-09|6.82|720x1640|90|IPS LCD|hole|MediaTek Helio G85|4,6|64,128|7000|16|8|Android 12|77.8x170.9x9.6|
+TECNO Pova Neo 3|TECNO|2023-06|6.82|720x1640|90|IPS LCD|hole|MediaTek Helio G85|4,8|128|7000|16|8|Android 13|77.9x171x9.6|
+TECNO Pova Neo 5G|TECNO|2022-09|6.8|1080x2460|120|IPS LCD|hole|MediaTek Dimensity 810|4|128|6000|50|16|Android 12||
+TECNO Pova 6|TECNO|2024-04|6.78|1080x2436|120|AMOLED|hole|MediaTek Helio G99 Ultimate|8,12|256|6000|108,2|32|Android 14|76.1x165.5x7.9|
+TECNO Pova 6 Pro 5G|TECNO|2024-03|6.78|1080x2436|120|AMOLED|hole|MediaTek Dimensity 6080|8,12|256|6000|108,2|32|Android 14|76.1x165.5x7.9|195
+TECNO Pova 6 Neo|TECNO|2024-08|6.78|1080x2460|120|IPS LCD|hole|MediaTek Helio G99 Ultimate|8|128,256|7000|50|8|Android 14|76.8x168.5x9.1|
+TECNO Pova 6 Neo 5G|TECNO|2024-09|6.67|720x1600|120|IPS LCD|hole|MediaTek Dimensity 6300|6,8|128,256|5000|108|8|Android 14|77x165x8.2|192
+TECNO Pova 7|TECNO|2025-07|6.78|1080x2460|120|IPS LCD|hole|MediaTek Helio G100 Ultimate|8|128,256|7000|108|8|Android 15|76.8x168.6x9.2|
+TECNO Pova 7 5G|TECNO|2025-07|6.78|1080x2460|144|IPS LCD|hole|MediaTek Dimensity 7300|8|128,256|6000|50|13|Android 15|75.8x167.9x8.8|207
+TECNO Pova 7 Pro 5G|TECNO|2025-07|6.78|1224x2720|144|AMOLED|hole|MediaTek Dimensity 7300|8,12|128,256|6000|64,8|13|Android 15|75.8x163.9x8.3|195
+TECNO Pova 7 Ultra 5G|TECNO|2025-05|6.67|1220x2712|144|AMOLED|hole|MediaTek Dimensity 8350|8,12|256|6000|108,8|13|Android 15|75.6x162.5x7.98|
+TECNO Pova 8 5G|TECNO|2026-07|6.76|1080x2344|144|IPS LCD|hole|MediaTek Dimensity 7100|6,8|128,256|8000|50|13|Android 16||
+TECNO Pova 8 Pro 5G|TECNO|2026-08|6.78|1208x2644|144|AMOLED|hole|MediaTek Dimensity 8400|8,12|256|7000|50|13|Android 16||
+TECNO Pova Curve 5G|TECNO|2025-05|6.78|1080x2436|144|AMOLED|hole|MediaTek Dimensity 7300|6,8|128,256|5500|64|13|Android 15|75x164.3x7.45|188
+TECNO Pova Curve 2 5G|TECNO|2026-02|6.78|1208x2644|144|AMOLED|hole|MediaTek Dimensity 7100|8|128,256|8000|50|13|Android 16||
+TECNO Pova Slim 5G|TECNO|2025-09|6.78|1224x2720|144|AMOLED|hole|MediaTek Dimensity 6400|8|128,256|5160|50|13|Android 15|75.9x164.2x5.95|156
+TECNO Camon 16|TECNO|2020-10|6.8|720x1640|60|IPS LCD|hole|MediaTek Helio G80|4,6|64,128|5000|64,2,2|16|Android 10|77x170.9x9.2|207
+TECNO Camon 17|TECNO|2021-07|6.6|720x1600|90|IPS LCD|hole|MediaTek Helio G85|4,6|128|5000|48,2|16|Android 11|76.4x164.5x8.8|
+TECNO Camon 17 Pro|TECNO|2021-07|6.8|1080x2460|90|IPS LCD|hole|MediaTek Helio G95|8|256|5000|64,8,2,2|48|Android 11|77x168.9x9|
+TECNO Camon 18|TECNO|2021-12|6.8|1080x2460|90|IPS LCD|hole|MediaTek Helio G85|4|128|5000|48,2,2|16|Android 11|76.7x168.9x8.8|
+TECNO Camon 19|TECNO|2022-07|6.8|1080x2460|60|IPS LCD|hole|MediaTek Helio G85|6|128|5000|64,2|16|Android 12|74.6x166.8x8.5|
+TECNO Camon 19 Neo|TECNO|2022-07|6.8|1080x2460|60|IPS LCD|hole|MediaTek Helio G85|6|128|5000|48,2|32|Android 12|76.8x168.7x8.3|
+TECNO Camon 19 Pro|TECNO|2022-09|6.8|1080x2460|120|IPS LCD|hole|MediaTek Helio G96|8|128|5000|64,50,2|32|Android 12|74.55x166.79x8.58|
+TECNO Camon 19 Pro 5G|TECNO|2022-08|6.8|1080x2460|120|IPS LCD|hole|MediaTek Dimensity 810|8|128|5000|64,50,2|32|Android 12|74.55x166.79x8.58|
+TECNO Camon 20|TECNO|2023-05|6.67|1080x2400|60|AMOLED|hole|MediaTek Helio G85|8|256|5000|64,2|32|Android 13|75.9x162.7x7.8|
+TECNO Camon 20 Pro|TECNO|2023-05|6.67|1080x2400|120|AMOLED|hole|MediaTek Helio G99|8|256|5000|64,2|32|Android 13|75.9x162.7x7.8|
+TECNO Camon 20 Pro 5G|TECNO|2023-06|6.67|1080x2400|120|AMOLED|hole|MediaTek Dimensity 8050|8|128,256|5000|64,2,2|32|Android 13|75.9x162.7x7.8|193
+TECNO Camon 20 Premier 5G|TECNO|2023-07|6.67|1080x2400|120|AMOLED|hole|MediaTek Dimensity 8050|8|512|5000|50,108,2|32|Android 13|74.4x162.2x8.1|
+TECNO Camon 30|TECNO|2024-03|6.78|1080x2436|120|AMOLED|hole|MediaTek Helio G99 Ultimate|8,12|256|5000|50,2|50|Android 14|75.7x165.4x7.7|
+TECNO Camon 30 5G|TECNO|2024-05|6.78|1080x2436|120|AMOLED|hole|MediaTek Dimensity 7020|8,12|256|5000|50,2|50|Android 14|75.7x165.4x7.7|
+TECNO Camon 30 Pro 5G|TECNO|2024-04|6.78|1080x2436|144|AMOLED|hole|MediaTek Dimensity 8200|8,12|256,512|5000|50,50,2|50|Android 14|75x162.7x7.7|
+TECNO Camon 30 Premier 5G|TECNO|2024-05|6.77|1264x2780|120|AMOLED|hole|MediaTek Dimensity 8200|12|512|5000|50,50,50|50|Android 14|76.2x162.7x7.9|210
+TECNO Camon 30S|TECNO|2024-09|6.78|1080x2436|120|AMOLED|hole|MediaTek Helio G100|6,8|128,256|5000|50,2|13|Android 14||
+TECNO Camon 40|TECNO|2025-03|6.78|1080x2436|120|AMOLED|hole|MediaTek Helio G100 Ultimate|8,12|128,256|5200|50,8|32|Android 15|74.6x164.3x7.3|177
+TECNO Camon 40 Pro|TECNO|2025-03|6.78|1080x2436|120|AMOLED|hole|MediaTek Helio G100 Ultimate|8|256|5200|50,8|50|Android 15|74.6x164.3x7.3|179
+TECNO Camon 40 Pro 5G|TECNO|2025-03|6.78|1080x2436|144|AMOLED|hole|MediaTek Dimensity 7300|8,12|256|5200|50,8|50|Android 15|74.6x164.3x7.3|179
+TECNO Camon 40 Premier 5G|TECNO|2025-04|6.67|1260x2800|144|AMOLED|hole|MediaTek Dimensity 8350|12|256|5100|50,50,50|50|Android 15|75.9x162.8x7.75|
+TECNO Camon 50|TECNO|2026-03|6.78|1208x2644|144|AMOLED|hole|MediaTek Helio G200|8|128,256|6150|50,8|32|Android 16||
+TECNO Camon 50 Pro 5G|TECNO|2026-03|6.78|1208x2644|144|AMOLED|hole|MediaTek Dimensity 7400|8,12|256|6500|50,8|32|Android 16||
+TECNO Phantom X2 5G|TECNO|2023-01|6.8|1080x2400|120|AMOLED|hole|MediaTek Dimensity 9000|8|256|5160|64,13,2|32|Android 12|72.6x164.6x8.9|210
+TECNO Phantom X2 Pro 5G|TECNO|2023-01|6.8|1080x2400|120|AMOLED|hole|MediaTek Dimensity 9000|12|256|5160|50,50,13|32|Android 12|72.6x164.6x8.9|201
+TECNO Phantom V Fold 5G|TECNO|2023-04|7.85|2000x2296|120|AMOLED|hole|MediaTek Dimensity 9000+|12|256,512|5000|50,50,13|32|Android 13|140.4x159.4x6.9|299
+TECNO Phantom V Fold2 5G|TECNO|2024-12|7.85|2000x2296|120|AMOLED|hole|MediaTek Dimensity 9000+|12|512|5750|50,50,50|32|Android 14|140.4x159.4x6.1|249
+TECNO Phantom V Flip 5G|TECNO|2023-10|6.9|1080x2640|120|AMOLED|hole|MediaTek Dimensity 8050|8|256|4000|64,13|32|Android 13|74.1x171.7x6.9|194
+TECNO Phantom V Flip2 5G|TECNO|2024-12|6.9|1080x2640|120|AMOLED|hole|MediaTek Dimensity 8020|8|256|4720|50,50|32|Android 14|73.4x170.8x7.7|196
+
+# ---------------------------------------------------------------- itel
+itel Vision 1|itel|2020-02|6.09|720x1560|60|IPS LCD|notch|Unisoc SC9863A|2,3|32|4000|8,0.3|5|Android 9||
+itel Vision 1 Pro|itel|2021-02|6.52|720x1600|60|IPS LCD|notch|Unisoc SC9832E|2|32|4000|8|5|Android 10||
+itel Vision 2|itel|2021-04|6.6|720x1600|60|IPS LCD|hole|Unisoc SC9863A|2|32|4000|13,2|8|Android 10||
+itel Vision 2S|itel|2021-10|6.52|720x1600|60|IPS LCD|notch|Unisoc SC9863A|2|32|5000|8|5|Android 11|76.3x166x8.9|
+itel Vision 3|itel|2022-05|6.6|720x1612|60|IPS LCD|notch|Unisoc SC9863A|3|64|5000|8|5|Android 11||
+itel A23 Pro|itel|2021-06|5|480x854|60|TFT LCD||Unisoc SC9832E|1|8|2400|2|0.3|Android 10||
+itel A27|itel|2022-04|5.45|480x960|60|IPS LCD||Unisoc SC9832E|2|32|4000|5|2|Android 11||
+itel A49|itel|2022-03|6.6|720x1612|60|IPS LCD|notch|Unisoc SC9832E|2|32|4000|5|5|Android 11||
+itel A60|itel|2023-05|6.6|720x1612|60|IPS LCD|notch|Unisoc SC9832E|2|32|5000|8|5|Android 12|76.3x164x8.9|
+itel A60s|itel|2023-06|6.6|720x1612|60|IPS LCD|notch|Unisoc SC9863A|4,8|64,128|5000|8|5|Android 12|76.3x164x8.9|
+itel A05s|itel|2023-11|6.6|720x1612|60|IPS LCD|notch|Unisoc SC9863A|2|32|4000|5|5|Android 13||
+itel A70|itel|2024-01|6.6|720x1612|60|IPS LCD|notch|Unisoc T603|4|64,128,256|5000|13|8|Android 13|75.8x163.8x8.6|
+itel A50|itel|2024-08|6.6|720x1612|60|IPS LCD|notch|Unisoc T603|3,4|64|5000|8|5|Android 14|75.8x163.9x8.7|
+itel A50C|itel|2024-08|6.6|720x1612|60|IPS LCD|notch|Unisoc T603|2|64|4000|8|5|Android 14|75.8x163.9x8.7|
+itel A80|itel|2025-02|6.67|720x1600|120|IPS LCD|hole|Unisoc T603|4|128|5000|50|8|Android 14|77x165x8.5|
+itel A90|itel|2025-05|6.6|720x1612|90|IPS LCD|notch|Unisoc T7100|4|64,128|5000|13|8|Android 14|75.8x164x8.6|
+itel A95 5G|itel|2025-04|6.67|720x1600|120|IPS LCD|hole|MediaTek Dimensity 6300|4,6|128|5000|50|8|Android 14|76.2x165x7.8|
+itel P40|itel|2023-03|6.6|720x1612|60|IPS LCD|notch|Unisoc SC9863A|2,4|32,64|6000|13|5|Android 12|76.19x163.65x9.3|204
+itel P40+|itel|2023-07|6.8|720x1640|90|IPS LCD|hole|Unisoc T606|4,8|128,256|7000|13|8|Android 13|77.4x170x9.8|
+itel P55|itel|2023-10|6.6|720x1612|90|IPS LCD|hole|Unisoc T606|4,8|128|5000|50|8|Android 13||
+itel P55 5G|itel|2023-10|6.6|720x1612|90|IPS LCD|notch|MediaTek Dimensity 6080|4,6|64,128|5000|50|8|Android 13|76.1x164x8.7|
+itel P55+|itel|2024-02|6.6|720x1612|90|IPS LCD|hole|Unisoc T606|8|256|5000|50|8|Android 13||
+itel P65|itel|2024-08|6.67|720x1600|120|IPS LCD|hole|Unisoc T615|4,8|128,256|5000|50|8|Android 14||
+itel S23|itel|2023-06|6.6|720x1612|90|IPS LCD|notch|Unisoc T606|4,8|128,256|5000|50|8|Android 12|75.75x164.22x8.42|
+itel S23+|itel|2023-10|6.78|1080x2400|60|AMOLED|hole|Unisoc T616|8|256|5000|50|32|Android 13|74.9x164.3x7.9|178
+itel S24|itel|2024-04|6.6|720x1612|90|IPS LCD|hole|MediaTek Helio G91|8|128,256|5000|108|8|Android 13||
+itel S25|itel|2024-11|6.78|1080x2436|90|AMOLED|hole|Unisoc T620|6,8|128,256|5000|50|32|Android 14||
+itel S25 Ultra|itel|2024-11|6.78|1080x2436|120|AMOLED|hole|Unisoc T620|8|256|5000|50|32|Android 14|74.2x164.1x6.9|163
+itel RS4|itel|2024-04|6.56|720x1612|120|IPS LCD|hole|MediaTek Helio G99 Ultimate|8,12|128,256|5000|50|8|Android 13||
+itel Color Pro 5G|itel|2024-07|6.6|720x1612|90|IPS LCD|notch|MediaTek Dimensity 6080|6|128|5000|50|8|Android 14||
+itel City 100|itel|2025-07|6.75|720x1600|90|IPS LCD|notch|Unisoc T7250|4|128|5200|13|8|Android 15|77.5x167.5x7.65|
+itel Power 70|itel|2025-02|6.67|720x1600|120|IPS LCD|hole|MediaTek Helio G50|3,4,8|64,128|6000|13|8|Android 14||
+itel Super 26 Ultra|itel|2025-09|6.78|1224x2720|144|AMOLED|hole|Unisoc T7300|8|128,256|6000|50|32|Android 15||
+itel Zeno 10|itel|2025-01|6.6|720x1612|60|IPS LCD|notch|Unisoc SC9863A|3,4|64|5000|8|5|Android 14|75.8x163.9x8.7|186
+itel Zeno 20|itel|2025-08|6.6|720x1612|90|IPS LCD|notch|Unisoc T7100|3,4|64,128|5000|13|8|Android 14|75.8x164x8.6|
+itel Zeno 5G|itel|2025-06|6.67|720x1600|120|IPS LCD|hole|MediaTek Dimensity 6300|4|128|5000|50|8|Android 15|76.2x165x7.8|
+
+# ---------------------------------------------------------------- Lava
+Lava Z1|Lava|2021-01|5|480x854|60|TFT LCD||MediaTek Helio A20|2|16|3100|5|5|Android 10||
+Lava Z2|Lava|2021-01|6.51|720x1600|60|IPS LCD|notch|MediaTek Helio G35|2|32|5000|13,2|8|Android 10||
+Lava Z2 Max|Lava|2021-05|7|720x1640|60|IPS LCD|notch|MediaTek Helio A20|2|32|6000|13,2|8|Android 10|79.8x174.7x9.05|216
+Lava Z2s|Lava|2021-08|6.5|720x1600|60|IPS LCD|notch|MediaTek Helio G35|2|32|5000|8|5|Android 11||
+Lava Z4|Lava|2021-01|6.51|720x1600|60|IPS LCD|notch|MediaTek Helio G35|4|64|5000|13,5,2|16|Android 10||
+Lava Z6|Lava|2021-01|6.51|720x1600|60|IPS LCD|notch|MediaTek Helio G35|6|64|5000|13,5,2|16|Android 10||
+Lava Z61 Pro|Lava|2020-07|5.45|480x960|60|IPS LCD|||2|16|3100|8|5|Android 9||
+Lava Z66|Lava|2020-08|6.08|720x1560|60|IPS LCD|notch|Unisoc SC9863A|3|32|3950|13,5|13|Android 10||
+Lava X2|Lava|2022-03|6.5|720x1600|60|IPS LCD|notch|MediaTek Helio G35|2|32|5000|8|5|Android 11||
+Lava X3|Lava|2022-12|6.53|720x1600|60|IPS LCD|notch|MediaTek Helio A22|3|32|4000|8|5|Android 12||
+Lava Agni 5G|Lava|2021-11|6.78|1080x2460|90|IPS LCD|hole|MediaTek Dimensity 810|8|128|5000|64,5,2,2|16|Android 11|76.4x168.8x9.1|204
+Lava Agni 2 5G|Lava|2023-05|6.78|1080x2400|120|AMOLED|hole|MediaTek Dimensity 7050|8|256|4700|50,8,2,2|16|Android 13|74.8x163.7x8.7|210
+Lava Agni 3 5G|Lava|2024-10|6.78|1200x2652|120|AMOLED|hole|MediaTek Dimensity 7300X|8|128,256|5000|50,8,8|16|Android 14|75.5x163.7x8.8|212
+Lava Agni 4|Lava|2025-11|6.67|1200x2652|120|AMOLED|hole|MediaTek Dimensity 8350|8|256|5000|50,8|50|Android 15||208
+Lava Blaze|Lava|2022-07|6.5|720x1600|60|IPS LCD|notch|MediaTek Helio A22|3|64|5000|13|8|Android 12||207
+Lava Blaze Pro|Lava|2022-09|6.5|720x1600|90|IPS LCD|notch|MediaTek Helio G37|4|64|5000|50|8|Android 12||
+Lava Blaze NXT|Lava|2022-12|6.5|720x1600|60|IPS LCD|notch|MediaTek Helio G37|4|64|5000|13|8|Android 12||
+Lava Blaze 5G|Lava|2022-11|6.51|720x1600|90|IPS LCD|notch|MediaTek Dimensity 700|4,6,8|128|5000|50|8|Android 12|76.2x165.3x8.9|207
+Lava Blaze 2|Lava|2023-04|6.5|720x1600|90|IPS LCD|hole|Unisoc T616|6|128|5000|13|8|Android 12||203
+Lava Blaze 2 Pro|Lava|2023-10|6.5|720x1600|90|IPS LCD|hole|Unisoc T616|8|128|5000|50|8|Android 13||190
+Lava Blaze 2 5G|Lava|2023-11|6.56|720x1612|90|IPS LCD|hole|MediaTek Dimensity 6020|4,6|64,128|5000|50|8|Android 13||203
+Lava Blaze Pro 5G|Lava|2023-09|6.78|1080x2460|120|IPS LCD|hole|MediaTek Dimensity 6020|8|128|5000|50,2|8|Android 13|76.9x169.3x8.95|208
+Lava Blaze 1X 5G|Lava|2023-05|6.5|720x1600|90|IPS LCD|notch|MediaTek Dimensity 700|4,6|128|5000|50|8|Android 12||
+Lava Blaze Curve 5G|Lava|2024-03|6.67|1080x2400|120|AMOLED|hole|MediaTek Dimensity 7050|8|128,256|5000|64,8,2|32|Android 13|75.7x163.5x8.35|183
+Lava Blaze X 5G|Lava|2024-07|6.67|1080x2400|120|AMOLED|hole|MediaTek Dimensity 6300|4,6,8|128|5000|64,2|16|Android 14|75.1x162x8.45|183
+Lava Blaze 3 5G|Lava|2024-09|6.56|720x1612|90|IPS LCD|hole|MediaTek Dimensity 6300|6|128|5000|50,2|8|Android 14|76.1x164.3x8.6|201
+Lava Blaze Duo 5G|Lava|2024-12|6.67|1080x2400|120|AMOLED|hole|MediaTek Dimensity 7025|6,8|128|5000|64,2|16|Android 14|75.2x162.4x8.45|186
+Lava Blaze Duo 3 5G|Lava|2026-01|6.67|1080x2400|120|AMOLED|hole|MediaTek Dimensity 7060|6|128|5000|50|8|Android 15||181
+Lava Blaze Dragon 5G|Lava|2025-07|6.75|720x1612|120|IPS LCD|notch|Snapdragon 4 Gen 2|4|128|5000|50|8|Android 15||
+Lava Storm 5G|Lava|2023-12|6.78|1080x2460|120|IPS LCD|hole|MediaTek Dimensity 6080|8|128|5000|50,8|16|Android 13|76.1x168.9x8.7|214
+Lava Storm Play 5G|Lava|2025-06|6.75|720x1612|120|IPS LCD|notch|MediaTek Dimensity 7060|6|128|5000|50,2|8|Android 15||
+Lava Storm Lite 5G|Lava|2025-06|6.75|720x1612|120|IPS LCD|notch|MediaTek Dimensity 6400|4|64,128|5000|50|5|Android 15||
+Lava Yuva Pro|Lava|2022-10|6.51|720x1600|60|IPS LCD|notch|MediaTek Helio A22|3|32|5000|13|8|Android 12||
+Lava Yuva 2|Lava|2023-08|6.5|720x1600|90|IPS LCD|notch|Unisoc T606|3|64|5000|13|5|Android 12||202
+Lava Yuva 2 Pro|Lava|2023-02|6.5|720x1600|60|IPS LCD|notch|MediaTek Helio G37|4|64|5000|13|5|Android 12||204
+Lava Yuva 2 5G|Lava|2024-12|6.67|720x1612|90|IPS LCD|hole|Unisoc T760|4|128|5000|50,2|8|Android 14||
+Lava Yuva 3|Lava|2024-02|6.5|720x1600|90|IPS LCD|hole|Unisoc T606|4|64,128|5000|13|5|Android 13||
+Lava Yuva 3 Pro|Lava|2023-12|6.5|720x1600|90|IPS LCD|hole|Unisoc T616|8|128|5000|50|8|Android 13||
+Lava Yuva 4|Lava|2024-11|6.56|720x1612|90|IPS LCD|hole|Unisoc T606|4|64,128|5000|50|8|Android 14||
+Lava Yuva 5G|Lava|2024-06|6.52|720x1600|90|IPS LCD|hole|Unisoc T750|4|64,128|5000|50|8|Android 14||208
+Lava Yuva Smart|Lava|2025-01|6.75|720x1600|60|IPS LCD|notch|Unisoc SC9863A|3|64|5000|13|5|Android 14||
+Lava Yuva Star|Lava|2024-08|6.75|720x1600|60|IPS LCD|notch|Unisoc SC9863A|4|64|5000|13|5|Android 14||
+Lava Yuva Star 2|Lava|2025-05|6.75|720x1600|60|IPS LCD|notch|Unisoc SC9863A|4|64|5000|13|5|Android 14||
+Lava Yuva Star 3|Lava|2026-02|6.75|720x1600|90|IPS LCD|notch|Unisoc SC9863A|4|64|5000|13|5|Android 15||
+Lava O2|Lava|2024-03|6.5|720x1600|90|IPS LCD|hole|Unisoc T616|8|128|5000|50|8|Android 13||200
+Lava O3|Lava|2024-11|6.75|720x1600|60|IPS LCD|notch|Unisoc SC9863A|4|64|5000|13|5|Android 14||
+Lava Bold 5G|Lava|2025-04|6.67|1080x2400|120|AMOLED|hole|MediaTek Dimensity 6300|4,6,8|128|5000|64|16|Android 14||180
+Lava Bold 2 5G|Lava|2026-04|6.67|1080x2400|~120|AMOLED|hole|MediaTek Dimensity 7060|6|128|5000|50|8|Android 15||
+Lava Bold N1|Lava|2025-06|6.75|720x1612|60|IPS LCD|notch|Unisoc SC9863A|4|64|5000|13|5|Android 14||
+Lava Bold N1 Pro|Lava|2025-06|6.67|720x1600|120|IPS LCD|hole|Unisoc T606|4|128|5000|50|8|Android 14||
+Lava Bold N1 5G|Lava|2025-09|6.75|720x1612|90|IPS LCD|notch|Unisoc T765|4|64,128|5000|13|5|Android 15||
+Lava Bold N2|Lava|2026-02|6.75|720x1600|90|IPS LCD|notch|Unisoc SC9863A|4|64|5000|13|5|Android 15||
+Lava Shark|Lava|2025-03|6.67|720x1600|120|IPS LCD|hole|Unisoc T606|4|64|5000|50|8|Android 14||
+Lava Shark 5G|Lava|2025-05|6.75|720x1612|90|IPS LCD|notch|Unisoc T765|4|64|5000|13|5|Android 15||200
+Lava Shark 2|Lava|2025-10|6.75|720x1612|120|IPS LCD|hole|Unisoc T7250|4|64|5000|50|8|Android 15||
+Lava Play Ultra 5G|Lava|2025-08|6.67|1080x2400|120|AMOLED|hole|MediaTek Dimensity 7300|6,8|128|5000|64,5|13|Android 15||
+
+# ---------------------------------------------------------------- realme
+realme 8|realme|2021-03|6.4|1080x2400|60|AMOLED|hole|MediaTek Helio G95|4,6,8|128|5000|64,8,2,2|16|Android 11|73.9x160.6x8|177
+realme 8 Pro|realme|2021-03|6.4|1080x2400|60|AMOLED|hole|Snapdragon 720G|6,8|128|4500|108,8,2,2|16|Android 11|73.9x160.6x8.1|176
+realme 9 5G Speed Edition|realme|2022-03|6.6|1080x2412|144|IPS LCD|hole|Snapdragon 778G|6,8|128|5000|48,2,2|16|Android 11|75.6x164.4x8.5|199
+realme 12 5G|realme|2024-03|6.72|1080x2400|120|IPS LCD|hole|MediaTek Dimensity 6100+|6,8|128|5000|108,2|8|Android 14|76.1x165.6x7.69|188
+realme 12+ 5G|realme|2024-03|6.67|1080x2400|120|AMOLED|hole|MediaTek Dimensity 7050|8,12|128,256|5000|50,8,2|16|Android 14|75.5x162.9x7.87|190
+realme 12x 5G|realme|2024-04|6.72|1080x2400|120|IPS LCD|hole|MediaTek Dimensity 6100+|4,6,8|128|5000|50,2|8|Android 14|76.1x165.6x7.69|188
+realme 12 Pro 5G|realme|2024-01|6.7|1080x2412|120|AMOLED|hole|Snapdragon 6 Gen 1|8,12|128,256|5000|50,32,8|16|Android 14|74x161.5x8.8|190
+realme 12 Pro+ 5G|realme|2024-01|6.7|1080x2412|120|AMOLED|hole|Snapdragon 7s Gen 2|8,12|128,256|5000|50,64,8|32|Android 14|74x161.5x8.8|196
+realme 13 5G|realme|2024-08|6.72|1080x2400|120|IPS LCD|hole|MediaTek Dimensity 6300|8|128,256|5000|50,2|16|Android 14|76.1x165.6x7.79|190
+realme 13+ 5G|realme|2024-08|6.67|1080x2400|120|AMOLED|hole|MediaTek Dimensity 7300|8,12|128,256|5000|50,2|16|Android 14|74.7x161.7x7.6|185
+realme 13 Pro 5G|realme|2024-07|6.7|1080x2412|120|AMOLED|hole|Snapdragon 7s Gen 2|8,12|128,256,512|5200|50,8|32|Android 14|75.9x161.3x8.2|183
+realme 13 Pro+ 5G|realme|2024-07|6.7|1080x2412|120|AMOLED|hole|Snapdragon 7s Gen 2|8,12|256,512|5200|50,50,8|32|Android 14|75.9x161.3x8.2|190
+realme 14 5G|realme|2025-03|6.67|1080x2400|120|AMOLED|hole|Snapdragon 6 Gen 4|8,12|256,512|6000|50,2|16|Android 15|75.7x163.1x8|196
+realme 14x 5G|realme|2024-12|6.67|720x1604|120|IPS LCD|hole|MediaTek Dimensity 6300|6,8|128|6000|50|8|Android 14|76.1x165.6x7.94|197
+realme 14T 5G|realme|2025-04|6.67|1080x2400|120|AMOLED|hole|MediaTek Dimensity 6300|8|128,256|6000|50,2|16|Android 15|75.7x163.1x8|196
+realme 14 Pro 5G|realme|2025-01|6.77|1080x2392|120|AMOLED|hole|MediaTek Dimensity 7300|8|128,256|6000|50,2|16|Android 15|74.9x162.8x7.6|179
+realme 14 Pro+ 5G|realme|2025-01|6.83|1272x2800|120|AMOLED|hole|Snapdragon 7s Gen 3|8,12|128,256,512|6000|50,50,8|32|Android 15|77.3x163.5x8|194
+realme 15 5G|realme|2025-07|6.8|1280x2800|144|AMOLED|hole|MediaTek Dimensity 7300+|8,12|128,256|7000|50,8|50|Android 15|76.2x162.3x7.66|187
+realme 15 Pro 5G|realme|2025-07|6.8|1280x2800|144|AMOLED|hole|Snapdragon 7 Gen 4|8,12|128,256,512|7000|50,50|50|Android 15|76.2x162.3x7.69|187
+realme 15T 5G|realme|2025-09|6.57|1080x2372|120|AMOLED|hole|MediaTek Dimensity 6400 Max|8,12|128,256|7000|50,2|50|Android 15|75.2x158.4x7.79|181
+realme 15x 5G|realme|2025-10|6.8|720x1570|144|IPS LCD|hole|MediaTek Dimensity 6300|6,8|128,256|7000|50|50|Android 15|77.9x166.1x8.3|212
+realme 16 5G|realme|2026-03|6.57|1080x2372|120|AMOLED|hole|MediaTek Dimensity 6400 Turbo|8,12|128,256|7000|50,2|50|Android 16||
+realme 16T 5G|realme|2026-05|6.8|720x1570|144|IPS LCD|hole|MediaTek Dimensity 6300|6,8|128,256|8000|50|16|Android 16||
+realme 16x 5G|realme|2026-06|6.8|720x1570|~144|IPS LCD|hole|MediaTek Dimensity 6300|4,6|128|7000|||||
+realme 16 Pro 5G|realme|2026-01|6.78|1272x2772|144|AMOLED|hole|MediaTek Dimensity 7300|8,12|128,256|7000|200,8|50|Android 16|77.6x162.6x7.75|192
+realme 16 Pro+ 5G|realme|2026-01|6.8|1280x2800|144|AMOLED|hole|Snapdragon 7 Gen 4|8,12|128,256|7000|200,50,8|50|Android 16|76.3x162.5x8.49|203
+realme C01|realme|2023-08|6.5|720x1600|60|IPS LCD|notch|Unisoc T606|2|32|5000|13|5|Android 12||
+realme C31|realme|2022-03|6.5|720x1600|60|IPS LCD|notch|Unisoc T612|3,4|32,64|5000|13,2|5|Android 11|76x164.7x8.4|197
+realme C51|realme|2023-09|6.74|720x1600|90|IPS LCD|notch|Unisoc T612|4,6|64,128|5000|50|5|Android 13|76.67x167.16x7.99|186
+realme C53|realme|2023-07|6.74|720x1600|90|IPS LCD|notch|Unisoc T612|4,6|64,128|5000|108|8|Android 13|76.67x167.16x7.99|186
+realme C61|realme|2024-06|6.74|720x1600|90|IPS LCD|notch|Unisoc T612|4,6|64,128|5000|32|5|Android 14|76.7x167.3x7.84|187
+realme C63|realme|2024-07|6.74|720x1600|90|IPS LCD|notch|Unisoc T612|4,6,8|64,128,256|5000|50|8|Android 14|76.7x167.3x7.74|189
+realme C63 5G|realme|2024-08|6.67|720x1604|120|IPS LCD|hole|MediaTek Dimensity 6300|4,6,8|128|5000|32|8|Android 14|76.1x165.6x7.94|192
+realme C65|realme|2024-04|6.67|720x1604|90|IPS LCD|hole|MediaTek Helio G85|6,8|128,256|5000|50|8|Android 14|76.1x164.6x7.64|185
+realme C65 5G|realme|2024-04|6.67|720x1604|120|IPS LCD|hole|MediaTek Dimensity 6300|4,6|64,128|5000|50|8|Android 14|76.1x165.6x7.89|190
+realme C71|realme|2025-04|6.74|720x1600|90|IPS LCD|notch|Unisoc T7250|4,6|64,128|6300|13|5|Android 15|77x167.2x7.94|201
+realme C73 5G|realme|2025-06|6.67|720x1604|120|IPS LCD|hole|MediaTek Dimensity 6300|4|64,128|6000|32|8|Android 15|76.2x165.7x7.94|197
+realme C75|realme|2024-11|6.72|1080x2400|90|IPS LCD|hole|MediaTek Helio G92 Max|8|128,256|6000|50|8|Android 14|76.1x165.7x7.99|196
+realme C75 5G|realme|2025-04|6.67|720x1604|120|IPS LCD|hole|MediaTek Dimensity 6300|4|128|6000|32|8|Android 15|76.2x165.7x7.94|190
+realme C75x|realme|2025-03|6.67|720x1604|120|IPS LCD|hole|MediaTek Helio G81 Ultra|6,8|128|5600|50|5|Android 15||196
+realme C83 5G|realme|2026-03|6.8|720x1570|144|IPS LCD|hole|MediaTek Dimensity 6300|4,6|64,128|7000|13|5|Android 16||
+realme C85 5G|realme|2025-11|6.8|720x1570|144|IPS LCD|hole|MediaTek Dimensity 6300|4,6|128|7000|50|8|Android 15|77.9x166.1x8.38|215
+realme C85|realme|2025-11|6.8|720x1570|144|IPS LCD|hole|Snapdragon 685|6,8|128,256|7000|50|8|Android 15|77.9x166.1x8.38|215
+realme C100|realme|2026-03|6.8|720x1570|144|IPS LCD|hole|MediaTek Helio G92 Max|6,8|128,256|8000|50|8|Android 16||
+realme C100i|realme|2026-04|6.8|720x1570|~120|IPS LCD|hole|Unisoc T7250|4|64,128|7000|13|5|Android 16||
+realme C100x|realme|2026-06|6.8|720x1570|120|IPS LCD|hole|Unisoc T7250|4,6|64,128,256|8000|13|5|Android 16||
+realme C100 5G|realme|2026-05|6.8|720x1570|~144|IPS LCD|hole|MediaTek Dimensity 6300|4,6|128|7000|||||
+realme Narzo 30A|realme|2021-02|6.5|720x1600|60|IPS LCD|notch|MediaTek Helio G85|3,4|32,64|6000|13,2|8|Android 10|75.9x164.5x9.8|207
+realme Narzo 50i|realme|2021-09|6.5|720x1600|60|IPS LCD|notch|Unisoc SC9863A|2,4|32,64|5000|8|5|Android 11|76.4x165.2x8.9|195
+realme Narzo 50i Prime|realme|2022-09|6.5|720x1600|60|IPS LCD|notch|Unisoc T612|3,4|32,64|5000|8|5|Android 11|75.6x164.1x8.5|182
+realme Narzo N53|realme|2023-05|6.74|720x1600|90|IPS LCD|notch|Unisoc T612|4,6,8|64,128|5000|50|8|Android 13|76.67x167.26x7.49|182
+realme Narzo N55|realme|2023-04|6.72|1080x2400|90|IPS LCD|hole|MediaTek Helio G88|4,6|64,128|5000|64,2|8|Android 13|75.9x165.6x7.89|189
+realme Narzo 60x 5G|realme|2023-09|6.72|1080x2400|120|IPS LCD|hole|MediaTek Dimensity 6100+|4,6|128|5000|50,2|8|Android 13|76x165.7x7.89|190
+realme Narzo 60 Pro 5G|realme|2023-07|6.7|1080x2412|120|AMOLED|hole|MediaTek Dimensity 7050|8,12|128,256,1024|5000|100,2|16|Android 13|73.9x161.7x8.2|185
+realme Narzo N61|realme|2024-07|6.74|720x1600|90|IPS LCD|notch|Unisoc T612|4,6|64,128|5000|32|5|Android 14|76.7x167.3x7.84|187
+realme Narzo N63|realme|2024-06|6.74|720x1600|90|IPS LCD|notch|Unisoc T612|4|64,128|5000|50|8|Android 14|76.7x167.3x7.74|189
+realme Narzo N65 5G|realme|2024-05|6.67|720x1604|120|IPS LCD|hole|MediaTek Dimensity 6300|4,6|128|5000|50|8|Android 14|76.1x165.6x7.89|190
+realme Narzo 70 5G|realme|2024-04|6.67|1080x2400|120|AMOLED|hole|MediaTek Dimensity 7050|6,8|128|5000|50,2|16|Android 14|75.5x162.9x7.97|188
+realme Narzo 70x 5G|realme|2024-04|6.72|1080x2400|120|IPS LCD|hole|MediaTek Dimensity 6100+|4,6,8|128|5000|50,2|8|Android 14|76.1x165.6x7.69|188
+realme Narzo 70 Pro 5G|realme|2024-03|6.67|1080x2400|120|AMOLED|hole|MediaTek Dimensity 7050|8|128,256|5000|50,8,2|16|Android 14|75.5x162.9x7.97|195
+realme Narzo 70 Turbo 5G|realme|2024-09|6.67|1080x2400|120|AMOLED|hole|MediaTek Dimensity 7300|6,8,12|128,256|5000|50,2|16|Android 14|74.7x161.7x7.6|185
+realme Narzo 80x 5G|realme|2025-04|6.72|1080x2400|120|IPS LCD|hole|MediaTek Dimensity 6400|6,8|128|6000|50,2|8|Android 15|76.2x165.7x7.94|197
+realme Narzo 80 Pro 5G|realme|2025-04|6.77|1080x2392|120|AMOLED|hole|MediaTek Dimensity 7400|8,12|128,256|6000|50,2|16|Android 15|74.9x162.8x7.55|179
+realme Narzo 80 Lite 5G|realme|2025-06|6.67|720x1604|120|IPS LCD|hole|MediaTek Dimensity 6300|4,6|128|6000|32|8|Android 15|76.2x165.7x7.94|197
+realme Narzo 80 Lite|realme|2025-07|6.74|720x1600|90|IPS LCD|notch|Unisoc T7250|4,6|64,128|6300|13|5|Android 15|77x167.2x7.94|201
+realme Narzo 90 5G|realme|2025-12|6.57|1080x2372|120|AMOLED|hole|MediaTek Dimensity 6400 Max|6,8|128|7000|50,2|50|Android 15|75.2x158.4x7.79|181
+realme Narzo 90x 5G|realme|2025-12|6.8|720x1570|144|IPS LCD|hole|MediaTek Dimensity 6300|6,8|128|7000|50|8|Android 15|77.9x166.1x8.28|212
+realme Narzo 100x|realme|2026-05|6.81|720x1570|~144|IPS LCD|hole|MediaTek Dimensity 6300|4,6|64,128,256|8000|||||
+realme Note 50|realme|2024-01|6.74|720x1600|90|IPS LCD|notch|Unisoc T612|3,4|64,128|5000|13|5|Android 13|76.7x167.7x7.99|186
+realme Note 60|realme|2024-08|6.74|720x1600|90|IPS LCD|notch|Unisoc T612|4,6,8|64,128,256|5000|32|5|Android 14|76.7x167.3x7.84|187
+realme Note 60x|realme|2024-12|6.74|720x1600|90|IPS LCD|notch|Unisoc T612|3,4|64|5000|8|5|Android 14|76.7x167.3x7.84|187
+realme Note 70|realme|2025-08|6.74|720x1600|90|IPS LCD|notch|Unisoc T7250|4|64,128,256|6300|13|5|Android 15|77x167.2x7.94|201
+realme Note 80|realme|2026-03|6.74|720x1600|90|IPS LCD|notch|Unisoc T7250|4|64,128|6300|8|5|Android 15||
+realme P1 5G|realme|2024-04|6.67|1080x2400|120|AMOLED|hole|MediaTek Dimensity 7050|6,8|128,256|5000|50,2|16|Android 14|75.5x162.9x7.97|188
+realme P1 Pro 5G|realme|2024-04|6.7|1080x2412|120|AMOLED|hole|Snapdragon 6 Gen 1|8|128,256|5000|50,8|16|Android 14|74x161.8x8.4|184
+realme P1 Speed 5G|realme|2024-10|6.67|1080x2400|120|AMOLED|hole|MediaTek Dimensity 7300|8,12|128,256|5000|50,2|16|Android 14|74.7x161.7x7.6|185
+realme P2 Pro 5G|realme|2024-09|6.7|1080x2412|120|AMOLED|hole|Snapdragon 7s Gen 2|8,12|128,256,512|5200|50,8|32|Android 14|75.9x161.3x8.2|180
+realme P3 5G|realme|2025-03|6.67|1080x2400|120|AMOLED|hole|Snapdragon 6 Gen 4|6,8|128,256|6000|50,2|16|Android 15|75.7x163.1x8|194
+realme P3x 5G|realme|2025-02|6.72|1080x2400|120|IPS LCD|hole|MediaTek Dimensity 6400|6,8|128|6000|50,2|8|Android 15|76.1x165.7x7.94|197
+realme P3 Lite 5G|realme|2025-09|6.67|720x1604|120|IPS LCD|hole|MediaTek Dimensity 6300|4,6|128|6000|32|8|Android 15|76.2x165.7x7.94|197
+realme P3 Pro 5G|realme|2025-02|6.83|1272x2800|120|AMOLED|hole|Snapdragon 7s Gen 3|8,12|128,256|6000|50,2|16|Android 15|76.9x163.5x8|190
+realme P3 Ultra 5G|realme|2025-03|6.83|1272x2800|120|AMOLED|hole|MediaTek Dimensity 8350|8,12|128,256|6000|50,8|16|Android 15|76.9x163.1x7.38|183
+realme P4 5G|realme|2025-08|6.77|1080x2392|144|AMOLED|hole|MediaTek Dimensity 7400|6,8|128,256|7000|50,8|16|Android 15|75.7x163.1x7.58|185
+realme P4 Pro 5G|realme|2025-08|6.8|1280x2800|144|AMOLED|hole|Snapdragon 7 Gen 4|8,12|128,256|7000|50,8|50|Android 15|76.2x162.3x7.68|187
+realme P4x 5G|realme|2025-12|6.72|1080x2400|144|IPS LCD|hole|MediaTek Dimensity 7400|6,8|128,256|7000|50,2|8|Android 15|76.2x165.6x8.39|208
+realme P4 Power 5G|realme|2026-01|6.8|1280x2800|144|AMOLED|hole|MediaTek Dimensity 7400|8,12|128,256|10001|50,8|16|Android 16|76.5x162.3x9.08|219
+realme P4 Lite|realme|2026-03|6.8|720x1570|~120|IPS LCD|hole|MediaTek Dimensity 6300|4,6|64,128|7000|||||212
+realme GT 6|realme|2024-06|6.78|1264x2780|120|AMOLED|hole|Snapdragon 8s Gen 3|8,12,16|256,512|5500|50,50,8|32|Android 14|75.1x162x8.6|199
+realme GT 6T 5G|realme|2024-05|6.78|1264x2780|120|AMOLED|hole|Snapdragon 7+ Gen 3|8,12|128,256,512|5500|50,8|32|Android 14|75.1x162x8.65|191
+realme GT 7|realme|2025-05|6.78|1264x2780|120|AMOLED|hole|MediaTek Dimensity 9400e|8,12|256,512|7000|50,50,8|32|Android 15|76.1x162.4x8.3|206
+realme GT 7T|realme|2025-05|6.8|1280x2800|120|AMOLED|hole|MediaTek Dimensity 8400 Max|8,12|256,512|7000|50,8|32|Android 15|76x162.4x8.25|202
+realme GT 7 Pro|realme|2024-11|6.78|1264x2780|120|AMOLED|hole|Snapdragon 8 Elite|12,16|256,512|5800|50,50,8|16|Android 15|76.9x162.5x8.55|222
+realme GT 8 Pro|realme|2025-11|6.79|1440x3136|144|AMOLED|hole|Snapdragon 8 Elite Gen 5|12,16|256,512|7000|50,200,50|32|Android 16|76.9x161.8x8.2|218
+
+# ---------------------------------------------------------------- Redmi / POCO / Xiaomi
+Redmi Note 12S|Redmi|2023-05|6.43|1080x2400|90|AMOLED|hole|MediaTek Helio G96|6,8|128,256|5000|108,8,2|16|Android 13|73.9x159.9x8.1|176
+Redmi Note 14S|Redmi|2025-03|6.67|1080x2400|120|AMOLED|hole|MediaTek Helio G99 Ultra|8|256|5000|200,8,2|16|Android 14|74.9x161.1x8|179
+Redmi Note 14 SE 5G|Redmi|2025-07|6.67|1080x2400|120|AMOLED|hole|MediaTek Dimensity 7025|6|128|5110|50,8,2|20|Android 15|75.7x162.3x8|190
+Redmi Note 15|Redmi|2025-12|6.77|1080x2392|120|AMOLED|hole|MediaTek Helio G100 Ultra|6,8|128,256|6000|108,2|20|Android 15|75.4x164x7.9|183
+Redmi Note 15 5G|Redmi|2026-01|6.77|1080x2392|120|AMOLED|hole|Snapdragon 6 Gen 3|8|128,256|5520|108,8|20|Android 15|75.4x164x7.35|178
+Redmi Note 15 SE 5G|Redmi|2026-03|6.77|1080x2392|~120|AMOLED|hole|Snapdragon 6 Gen 3|6,8|128,256|5800|50,2|20|Android 15||
+Redmi Note 15 Pro|Redmi|2025-12|6.77|1080x2392|120|AMOLED|hole|MediaTek Helio G200 Ultra|8,12|256,512|6500|200,8|32|Android 15|75.4x164x8|195
+Redmi Note 15 Pro 5G|Redmi|2026-01|6.83|1280x2772|120|AMOLED|hole|MediaTek Dimensity 7400 Ultra|8,12|128,256|6580|200,8|20|Android 15|78.1x163.6x7.96|210
+Redmi Note 15 Pro+ 5G|Redmi|2026-01|6.83|1280x2772|120|AMOLED|hole|Snapdragon 7s Gen 4|8,12|256,512|6500|200,8|32|Android 15|78.3x163.3x8.19|208
+Redmi Note 17|Redmi|2026-09|6.99|~1080x2400|~120|IPS LCD|hole|Snapdragon 6s 4G Gen 2|4,6,8|128,256|7700|||||
+Redmi Note 17 5G|Redmi|2026-08|6.99|~1080x2400|~120|IPS LCD|hole|Snapdragon 4 Gen 4|6,8|128,256|8000|||||
+Redmi Note 17 Pro 5G|Redmi|2026-08|6.83|~1280x2772|~120|AMOLED|hole|Snapdragon 6s Gen 4|8|256|8340||16|||
+Redmi 15|Redmi|2025-08|6.9|1080x2340|144|IPS LCD|hole|Snapdragon 685|6,8|128,256|7000|50|8|Android 15|80.5x169.5x8.4|214
+Redmi 15 5G|Redmi|2025-08|6.9|1080x2340|144|IPS LCD|hole|Snapdragon 6s Gen 3|6,8|128,256|7000|50|8|Android 15|80.5x169.5x8.4|217
+Redmi 15C|Redmi|2025-09|6.9|720x1600|120|IPS LCD|notch|MediaTek Helio G81 Ultra|4,6,8|128,256|6000|50|8|Android 15|79.5x171.6x7.99|205
+Redmi 15C 5G|Redmi|2025-12|6.9|720x1600|120|IPS LCD|notch|MediaTek Dimensity 6300|4,6,8|128,256|6000|50|8|Android 15|79.5x171.6x8.05|211
+Redmi 15A 5G|Redmi|2026-03|6.9|720x1600|120|IPS LCD|notch|Unisoc T8300|4,6|64,128|6300|32|8|Android 16||
+Redmi A5|Redmi|2025-04|6.88|720x1640|120|IPS LCD|notch|Unisoc T7250|3,4|64,128|5200|32|8|Android 15|77.8x171.7x8.26|193
+Redmi A7|Redmi|2026-03|6.88|720x1640|120|IPS LCD|notch|Unisoc T7250|3|64|5200|13|8|Android 16||
+Redmi A7 Pro|Redmi|2026-03|6.9|720x1600|120|IPS LCD|notch|Unisoc T7250|4|64,128|6000|13|8|Android 16||
+Redmi A7 Pro 5G|Redmi|2026-04|6.9|720x1600|120|IPS LCD|notch|Unisoc T8300|4|64,128|6300|32|8|Android 16||
+Redmi 17|Redmi|2026-06|6.9|720x1600|120|IPS LCD|hole|MediaTek Helio G91 Ultra|4,6|128,256|7500|50|8|Android 16||
+Redmi 17 5G|Redmi|2026-06|6.9|720x1600|120|IPS LCD|hole|Snapdragon 4 Gen 5|4,6,8|128,256|7500|50|8|Android 16||
+Redmi Turbo 5|Redmi|2026-01|6.59|~1156x2510|120|AMOLED|hole|MediaTek Dimensity 8500|8,12,16|256,512|7560|50,8|20|Android 16||
+Redmi K90|Redmi|2025-10|6.59|1156x2510|120|AMOLED|hole|Snapdragon 8 Elite|12,16|256,512,1024|7100|50,50,8|20|Android 16|75.3x157.5x8|206
+Redmi K90 Pro Max|Redmi|2025-10|6.9|1200x2608|120|AMOLED|hole|Snapdragon 8 Elite Gen 5|12,16|256,512,1024|7560|50,50,50|32|Android 16|77.8x163.3x7.9|218
+POCO C71|POCO|2025-04|6.88|720x1640|120|IPS LCD|notch|Unisoc T7250|4,6|64,128|5200|32|8|Android 15|77.8x171.8x8.26|193
+POCO C75|POCO|2024-10|6.88|720x1640|120|IPS LCD|notch|MediaTek Helio G81 Ultra|6,8|128,256|5160|50|13|Android 14|77.8x171.9x8.22|204
+POCO C81|POCO|2026-04|6.9|720x1600|120|IPS LCD|notch|Unisoc T7250|4|64|6300|13|8|Android 16||
+POCO C81x|POCO|2026-04|6.88|720x1640|120|IPS LCD|notch|Unisoc T7250|3|64|5200|13|8|Android 16||
+POCO C85|POCO|2025-09|6.9|720x1600|120|IPS LCD|notch|MediaTek Helio G81 Ultra|6,8|128,256|6000|50|8|Android 15|79.5x171.6x7.99|205
+POCO C85 5G|POCO|2025-12|6.9|720x1600|120|IPS LCD|notch|MediaTek Dimensity 6300|4,6,8|128|6000|50|8|Android 15|79.5x171.6x7.99|211
+POCO C85x 5G|POCO|2026-03|6.9|720x1600|120|IPS LCD|notch|Unisoc T8300|4|64,128|6300|32|8|Android 16||
+POCO M6 Plus 5G|POCO|2024-08|6.79|1080x2460|120|IPS LCD|hole|Snapdragon 4 Gen 2|6,8|128|5030|108,2|13|Android 14|76.3x168.6x8.3|205
+POCO M7 Plus 5G|POCO|2025-08|6.9|1080x2340|144|IPS LCD|hole|Snapdragon 6s Gen 3|4,6,8|128|7000|50|8|Android 15|80.5x169.5x8.4|217
+POCO M8 5G|POCO|2026-01|6.77|1080x2392|120|AMOLED|hole|Snapdragon 6 Gen 3|6,8|128,256|5520|50,2|20|Android 15|75.4x164x7.35|178
+POCO M8 Pro 5G|POCO|2026-01|6.83|1280x2772|120|AMOLED|hole|Snapdragon 7s Gen 4|8,12|256,512|6500|50,8|32|Android 15|78.4x163.6x8|206
+POCO F7 Pro|POCO|2025-03|6.67|1440x3200|120|AMOLED|hole|Snapdragon 8 Gen 3|12|256,512|6000|50,8|20|Android 15|74.9x160.3x8.1|206
+POCO F7 Ultra|POCO|2025-03|6.67|1440x3200|120|AMOLED|hole|Snapdragon 8 Elite|12,16|256,512|5300|50,50,32|32|Android 15|75x160.3x8.4|212
+POCO F8 Pro|POCO|2025-11|6.59|1156x2510|120|AMOLED|hole|Snapdragon 8 Elite|12|256,512|6210|50,50,8|20|Android 16|75.3x157.5x8|199
+POCO F8 Ultra|POCO|2025-11|6.9|1200x2608|120|AMOLED|hole|Snapdragon 8 Elite Gen 5|12,16|256,512|6500|50,50,50|32|Android 16|77.8x163.3x7.9|218
+POCO X8 5G|POCO|2026-06|6.83|1280x2772|120|AMOLED|hole|Snapdragon 6s Gen 4|6,8,12|128,256|8340|50,8|20|Android 16||
+POCO X8 Pro 5G|POCO|2026-03|6.59|1268x2756|120|AMOLED|hole|MediaTek Dimensity 8500|8,12|256,512|6500|50,8|20|Android 16||
+POCO X8 Pro Max 5G|POCO|2026-03|6.83|1280x2772|120|AMOLED|hole|MediaTek Dimensity 9500s|12|256,512|8500|50,8|20|Android 16||
+Xiaomi 15T|Xiaomi|2025-09|6.83|1280x2772|120|AMOLED|hole|MediaTek Dimensity 8400 Ultra|12|256,512|5500|50,50,12|32|Android 15|78x163.2x7.5|194
+Xiaomi 15T Pro|Xiaomi|2025-09|6.83|1280x2772|144|AMOLED|hole|MediaTek Dimensity 9400+|12|256,512,1024|5500|50,50,12|32|Android 15|77.9x162.7x8|210
+Xiaomi 17|Xiaomi|2025-09|6.3|1220x2656|120|AMOLED|hole|Snapdragon 8 Elite Gen 5|12,16|256,512|6330|50,50,50|50|Android 16|71.8x151.1x8.1|191
+Xiaomi 17 Pro|Xiaomi|2025-09|6.3|1220x2656|120|AMOLED|hole|Snapdragon 8 Elite Gen 5|12,16|256,512,1024|6300|50,50,50|50|Android 16|71.8x151.1x8|192
+Xiaomi 17 Pro Max|Xiaomi|2025-09|6.9|1200x2608|120|AMOLED|hole|Snapdragon 8 Elite Gen 5|12,16|512,1024|7500|50,50,50|50|Android 16|77.6x162.9x8|219
+Xiaomi 17 Ultra|Xiaomi|2025-12|6.9|1200x2608|120|AMOLED|hole|Snapdragon 8 Elite Gen 5|12,16|512,1024|6800|50,200,50|50|Android 16|77.6x162.9x8.3|219
+Xiaomi 17T|Xiaomi|2026-09|6.59|~1268x2756|120|AMOLED|hole|MediaTek Dimensity 8500|12|256,512|6500|||Android 16||
+Xiaomi 17T Pro|Xiaomi|2026-09|6.83|1280x2772|144|AMOLED|hole|MediaTek Dimensity 9500|12|256,512|7000|||Android 16||
+
+# ---------------------------------------------------------------- Samsung
+Galaxy A07|Samsung|2025-08|6.7|720x1600|90|PLS LCD|notch|MediaTek Helio G99|4,6,8|64,128,256|5000|50,2|8|Android 15|77.4x167.4x7.6|184
+Galaxy A07 5G|Samsung|2026-01|6.7|720x1600|120|PLS LCD|notch|MediaTek Dimensity 6300|4,6|64,128|6000|50,2|8|Android 16|77.4x167.4x8.2|199
+Galaxy A08|Samsung|2026-08|6.7|720x1600|~90|PLS LCD|notch|MediaTek Helio G99|4,6|64,128,256|6000|50,2|8|Android 16||
+Galaxy A17|Samsung|2025-08|6.7|1080x2340|90|AMOLED|notch|MediaTek Helio G99|4,6,8|128,256|5000|50,5,2|13|Android 15|77.9x164.4x7.5|190
+Galaxy A17 5G|Samsung|2025-08|6.7|1080x2340|90|AMOLED|notch|Exynos 1330|4,6,8|128,256|5000|50,5,2|13|Android 15|77.9x164.4x7.5|192
+Galaxy A18|Samsung|2026-08|6.7|1080x2340|~90|AMOLED|notch|Exynos 1610|4,6|64,128,256|5000|50,5,2|13|Android 16||
+Galaxy A25 5G|Samsung|2023-12|6.5|1080x2340|120|AMOLED|notch|Exynos 1280|6,8|128,256|5000|50,8,2|13|Android 14|76.5x161x8.3|197
+Galaxy A27 5G|Samsung|2026-05|6.7|1080x2340|120|AMOLED|hole|Snapdragon 6 Gen 3|6,8|128,256|5000|50,5,2|12|Android 16||
+Galaxy A37 5G|Samsung|2026-03|6.7|1080x2340|120|AMOLED|hole|Exynos 1480|6,8,12|128,256|5000|50,8,5|12|Android 16|78.2x162.9x7.4|196
+Galaxy A57 5G|Samsung|2026-03|6.7|1080x2340|120|AMOLED|hole|Exynos 1680|8,12|128,256,512|5000|50,12,5|12|Android 16|76.8x161.5x6.9|179
+Galaxy F05|Samsung|2024-09|6.7|720x1600|60|PLS LCD|notch|MediaTek Helio G85|4|64|5000|50,2|8|Android 14|78.2x168.8x8.8|195
+Galaxy F07|Samsung|2025-10|6.7|720x1600|90|PLS LCD|notch|MediaTek Helio G99|4|64|5000|50,2|8|Android 15|77.4x167.4x7.6|184
+Galaxy F17 5G|Samsung|2025-09|6.7|1080x2340|90|AMOLED|notch|Exynos 1330|4,6,8|128|5000|50,5,2|13|Android 15|77.9x164.4x7.5|192
+Galaxy F36 5G|Samsung|2025-07|6.7|1080x2340|120|AMOLED|notch|Exynos 1380|6,8|128,256|5000|50,8,2|13|Android 15|77.9x164.4x7.7|197
+Galaxy F54 5G|Samsung|2023-06|6.7|1080x2400|120|AMOLED|hole|Exynos 1380|8|256|6000|108,8,2|32|Android 13|77.3x164.9x8.4|199
+Galaxy F56 5G|Samsung|2025-05|6.74|1080x2340|120|AMOLED|hole|Exynos 1480|8|128,256|5000|50,8,2|12|Android 15|77.3x162x7.2|180
+Galaxy F70e 5G|Samsung|2026-02|6.7|720x1600|120|PLS LCD|notch|MediaTek Dimensity 6300|4,6|128|6000|50,2|8|Android 16|77.4x167.4x8.2|199
+Galaxy M05|Samsung|2024-09|6.7|720x1600|60|PLS LCD|notch|MediaTek Helio G85|4|64|5000|50,2|8|Android 14|78.2x168.8x8.8|195
+Galaxy M06 5G|Samsung|2025-02|6.7|720x1600|90|PLS LCD|notch|MediaTek Dimensity 6300|4,6|128|5000|50,2|8|Android 15|77.4x167.4x8|191
+Galaxy M07|Samsung|2025-10|6.7|720x1600|90|PLS LCD|notch|MediaTek Helio G99|4|64|5000|50,2|8|Android 15|77.4x167.4x7.6|184
+Galaxy M16 5G|Samsung|2025-03|6.7|1080x2340|90|AMOLED|notch|MediaTek Dimensity 6300|4,6,8|128|5000|50,5,2|13|Android 15|77.9x164.4x7.9|191
+Galaxy M17 5G|Samsung|2025-10|6.7|1080x2340|90|AMOLED|notch|Exynos 1330|4,6,8|128|5000|50,5,2|13|Android 15|77.9x164.4x7.5|192
+Galaxy M17e 5G|Samsung|2026-03|6.7|720x1600|120|PLS LCD|notch|MediaTek Dimensity 6300|4,6|128|6000|50,2|8|Android 16|77.4x167.4x8.2|199
+Galaxy M35 5G|Samsung|2024-07|6.6|1080x2340|120|AMOLED|hole|Exynos 1380|6,8|128,256|6000|50,8,2|13|Android 14|78.6x162.3x9.1|222
+Galaxy M36 5G|Samsung|2025-06|6.7|1080x2340|120|AMOLED|notch|Exynos 1380|6,8|128,256|5000|50,8,2|13|Android 15|77.9x164.4x7.7|197
+Galaxy M42 5G|Samsung|2021-04|6.6|720x1600|60|AMOLED|notch|Snapdragon 750G|6,8|128|5000|48,8,5,5|20|Android 11|75.9x164.4x8.6|193
+Galaxy M47 5G|Samsung|2026-06|6.7|1080x2340|~120|AMOLED|hole|Snapdragon 6 Gen 3|6,8|128,256|6000|||||
+Galaxy M55s 5G|Samsung|2024-09|6.7|1080x2400|120|AMOLED|hole|Snapdragon 7 Gen 1|8|128,256|5000|50,8,2|50|Android 14|76.5x163.9x7.8|180
+Galaxy M56 5G|Samsung|2025-04|6.74|1080x2340|120|AMOLED|hole|Exynos 1480|8|128,256|5000|50,8,2|12|Android 15|77.3x162x7.2|180
+Galaxy S25 Edge|Samsung|2025-05|6.7|1440x3120|120|AMOLED|hole|Snapdragon 8 Elite|12|256,512|3900|200,12|12|Android 15|75.6x158.2x5.8|163
+Galaxy S25 FE|Samsung|2025-09|6.7|1080x2340|120|AMOLED|hole|Exynos 2400|8|128,256,512|4900|50,12,8|12|Android 16|76.6x161.3x7.4|190
+Galaxy S26|Samsung|2026-02|6.3|1080x2340|120|AMOLED|hole|Exynos 2600|12|256,512|4300|50,12,10|12|Android 16|71.7x149.6x7.2|167
+Galaxy S26+|Samsung|2026-02|6.7|1440x3120|120|AMOLED|hole|Exynos 2600|12|256,512|4900|50,12,10|12|Android 16|75.8x158.4x7.3|190
+Galaxy S26 Ultra|Samsung|2026-02|6.9|1440x3120|120|AMOLED|hole|Snapdragon 8 Elite Gen 5|12,16|256,512,1024|5000|200,50,50,10|12|Android 16|78.1x163.6x7.9|214
+Galaxy S26 FE|Samsung|2026-09|6.7|1080x2340|120|AMOLED|hole|Exynos 2500|8|128,256,512|4900|50,12,8|12|Android 16||
+Galaxy Z Flip7|Samsung|2025-07|6.9|1080x2520|120|AMOLED|hole|Exynos 2500|12|256,512|4300|50,12|10|Android 16|75.2x166.7x6.5|188
+Galaxy Z Flip7 FE|Samsung|2025-07|6.7|1080x2640|120|AMOLED|hole|Exynos 2400|8|128,256|4000|50,12|10|Android 16|71.9x165.1x6.9|187
+Galaxy Z Fold7|Samsung|2025-07|8|1968x2184|120|AMOLED|hole|Snapdragon 8 Elite|12,16|256,512,1024|4400|200,12,10|10|Android 16|143.2x158.4x4.2|215
+
+# ---------------------------------------------------------------- vivo / iQOO
+vivo T1 5G|vivo|2022-02|6.58|1080x2408|120|IPS LCD|notch|Snapdragon 695|4,6,8|128|5000|50,2,2|16|Android 12|75.8x164x8.25|187
+vivo T1 44W|vivo|2022-05|6.44|1080x2400|60|AMOLED|notch|Snapdragon 680|4,6,8|128|5000|50,2,2|16|Android 12|73.79x160.8x8.42|182
+vivo T1 Pro 5G|vivo|2022-05|6.44|1080x2404|90|AMOLED|notch|Snapdragon 778G|6,8|128|4700|64,8,2|16|Android 12|73.6x159.7x8.5|180
+vivo T2 5G|vivo|2023-04|6.38|1080x2400|90|AMOLED|notch|Snapdragon 695|6,8|128|4500|64,2|16|Android 13|73.53x158.91x7.8|172
+vivo T2x 5G|vivo|2023-04|6.58|1080x2408|60|IPS LCD|notch|MediaTek Dimensity 6020|4,6,8|128|5000|50,2|8|Android 13|75.6x164.05x8.15|184
+vivo T2 Pro 5G|vivo|2023-09|6.78|1080x2400|120|AMOLED|hole|MediaTek Dimensity 7200|8|128,256|4600|64,2|16|Android 13|74.8x164.1x7.4|176
+vivo T3 5G|vivo|2024-03|6.67|1080x2400|120|AMOLED|hole|MediaTek Dimensity 7200|8|128,256|5000|50,2|16|Android 14|75.8x163.2x7.95|188
+vivo T3x 5G|vivo|2024-04|6.72|1080x2408|120|IPS LCD|hole|Snapdragon 6 Gen 1|4,6,8|128|6000|50,2|8|Android 14|76x165.7x7.99|199
+vivo T3 Lite 5G|vivo|2024-06|6.56|720x1612|90|IPS LCD|notch|MediaTek Dimensity 6300|4,6|128|5000|50,2|8|Android 14|75.8x163.6x8.39|185
+vivo T3 Pro 5G|vivo|2024-08|6.77|1080x2392|120|AMOLED|hole|Snapdragon 7 Gen 3|8|128,256|5500|50,8|16|Android 14|75.9x163.7x7.49|184
+vivo T3 Ultra 5G|vivo|2024-09|6.78|1260x2800|120|AMOLED|hole|MediaTek Dimensity 9200+|8,12|128,256|5500|50,8|50|Android 14|75.9x164.2x7.58|192
+vivo T4 5G|vivo|2025-04|6.77|1080x2392|120|AMOLED|hole|Snapdragon 7s Gen 3|8,12|128,256|7300|50,2|32|Android 15|76.4x163.4x7.89|199
+vivo T4x 5G|vivo|2025-03|6.72|1080x2408|120|IPS LCD|hole|MediaTek Dimensity 7300|6,8|128,256|6500|50,2|8|Android 15|76.3x165.7x8.09|204
+vivo T4 Lite 5G|vivo|2025-06|6.74|720x1600|90|IPS LCD|notch|MediaTek Dimensity 6300|4,6,8|128,256|6000|50,2|5|Android 15|76.3x167.3x8.19|202
+vivo T4R 5G|vivo|2025-07|6.77|1080x2392|120|AMOLED|hole|MediaTek Dimensity 7400|8,12|128,256|5700|50,2|32|Android 15|76.7x163.3x7.39|183
+vivo T4 Pro|vivo|2025-08|6.77|1080x2392|120|AMOLED|hole|Snapdragon 7 Gen 4|8,12|128,256|6500|50,50,2|32|Android 15|77x163.5x7.53|192
+vivo T4 Ultra|vivo|2025-06|6.67|1260x2800|120|AMOLED|hole|MediaTek Dimensity 9300+|8,12|256,512|5500|50,50,8|32|Android 15|75x160.6x7.43|193
+vivo T5x 5G|vivo|2026-03|6.76|1080x2408|120|IPS LCD|hole|MediaTek Dimensity 7400|6,8|128,256|7200|50,2|32|Android 16||
+vivo T5 Pro 5G|vivo|2026-04|6.83|1260x2800|144|AMOLED|hole|Snapdragon 7s Gen 4|8,12|128,256|9020|50,2|32|Android 16||
+vivo V25 Pro|vivo|2022-08|6.56|1080x2376|120|AMOLED|hole|MediaTek Dimensity 1300|8,12|128,256|4830|64,8,2|32|Android 12|73.5x158.9x8.6|190
+vivo V29|vivo|2023-07|6.78|1260x2800|120|AMOLED|hole|Snapdragon 778G|8,12|128,256,512|4600|50,8,2|50|Android 13|75x164.2x7.5|186
+vivo V29 Pro|vivo|2023-10|6.78|1260x2800|120|AMOLED|hole|MediaTek Dimensity 8200|8,12|256|4600|50,12,8|50|Android 13|75.1x164.2x7.5|188
+vivo V29e|vivo|2023-08|6.78|1080x2400|120|AMOLED|hole|Snapdragon 695|8|128,256|5000|64,8|50|Android 13|74.92x164.42x7.57|180
+vivo V30|vivo|2024-02|6.78|1260x2800|120|AMOLED|hole|Snapdragon 7 Gen 3|8,12|128,256,512|5000|50,50,2|50|Android 14|75.1x164.4x7.5|186
+vivo V30 Pro|vivo|2024-02|6.78|1260x2800|120|AMOLED|hole|MediaTek Dimensity 8200|8,12|256,512|5000|50,50,50|50|Android 14|75.1x164.4x7.5|188
+vivo V30e|vivo|2024-05|6.78|1080x2400|120|AMOLED|hole|Snapdragon 6 Gen 1|8|128,256|5500|50,8|50|Android 14|74.9x164.4x7.7|188
+vivo V40|vivo|2024-08|6.78|1260x2800|120|AMOLED|hole|Snapdragon 7 Gen 3|8,12|128,256,512|5500|50,50|50|Android 14|74.9x164.2x7.6|190
+vivo V40 Pro|vivo|2024-08|6.78|1260x2800|120|AMOLED|hole|MediaTek Dimensity 9200+|8,12|256,512|5500|50,50,50|50|Android 14|74.9x164.4x7.6|192
+vivo V40e|vivo|2024-09|6.77|1080x2392|120|AMOLED|hole|MediaTek Dimensity 7300|8|128,256|5500|50,8|50|Android 14|75x163.7x7.5|183
+vivo V50|vivo|2025-02|6.77|1080x2392|120|AMOLED|hole|Snapdragon 7 Gen 3|8,12|128,256,512|6000|50,50|50|Android 15|76.7x163.3x7.4|189
+vivo V50e|vivo|2025-04|6.77|1080x2392|120|AMOLED|hole|MediaTek Dimensity 7300|8|128,256|5600|50,8|50|Android 15|76.7x163.3x7.4|186
+vivo V60|vivo|2025-08|6.77|1080x2392|120|AMOLED|hole|Snapdragon 7 Gen 4|8,12|128,256,512|6500|50,50,8|50|Android 15|77x163.5x7.5|192
+vivo V60e|vivo|2025-10|6.77|1080x2392|120|AMOLED|hole|MediaTek Dimensity 7360|8,12|128,256|6500|200,8|50|Android 15|77x163.7x7.5|190
+vivo V60 Lite 5G|vivo|2025-09|6.77|1080x2392|120|AMOLED|hole|MediaTek Dimensity 7360|8,12|256|6500|50,8|32|Android 15|76.3x163.8x7.6|194
+vivo V70|vivo|2026-02|6.59|1260x2750|120|AMOLED|hole|Snapdragon 7 Gen 4|8,12|256,512|6500|50,50,8|50|Android 16|74.3x157.5x7.6|194
+vivo V70 Elite|vivo|2026-02|6.59|1260x2750|120|AMOLED|hole|Snapdragon 8s Gen 3|8,12|256,512|6500|50,50,8|50|Android 16|74.3x157.5x7.6|194
+vivo V70 FE|vivo|2026-04|6.83|1260x2800|120|AMOLED|hole|MediaTek Dimensity 7360|8,12|128,256|7000|200,8|32|Android 16||
+vivo X200 FE|vivo|2025-07|6.31|1216x2640|120|AMOLED|hole|MediaTek Dimensity 9300+|12,16|256,512|6500|50,50,8|50|Android 15|71.8x150.8x8|186
+vivo X200T|vivo|2026-01|6.67|1260x2800|120|AMOLED|hole|MediaTek Dimensity 9400+|12|256,512|6200|50,50,50|32|Android 16|74.2x160x8|203
+vivo X300|vivo|2025-10|6.31|1216x2640|120|AMOLED|hole|MediaTek Dimensity 9500|12,16|256,512|6040|200,50,50|50|Android 16|71.9x150.6x8|190
+vivo X300 Pro|vivo|2025-10|6.78|1260x2800|120|AMOLED|hole|MediaTek Dimensity 9500|12,16|256,512,1024|6510|50,200,50|50|Android 16|75.5x162x8|226
+vivo X Fold3 Pro|vivo|2024-06|8.03|2200x2480|120|AMOLED|hole|Snapdragon 8 Gen 3|16|512,1024|5700|50,64,50|32|Android 14|142.4x160x5.2|236
+vivo X Fold5|vivo|2025-07|8.03|2200x2480|120|AMOLED|hole|Snapdragon 8 Gen 3|12,16|256,512|6000|50,50,50|20|Android 15|142.3x159.7x4.3|217
+vivo Y02|vivo|2022-12|6.51|720x1600|60|IPS LCD|notch|MediaTek Helio P22|2,3|32|5000|8|5|Android 12|75.6x164x8.5|186
+vivo Y02t|vivo|2023-05|6.51|720x1600|60|IPS LCD|notch|MediaTek Helio P35|4|64|5000|8|5|Android 13|75.6x164x8.5|186
+vivo Y02A|vivo|2023-03|6.51|720x1600|60|IPS LCD|notch|MediaTek Helio P35|3|32|5000|8|5|Android 12|75.6x164x8.5|186
+vivo Y03|vivo|2024-03|6.56|720x1612|90|IPS LCD|notch|MediaTek Helio G85|4|64,128|5000|13|5|Android 14|75.6x163.6x8.4|185
+vivo Y03t|vivo|2024-08|6.56|720x1612|90|IPS LCD|notch|Unisoc T612|4|64,128|5000|13|5|Android 14|75.6x163.6x8.4|185
+vivo Y04|vivo|2025-02|6.74|720x1600|90|IPS LCD|notch|Unisoc T7225|4|64,128|5500|13|5|Android 14|76.3x167.3x8.1|
+vivo Y05|vivo|2026-02|6.74|720x1600|90|IPS LCD|notch|Unisoc T7225|4|64,128|6500|8|5|Android 16||
+vivo Y17s|vivo|2023-10|6.56|720x1612|60|IPS LCD|notch|MediaTek Helio G85|4,6|64,128|5000|50,2|8|Android 13|75.6x163.7x8.1|186
+vivo Y18|vivo|2024-05|6.56|720x1612|90|IPS LCD|notch|MediaTek Helio G85|4,6,8|64,128|5000|50|8|Android 14|75.6x163.6x8.4|185
+vivo Y18e|vivo|2024-05|6.56|720x1612|90|IPS LCD|notch|MediaTek Helio G85|4|64|5000|13|5|Android 14|75.6x163.6x8.4|185
+vivo Y18i|vivo|2024-08|6.56|720x1612|90|IPS LCD|notch|Unisoc T612|4|64|5000|13|5|Android 14|75.6x163.6x8.4|185
+vivo Y18t|vivo|2024-11|6.56|720x1612|90|IPS LCD|notch|Unisoc T612|4|128|5000|50|8|Android 14|75.6x163.6x8.4|185
+vivo Y19e|vivo|2025-03|6.74|720x1600|90|IPS LCD|notch|Unisoc T7225|4|64|5500|13|5|Android 14|76.3x167.3x8.1|199
+vivo Y19s|vivo|2024-11|6.68|720x1608|90|IPS LCD|hole|Unisoc T612|4,6|128|5500|50|5|Android 14|76.1x165.7x8.1|198
+vivo Y19 5G|vivo|2025-05|6.74|720x1600|90|IPS LCD|notch|MediaTek Dimensity 6300|4,6|64,128|5500|13|5|Android 15|76.3x167.3x8.2|199
+vivo Y19s 5G|vivo|2025-10|6.74|720x1600|90|IPS LCD|notch|MediaTek Dimensity 6300|4,6|64,128|6000|13|5|Android 15|76.3x167.3x8.2|204
+vivo Y21d|vivo|2025-09|6.68|720x1608|90|IPS LCD|hole|Unisoc T7225|6,8|128|6500|50|5|Android 15||
+vivo Y27|vivo|2023-07|6.64|1080x2388|60|IPS LCD|notch|MediaTek Helio G85|6|128|5000|50,2|8|Android 13|76.2x164.1x8.1|190
+vivo Y27s|vivo|2023-10|6.64|1080x2388|90|IPS LCD|notch|Snapdragon 680|8|128,256|5000|50,2|8|Android 13|76.2x164.2x8.2|192
+vivo Y28|vivo|2024-07|6.68|720x1608|90|IPS LCD|hole|MediaTek Helio G85|6,8|128,256|6000|50|8|Android 14|76x165.7x8|199
+vivo Y29|vivo|2025-02|6.68|720x1608|120|IPS LCD|hole|Snapdragon 685|6,8|128,256|6500|50|8|Android 15|76.1x165.8x8.1|208
+vivo Y29 5G|vivo|2024-12|6.68|720x1608|120|IPS LCD|hole|MediaTek Dimensity 6300|4,6,8|128,256|5500|50|8|Android 14|76.1x165.8x8.1|198
+vivo Y31 5G|vivo|2025-09|6.68|720x1608|120|IPS LCD|hole|Snapdragon 4 Gen 2|4,6|128|6500|50|8|Android 15|76.3x166.1x8.4|209
+vivo Y31 Pro 5G|vivo|2025-09|6.72|1080x2408|120|IPS LCD|hole|MediaTek Dimensity 7300|8|128,256|6500|50,2|8|Android 15|76.3x165.7x8.1|204
+vivo Y39 5G|vivo|2025-03|6.68|720x1608|120|IPS LCD|hole|Snapdragon 4 Gen 2|8|128,256|6500|50,2|8|Android 15|76.3x165.7x8.3|205
+vivo Y50e 5G|vivo|2025-11|6.74|720x1600|~90|IPS LCD|notch|MediaTek Dimensity 6300|4,6|128|6000|13|5|Android 15||
+vivo Y51 Pro 5G|vivo|2026-03|6.75|720x1570|~120|IPS LCD|hole|MediaTek Dimensity 7360|8|128,256|7200|50|8|Android 16||
+vivo Y56 5G|vivo|2023-02|6.58|1080x2408|60|IPS LCD|notch|MediaTek Dimensity 700|4,8|128|5000|50,2|16|Android 13|75.6x164.1x8.2|184
+vivo Y58 5G|vivo|2024-06|6.72|1080x2408|120|IPS LCD|hole|Snapdragon 4 Gen 2|8|128|6000|50,2|8|Android 14|76x165.7x8|199
+vivo Y100|vivo|2023-02|6.38|1080x2400|90|AMOLED|notch|MediaTek Dimensity 900|8|128|4500|64,2,2|16|Android 13|73.5x158.9x7.7|181
+vivo Y200 5G|vivo|2023-10|6.67|1080x2400|120|AMOLED|hole|Snapdragon 4 Gen 1|8|128,256|4800|64,2|16|Android 13|74.9x162.4x7.7|190
+vivo Y200e 5G|vivo|2024-02|6.67|1080x2400|120|AMOLED|hole|Snapdragon 4 Gen 2|6,8|128|5000|50,2|16|Android 14|75.8x163.2x7.8|185
+vivo Y200 Pro 5G|vivo|2024-05|6.78|1080x2400|120|AMOLED|hole|Snapdragon 695|8|128|5000|64,2|16|Android 14|74.8x164.4x7.5|172
+vivo Y300 5G|vivo|2024-11|6.67|1080x2400|120|AMOLED|hole|Snapdragon 4 Gen 2|8|128,256|5000|50,2|32|Android 14|75.9x163.2x7.8|188
+vivo Y300 Plus 5G|vivo|2024-10|6.78|1080x2400|120|AMOLED|hole|Snapdragon 695|8|128|5000|50,2|32|Android 14|74.9x164.4x7.5|183
+vivo Y400 5G|vivo|2025-08|6.67|1080x2400|120|AMOLED|hole|Snapdragon 4 Gen 2|8|128,256|6000|50,2|32|Android 15|75x162.3x7.9|197
+vivo Y400 Pro 5G|vivo|2025-06|6.77|1080x2392|120|AMOLED|hole|MediaTek Dimensity 7300|8|128,256|5500|50,2|32|Android 15|75x163.7x7.5|182
+iQOO Z7 5G|iQOO|2023-03|6.38|1080x2400|90|AMOLED|notch|MediaTek Dimensity 920|6,8|128|4500|64,2|16|Android 13|74x158.9x7.8|173
+iQOO Z7s 5G|iQOO|2023-05|6.38|1080x2400|90|AMOLED|notch|Snapdragon 695|6,8|128|4500|64,2|16|Android 13|74x158.9x7.8|172
+iQOO Z7 Pro 5G|iQOO|2023-08|6.78|1080x2400|120|AMOLED|hole|MediaTek Dimensity 7200|8|128,256|4600|64,2|16|Android 13|74.8x164.1x7.4|175
+iQOO Z9 5G|iQOO|2024-03|6.67|1080x2400|120|AMOLED|hole|MediaTek Dimensity 7200|8|128,256|5000|50,2|16|Android 14|75.8x163.2x7.8|188
+iQOO Z9x 5G|iQOO|2024-05|6.72|1080x2408|120|IPS LCD|hole|Snapdragon 6 Gen 1|4,6,8|128|6000|50,2|8|Android 14|76x165.7x8|199
+iQOO Z9 Lite 5G|iQOO|2024-07|6.56|720x1612|90|IPS LCD|notch|MediaTek Dimensity 6300|4,6|128|5000|50,2|8|Android 14|75.8x163.6x8.4|185
+iQOO Z9s 5G|iQOO|2024-08|6.77|1080x2392|120|AMOLED|hole|MediaTek Dimensity 7300|8,12|128,256|5500|50,2|16|Android 14|75x163.7x7.5|182
+iQOO Z9s Pro 5G|iQOO|2024-08|6.77|1080x2392|120|AMOLED|hole|Snapdragon 7 Gen 3|8,12|128,256|5500|50,8|16|Android 14|75.9x163.7x7.5|185
+iQOO Z10 5G|iQOO|2025-04|6.77|1080x2392|120|AMOLED|hole|Snapdragon 7s Gen 3|8,12|128,256|7300|50,2|32|Android 15|76.4x163.4x7.9|199
+iQOO Z10x 5G|iQOO|2025-04|6.72|1080x2408|120|IPS LCD|hole|MediaTek Dimensity 7300|6,8|128,256|6500|50,2|8|Android 15|76.3x165.7x8.1|204
+iQOO Z10 Lite 5G|iQOO|2025-06|6.74|720x1600|90|IPS LCD|notch|MediaTek Dimensity 6300|4,6,8|128,256|6000|50,2|5|Android 15|76.3x167.3x8.2|202
+iQOO Z10R 5G|iQOO|2025-07|6.77|1080x2392|120|AMOLED|hole|MediaTek Dimensity 7400|8,12|128,256|5700|50,2|32|Android 15|76.7x163.3x7.4|183
+iQOO Z11x 5G|iQOO|2026-03|6.76|1080x2408|120|IPS LCD|hole|MediaTek Dimensity 7400|6,8|128,256|7200|50,2|32|Android 16||
+iQOO Z11 5G|iQOO|2026-04|6.83|1260x2800|144|AMOLED|hole|Snapdragon 7s Gen 4|8,12|128,256|9020|50,2|32|Android 16||
+iQOO Neo 7 Pro 5G|iQOO|2023-07|6.78|1080x2400|120|AMOLED|hole|Snapdragon 8+ Gen 1|8,12|128,256|5000|50,8,2|16|Android 13|76.9x164.6x8.6|199
+iQOO Neo 7 5G|iQOO|2023-02|6.78|1080x2400|120|AMOLED|hole|MediaTek Dimensity 8200|8,12|128,256|5000|64,2,2|16|Android 13|76.9x164.8x8.6|193
+iQOO Neo 9 Pro 5G|iQOO|2024-02|6.78|1260x2800|144|AMOLED|hole|Snapdragon 8 Gen 2|8,12|128,256|5160|50,8|16|Android 14|75.7x163.5x8.3|190
+iQOO Neo 10R|iQOO|2025-03|6.78|1260x2800|144|AMOLED|hole|Snapdragon 8s Gen 3|8,12|128,256|6400|50,8|32|Android 15|75.9x163.7x8|196
+iQOO Neo 10|iQOO|2025-05|6.78|1260x2800|144|AMOLED|hole|Snapdragon 8s Gen 4|8,12,16|128,256,512|7000|50,8|32|Android 15|75.9x163.7x8.1|206
+iQOO 13|iQOO|2024-12|6.82|1440x3168|144|AMOLED|hole|Snapdragon 8 Elite|12,16|256,512|6000|50,50,50|32|Android 15|76.7x163.4x8.1|213
+iQOO 15|iQOO|2025-11|6.85|1440x3168|144|AMOLED|hole|Snapdragon 8 Elite Gen 5|12,16|256,512|7000|50,50,50|32|Android 16|76.8x163.7x8.1|220
+iQOO 15R|iQOO|2026-02|6.59|1260x2750|144|AMOLED|hole|Snapdragon 8 Gen 5|8,12|256,512|7600|50,8|32|Android 16|74.4x157.6x7.9|202
+
+# ---------------------------------------------------------------- OPPO
+OPPO A18|OPPO|2023-10|6.56|720x1612|90|IPS LCD|notch|MediaTek Helio G85|4|64,128|5000|8,2|5|Android 13|75.03x163.74x8.16|188
+OPPO A38|OPPO|2023-09|6.56|720x1612|90|IPS LCD|notch|MediaTek Helio G85|4,6|128|5000|50,2|5|Android 13|75.03x163.74x8.16|190
+OPPO A54|OPPO|2021-04|6.51|720x1600|60|IPS LCD|hole|MediaTek Helio P35|4,6|64,128|5000|13,2,2|16|Android 10|75.7x163.6x8.4|192
+OPPO A3|OPPO|2024-08|6.67|720x1604|90|IPS LCD|hole|Snapdragon 6s 4G Gen 1|4,6,8|128,256|5100|50|5|Android 14|76.1x165.8x7.7|186
+OPPO A3x|OPPO|2024-10|6.67|720x1604|90|IPS LCD|hole|Snapdragon 6s 4G Gen 1|4|64,128|5100|8|5|Android 14|76.1x165.8x7.7|186
+OPPO A3x 5G|OPPO|2024-08|6.67|720x1604|120|IPS LCD|hole|MediaTek Dimensity 6300|4|64,128|5100|8|5|Android 14|76.1x165.8x7.7|187
+OPPO A3 Pro 5G|OPPO|2024-06|6.67|720x1604|120|IPS LCD|hole|MediaTek Dimensity 6300|8|128,256|5100|50,2|8|Android 14|76.1x165.8x7.7|186
+OPPO A5|OPPO|2025-05|6.67|720x1604|90|IPS LCD|hole|Snapdragon 6s 4G Gen 1|4,6,8|128,256|6000|50,2|5|Android 15|76.2x165.7x8|193
+OPPO A5 5G|OPPO|2025-06|6.67|720x1604|120|IPS LCD|hole|MediaTek Dimensity 6300|6,8|128|6000|50,2|8|Android 15|76.2x165.7x8|194
+OPPO A5x|OPPO|2025-05|6.67|720x1604|90|IPS LCD|hole|Snapdragon 6s 4G Gen 1|4|64,128|6000|32|5|Android 15|76.2x165.7x8|193
+OPPO A5x 5G|OPPO|2025-05|6.67|720x1604|120|IPS LCD|hole|MediaTek Dimensity 6300|4|128|6000|32|5|Android 15|76.2x165.7x8|193
+OPPO A5 Pro 5G|OPPO|2025-04|6.67|720x1604|120|IPS LCD|hole|MediaTek Dimensity 6300|8|128,256|5800|50,2|8|Android 15|75.5x164.8x7.8|194
+OPPO A6 5G|OPPO|2026-01|6.75|720x1570|120|IPS LCD|hole|MediaTek Dimensity 6300|4,6|128,256|7000|50,2|8|Android 15|78.2x166.6x8.6|216
+OPPO A6x 5G|OPPO|2025-12|6.75|720x1570|120|IPS LCD|hole|MediaTek Dimensity 6300|4,6|64,128|6500|13|5|Android 15|78.2x166.6x8.6|212
+OPPO A6s 5G|OPPO|2026-03|6.75|720x1570|120|IPS LCD|hole|MediaTek Dimensity 6300|4,6|128|7000|50,2|8|Android 16||
+OPPO A6 Pro 5G|OPPO|2026-01|6.57|1080x2372|120|AMOLED|hole|MediaTek Dimensity 6300|8|128,256|7000|50,2|16|Android 15|75.8x158.2x8|185
+OPPO F25 Pro 5G|OPPO|2024-02|6.7|1080x2412|120|AMOLED|hole|MediaTek Dimensity 7050|8|128,256|5000|64,8,2|32|Android 14|74.7x161.6x7.5|177
+OPPO F27 5G|OPPO|2024-08|6.67|1080x2400|120|AMOLED|hole|MediaTek Dimensity 6300|8|128,256|5000|50,2|32|Android 14|75.8x163.1x7.8|187
+OPPO F27 Pro+ 5G|OPPO|2024-06|6.7|1080x2412|120|AMOLED|hole|MediaTek Dimensity 7050|8|128,256|5000|64,2|8|Android 14|74.3x162.7x7.9|177
+OPPO F29 5G|OPPO|2025-03|6.7|1080x2412|120|AMOLED|hole|Snapdragon 6 Gen 1|8|128,256|6500|50,2|16|Android 15|74.7x161.6x7.6|180
+OPPO F29 Pro 5G|OPPO|2025-04|6.7|1080x2412|120|AMOLED|hole|MediaTek Dimensity 7300|8,12|128,256|6000|50,2|16|Android 15|74.7x161.6x7.6|180
+OPPO F31 5G|OPPO|2025-09|6.57|1080x2372|120|AMOLED|hole|MediaTek Dimensity 6300|8|128,256|7000|50,2|16|Android 15|75.8x158.2x8|185
+OPPO F31 Pro 5G|OPPO|2025-09|6.57|1080x2372|120|AMOLED|hole|MediaTek Dimensity 7300|8,12|128,256|7000|50,2|32|Android 15|75.8x158.2x8|190
+OPPO F31 Pro+ 5G|OPPO|2025-09|6.8|1280x2800|120|AMOLED|hole|Snapdragon 7 Gen 3|8,12|256|7000|50,2|32|Android 15|77.1x162.8x7.7|195
+OPPO F33 5G|OPPO|2026-04|6.57|1080x2372|120|AMOLED|hole|MediaTek Dimensity 6360|6,8|128,256|7000|50,2|16|Android 16||
+OPPO F33 Pro 5G|OPPO|2026-04|6.57|1080x2372|120|AMOLED|hole|MediaTek Dimensity 6360 Max|8|128,256|7000|50,2|50|Android 16||
+OPPO K12x 5G|OPPO|2024-07|6.67|720x1604|120|IPS LCD|hole|MediaTek Dimensity 6300|6,8|128,256|5100|32,2|8|Android 14|76.1x165.8x7.7|186
+OPPO K13 5G|OPPO|2025-04|6.67|1080x2400|120|AMOLED|hole|Snapdragon 6 Gen 4|8,12|128,256,512|7000|50,2|16|Android 15|75.8x163.1x8.5|208
+OPPO K13x 5G|OPPO|2025-06|6.67|720x1604|120|IPS LCD|hole|MediaTek Dimensity 6300|4,6,8|128,256|6000|50,2|8|Android 15|76.2x165.7x8|194
+OPPO K13 Turbo 5G|OPPO|2025-08|6.8|1280x2800|120|AMOLED|hole|MediaTek Dimensity 8450|8,12|128,256|7000|50,2|16|Android 15|77.2x162.8x8.3|207
+OPPO K13 Turbo Pro 5G|OPPO|2025-08|6.8|1280x2800|120|AMOLED|hole|Snapdragon 8s Gen 4|8,12|256|7000|50,2|16|Android 15|77.2x162.8x8.3|208
+OPPO K14x 5G|OPPO|2026-02|6.75|720x1570|120|IPS LCD|hole|MediaTek Dimensity 6300|4,6|128|6500|50|5|Android 15|78.2x166.6x8.6|212
+OPPO K14 5G|OPPO|2026-04|6.75|720x1570|120|IPS LCD|hole|MediaTek Dimensity 6300|4,6,8|128,256|7000|50|8|Android 16||
+OPPO Reno14 5G|OPPO|2025-07|6.59|1256x2760|120|AMOLED|hole|MediaTek Dimensity 8350|8,12,16|256,512|6000|50,50,8|50|Android 15|74.7x157.9x7.4|187
+OPPO Reno14 Pro 5G|OPPO|2025-07|6.83|1272x2800|120|AMOLED|hole|MediaTek Dimensity 8450|12,16|256,512|6200|50,50,50|50|Android 15|77x163.4x7.5|201
+OPPO Reno14 F 5G|OPPO|2025-06|6.57|1080x2372|120|AMOLED|hole|Snapdragon 6 Gen 1|8,12|256,512|6000|50,8,2|32|Android 15|75x158.1x7.7|180
+OPPO Reno15 5G|OPPO|2026-01|6.59|1256x2760|120|AMOLED|hole|Snapdragon 7 Gen 4|8,12|256,512|6500|50,50,8|50|Android 16|74.8x158x7.8|197
+OPPO Reno15 Pro 5G|OPPO|2026-01|6.78|1272x2772|120|AMOLED|hole|MediaTek Dimensity 8450|12|256,512|6500|200,50,50|50|Android 16|76x161.3x7.7|205
+OPPO Reno15 Pro Mini 5G|OPPO|2026-01|6.32|1216x2640|120|AMOLED|hole|MediaTek Dimensity 8450|12|256,512|6200|200,50,50|50|Android 16|72.4x151.2x8|187
+OPPO Reno15 c 5G|OPPO|2026-02|6.57|1080x2372|120|AMOLED|hole|Snapdragon 7 Gen 4|8,12|256|7000|50,8,2|50|Android 16||
+OPPO Find X9|OPPO|2025-11|6.59|1256x2760|120|AMOLED|hole|MediaTek Dimensity 9500|12,16|256,512|7025|50,50,50|32|Android 16|73.9x157x8|203
+OPPO Find X9 Pro|OPPO|2025-11|6.78|1272x2772|120|AMOLED|hole|MediaTek Dimensity 9500|16|512|7500|50,200,50|50|Android 16|76.5x161.3x8.3|224
+OPPO Find N5|OPPO|2025-02|8.12|2248x2480|120|AMOLED|hole|Snapdragon 8 Elite|12,16|256,512,1024|5600|50,50,8|8|Android 15|145.6x160.9x4.2|229
+
+# ---------------------------------------------------------------- OnePlus
+OnePlus Nord 4|OnePlus|2024-07|6.74|1240x2772|120|AMOLED|hole|Snapdragon 7+ Gen 3|8,12,16|128,256,512|5500|50,8|16|Android 14|75x162.6x8|200
+OnePlus Nord 5|OnePlus|2025-07|6.83|1272x2800|144|AMOLED|hole|Snapdragon 8s Gen 3|8,12|256,512|6800|50,8|50|Android 15|77x163.4x8.1|211
+OnePlus Nord 6|OnePlus|2026-04|6.78|1272x2772|165|AMOLED|hole|Snapdragon 8s Gen 4|8,12|256|9000|50,8|32|Android 16||
+OnePlus Nord CE4|OnePlus|2024-04|6.7|1080x2412|120|AMOLED|hole|Snapdragon 7 Gen 3|8|128,256|5500|50,8|16|Android 14|75.3x162.5x8.4|186
+OnePlus Nord CE5|OnePlus|2025-07|6.77|1080x2392|120|AMOLED|hole|MediaTek Dimensity 8350|8,12|128,256|7100|50,8|16|Android 15|76x163.6x8.2|199
+OnePlus Nord CE6|OnePlus|2026-05|6.78|1272x2772|144|AMOLED|hole|Snapdragon 7s Gen 4|8|128,256|8000|50,8|32|Android 16||
+OnePlus Nord CE6 Lite|OnePlus|2026-05|6.72|1080x2400|144|IPS LCD|hole|MediaTek Dimensity 7400|6,8|128,256|7000|50,2|8|Android 16||
+OnePlus 13|OnePlus|2025-01|6.82|1440x3168|120|AMOLED|hole|Snapdragon 8 Elite|12,16,24|256,512,1024|6000|50,50,50|32|Android 15|76.5x162.9x8.5|210
+OnePlus 13R|OnePlus|2025-01|6.78|1264x2780|120|AMOLED|hole|Snapdragon 8 Gen 3|12,16|256,512|6000|50,50,8|16|Android 15|75.8x161.7x8|206
+OnePlus 13s|OnePlus|2025-06|6.32|1216x2640|120|AMOLED|hole|Snapdragon 8 Elite|12|256,512|5850|50,50|32|Android 15|71.7x150.8x8.2|185
+OnePlus 15|OnePlus|2025-11|6.78|1272x2772|165|AMOLED|hole|Snapdragon 8 Elite Gen 5|12,16|256,512|7300|50,50,50|32|Android 16|76.7x161.4x8.1|211
+OnePlus 15R|OnePlus|2025-12|6.83|1272x2800|165|AMOLED|hole|Snapdragon 8 Gen 5|12|256,512|7400|50,8|32|Android 16|77x163.4x8.1|213
+OnePlus 16|OnePlus|2026-11|6.78|~1272x2772|~165|AMOLED|hole|Snapdragon 8 Elite Gen 6|12,16|256,512,1024|9000|||Android 17||
+
+# ---------------------------------------------------------------- Motorola
+Motorola Edge 60|Motorola|2025-06|6.67|1220x2712|120|AMOLED|hole|MediaTek Dimensity 7400|8,12|256,512|5500|50,50,10|50|Android 15|73.1x161.2x7.9|179
+Motorola Edge 60 Fusion|Motorola|2025-04|6.67|1220x2712|120|AMOLED|hole|MediaTek Dimensity 7400|8,12|256,512|5500|50,13|32|Android 15|73x161.2x8.3|180
+Motorola Edge 60 Pro|Motorola|2025-04|6.67|1220x2712|120|AMOLED|hole|MediaTek Dimensity 8350|8,12,16|256,512|6000|50,50,10|50|Android 15|73.1x160.7x8.2|186
+Motorola Edge 60 Stylus|Motorola|2025-04|6.67|1220x2712|120|AMOLED|hole|Snapdragon 7s Gen 2|8|256|5000|50,13|32|Android 15|74.8x162.2x8.3|191
+Motorola Edge 60 Neo|Motorola|2025-09|6.36|1200x2670|120|AMOLED|hole|MediaTek Dimensity 7400|8,12|256,512|5200|50,13,10|32|Android 15|71.2x154.1x8.1|175
+Motorola Edge 70|Motorola|2025-12|6.67|1220x2712|120|AMOLED|hole|Snapdragon 7 Gen 4|8,12|256,512|5000|50,50|50|Android 16|74x159.9x6|159
+Motorola Edge 70 Fusion|Motorola|2026-03|6.78|1272x2772|144|AMOLED|hole|Snapdragon 7s Gen 4|8,12|128,256|7000|50,13|32|Android 16||
+Motorola Edge 70 Pro|Motorola|2026-04|6.78|1272x2772|144|AMOLED|hole|MediaTek Dimensity 8500|8,12|256,512|6500|50,50|50|Android 16||
+Motorola Signature|Motorola|2026-01|6.8|1264x2780|165|AMOLED|hole|Snapdragon 8 Gen 5|12,16|256,512,1024|5200|50,50,50|50|Android 16|76.4x162.1x7|186
+Motorola Razr 60|Motorola|2025-05|6.9|1080x2640|120|AMOLED|hole|MediaTek Dimensity 7400X|8,12|256,512|4500|50,13|32|Android 15|74x171.3x7.3|188
+Motorola Razr 60 Ultra|Motorola|2025-05|7|1224x2992|165|AMOLED|hole|Snapdragon 8 Elite|16|512,1024|4700|50,50|50|Android 15|74x171.5x7.2|199
+Moto G05|Motorola|2025-01|6.67|720x1604|90|IPS LCD|hole|MediaTek Helio G81 Extreme|4,8|64,128,256|5200|50|8|Android 15|76.4x165.7x8.2|188
+Moto G06 Power|Motorola|2025-10|6.88|720x1640|120|IPS LCD|hole|MediaTek Helio G81 Extreme|4,8|64,128,256|7000|50|8|Android 15|77.5x171.4x8.8|220
+Moto G35 5G|Motorola|2024-12|6.72|1080x2400|120|IPS LCD|hole|Unisoc T760|4,8|128,256|5000|50,8|16|Android 14|76.3x166.3x7.8|185
+Moto G37|Motorola|2026-05|6.67|720x1604|120|IPS LCD|hole|MediaTek Dimensity 6400|4|64,128|5200|50|8|Android 16||
+Moto G37 Power 5G|Motorola|2026-05|6.67|720x1604|120|IPS LCD|hole|MediaTek Dimensity 6400|4,8|64,128,256|7000|50|8|Android 16||
+Moto G57 Power|Motorola|2025-11|6.72|1080x2400|120|IPS LCD|hole|Snapdragon 6s Gen 4|8|128,256|7000|50,8|8|Android 16|76.4x166.2x8.6|210
+Moto G67 Power|Motorola|2025-11|6.7|1080x2400|120|IPS LCD|hole|Snapdragon 7s Gen 2|8|128,256|7000|50,8|32|Android 15|76.5x166.2x8.6|210
+Moto G75 5G|Motorola|2024-10|6.78|1080x2388|120|IPS LCD|hole|Snapdragon 6 Gen 3|8|128,256|5000|50,8|16|Android 14|77.2x166.1x8.3|205
+Moto G77 Power 5G|Motorola|2026-06|6.72|1080x2400|120|IPS LCD|hole|MediaTek Dimensity 6400|4,8|128,256|7000|50,8|8|Android 16||
+Moto G86 Power 5G|Motorola|2025-07|6.67|1220x2712|120|AMOLED|hole|MediaTek Dimensity 7400|8|128,256|6720|50,8|32|Android 15|74.7x161.2x8.6|198
+Moto G96 5G|Motorola|2025-07|6.67|1080x2400|144|AMOLED|hole|Snapdragon 7s Gen 2|8|128,256|5500|50,8|32|Android 15|73.3x161.9x7.9|178
+
+# ---------------------------------------------------------------- Nothing / CMF / Google / Apple
+Nothing Phone (3)|Nothing|2025-07|6.67|1260x2800|120|AMOLED|hole|Snapdragon 8s Gen 4|12,16|256,512|5500|50,50,50|50|Android 15|75.6x160.6x9|218
+Nothing Phone (3a) Lite|Nothing|2025-11|6.77|1080x2392|120|AMOLED|hole|MediaTek Dimensity 7300 Pro|8|128,256|5000|50,8,2|16|Android 15|78x164x8.3|199
+Nothing Phone (4a)|Nothing|2026-03|6.78|1224x2720|120|AMOLED|hole|Snapdragon 7s Gen 4|8,12|128,256|5080|50,50,8|32|Android 16||
+Nothing Phone (4a) Pro|Nothing|2026-03|6.83|1260x2800|144|AMOLED|hole|Snapdragon 7 Gen 4|8,12|128,256|5080|50,50,8|32|Android 16||
+CMF Phone 2 Pro|CMF|2025-05|6.77|1080x2392|120|AMOLED|hole|MediaTek Dimensity 7300 Pro|8|128,256|5000|50,50,8|16|Android 15|78x164x7.8|185
+Google Pixel 10|Google|2025-08|6.3|1080x2424|120|AMOLED|hole|Google Tensor G5|12|128,256|4970|48,13,10|10|Android 16|72x152.8x8.6|204
+Google Pixel 10 Pro|Google|2025-08|6.3|1280x2856|120|AMOLED|hole|Google Tensor G5|16|128,256,512,1024|4870|50,48,48|42|Android 16|72x152.8x8.6|207
+Google Pixel 10 Pro XL|Google|2025-08|6.8|1344x2992|120|AMOLED|hole|Google Tensor G5|16|256,512,1024|5200|50,48,48|42|Android 16|76.6x162.8x8.5|232
+Google Pixel 10a|Google|2026-03|6.3|1080x2424|120|AMOLED|hole|Google Tensor G4|8|128,256|5100|48,13|13|Android 16|73x153.9x9|183
+Google Pixel 11|Google|2026-08|6.3|1080x2424|~120|AMOLED|hole|Google Tensor G6|12|256,512|4985|||Android 17||
+iPhone 17|Apple|2025-09|6.3|1206x2622|120|OLED|hole|Apple A19|8|256,512|3692|48,48|18|iOS 26|71.5x149.6x8|177
+iPhone Air|Apple|2025-09|6.5|1260x2736|120|OLED|hole|Apple A19 Pro|12|256,512,1024|3149|48|18|iOS 26|74.7x156.2x5.6|165
+iPhone 17 Pro|Apple|2025-09|6.3|1206x2622|120|OLED|hole|Apple A19 Pro|12|256,512,1024|3988|48,48,48|18|iOS 26|71.9x150x8.8|204
+iPhone 17 Pro Max|Apple|2025-09|6.9|1320x2868|120|OLED|hole|Apple A19 Pro|12|256,512,1024,2048|4832|48,48,48|18|iOS 26|78x163.4x8.8|231
+iPhone 17e|Apple|2026-02|6.1|1170x2532|60|OLED|notch|Apple A19|8|256,512|4005|48|12|iOS 26|71.5x146.7x7.8|169
+iPhone 18 Pro|Apple|2026-09|6.3|1206x2622|120|OLED|hole|Apple A20 Pro|12|256,512,1024,2048|4056|48,48,48|18|iOS 27||
+iPhone 18 Pro Max|Apple|2026-09|6.9|1320x2868|120|OLED|hole|Apple A20 Pro|12|256,512,1024,2048|5391|48,48,48|18|iOS 27||
+
+# ---------------------------------------------------------------- HONOR / HMD / Nokia / others
+HONOR 90|HONOR|2023-09|6.7|1200x2664|120|AMOLED|hole|Snapdragon 7 Gen 1|8,12,16|256,512|5000|200,12,2|50|Android 13|74.1x161.9x7.8|183
+HONOR X9b 5G|HONOR|2024-02|6.78|1220x2652|120|AMOLED|hole|Snapdragon 6 Gen 1|8,12|256|5800|108,5,2|16|Android 13|75.5x163.6x8|185
+HONOR X9c|HONOR|2025-07|6.78|1224x2700|120|AMOLED|hole|Snapdragon 6 Gen 1|8,12|256,512|6600|108,5|16|Android 14|75.1x162.8x8|189
+HONOR X7b|HONOR|2023-12|6.8|1080x2412|90|IPS LCD|hole|Snapdragon 680|6,8|128,256|6000|108,5,2|8|Android 13|77.3x166.7x8.2|199
+HONOR X7c|HONOR|2024-10|6.77|720x1610|120|IPS LCD|hole|Snapdragon 685|6,8|128,256|6000|108,2|8|Android 14|76.9x166.9x8.2|196
+HONOR X7c 5G|HONOR|2025-08|6.8|1080x2412|120|IPS LCD|hole|Snapdragon 4 Gen 2|8|256|5200|50,2|8|Android 14|76.8x166.9x8.2|193
+HONOR X6b|HONOR|2024-06|6.56|720x1612|90|IPS LCD|hole|MediaTek Helio G85|4,6|128,256|5200|50,2|5|Android 14|75.6x163.6x8.4|
+HONOR X6c|HONOR|2025-05|6.61|720x1604|120|IPS LCD|hole|MediaTek Helio G81 Ultra|6|128,256|5300|50|5|Android 15|76.8x163.9x7.9|194
+HONOR 200|HONOR|2024-07|6.7|1200x2664|120|AMOLED|hole|Snapdragon 7 Gen 3|8,12|256,512|5200|50,50,12|50|Android 14|74.6x161.5x7.7|187
+HONOR 200 Pro|HONOR|2024-07|6.78|1224x2700|120|AMOLED|hole|Snapdragon 8s Gen 3|12|512|5200|50,50,12|50|Android 14|75.2x163.3x8.2|199
+HONOR 400|HONOR|2025-05|6.55|1264x2736|120|AMOLED|hole|Snapdragon 7 Gen 3|8,12|256,512|5300|200,12|50|Android 15|74.6x156.5x7.3|184
+HONOR 400 Pro|HONOR|2025-05|6.7|1280x2800|120|AMOLED|hole|Snapdragon 8 Gen 3|12|256,512|5300|200,50,12|50|Android 15|76.1x160.8x8.1|205
+HMD Crest|HMD|2024-07|6.67|1080x2400|90|AMOLED|hole|Unisoc T760|6|128|5000|50,2|50|Android 14||
+HMD Crest Max|HMD|2024-07|6.67|1080x2400|90|AMOLED|hole|Unisoc T760|8|256|5000|64,5,2|50|Android 14||
+HMD Fusion|HMD|2024-11|6.56|720x1612|90|IPS LCD|hole|Snapdragon 4 Gen 2|4,6,8|128,256|5000|108,2|50|Android 14|75.5x164.2x8.3|203
+HMD Skyline|HMD|2024-09|6.55|1080x2400|144|AMOLED|hole|Snapdragon 7s Gen 2|8,12|128,256|4600|108,50,13|50|Android 14|76x160x9|210
+HMD Vibe 5G|HMD|2025-09|6.67|720x1604|90|IPS LCD|hole|Unisoc T760|4|128|5000|50,2|8|Android 15||
+Nokia C10|Nokia|2021-06|6.52|720x1600|60|IPS LCD|notch|Unisoc SC7331E|1,2|16,32|3000|5|5|Android 11||
+Nokia C30|Nokia|2021-10|6.82|720x1600|60|IPS LCD|notch|Unisoc SC9863A|2,3|32,64|6000|13,2|5|Android 11|79.1x177.7x9.9|237
+Nokia G42 5G|Nokia|2023-09|6.56|720x1612|90|IPS LCD|notch|Snapdragon 480+|4,6,8|128,256|5000|50,2,2|8|Android 13|75.8x165x8.6|194
+Nokia 3.4|Nokia|2020-10|6.39|720x1560|60|IPS LCD|hole|Snapdragon 460|3,4|32,64|4000|13,5,2|8|Android 10|76x161x8.7|180
+JioPhone Next|Jio|2021-11|5.45|720x1440|60|IPS LCD||Snapdragon 215|2|32|3500|13|8|Android 11||
+Ai+ Pulse|Ai+|2025-07|6.75|720x1600|90|IPS LCD|notch|Unisoc T615|4,6|64,128|5000|50|5|Android 15||
+Ai+ Nova 5G|Ai+|2025-07|6.75|720x1600|120|IPS LCD|notch|Unisoc T8200|6,8|128|5000|50|5|Android 15||
+Ai+ Pulse 2|Ai+|2026-03|6.75|720x1600|120|IPS LCD|notch|Unisoc T7250|4,6|64,128|6000|50|8|Android 16||
+Ai+ Nova 2 5G|Ai+|2026-03|6.75|720x1600|120|IPS LCD|notch|Unisoc T8200|4,6|128|6000|50|8|Android 16||
+Micromax IN 1|Micromax|2021-03|6.67|1080x2400|60|IPS LCD|hole|MediaTek Helio G80|4,6|64,128|5000|48,2,2|8|Android 10|76.6x165.2x8.9|195
+Micromax IN 1b|Micromax|2020-11|6.52|720x1600|60|IPS LCD|notch|MediaTek Helio G35|2,4|32,64|5000|13,2|8|Android 10|76x165x8.9|188
+Micromax IN 2b|Micromax|2021-08|6.52|720x1600|60|IPS LCD|notch|Unisoc T610|4,6|64|5000|13,2|5|Android 11|75.9x164.3x8.6|190
+Micromax IN 2c|Micromax|2022-04|6.52|720x1600|60|IPS LCD|notch|Unisoc T610|3|32|5000|8|5|Android 11||
+Micromax IN Note 1|Micromax|2020-11|6.67|1080x2400|60|IPS LCD|hole|MediaTek Helio G85|4|64,128|5000|48,5,2,2|16|Android 10||196
+Micromax IN Note 2|Micromax|2022-01|6.43|1080x2400|60|AMOLED|hole|MediaTek Helio G95|4|64|5000|48,5,2,2|16|Android 11|73.7x159.9x8.3|205
+realme 11 5G|realme|2023-08|6.72|1080x2400|120|IPS LCD|hole|MediaTek Dimensity 6100+|8|128,256|5000|108,2|16|Android 13|76x165.7x8.1|190
