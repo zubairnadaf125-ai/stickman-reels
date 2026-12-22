@@ -16,6 +16,7 @@ const FIRST = {
   'apple 15': 'iPhone 15', 'oneplus nord ce 3 lite': 'OnePlus Nord CE 3 Lite 5G', 'one plus 12': 'OnePlus 12', 'moto g54': 'Moto G54 5G', 'motorola edge 50 fusion': 'Motorola Edge 50 Fusion',
   'infinix hot 40i': 'Infinix Hot 40i', 'infinix gt 20 pro': 'Infinix GT 20 Pro', 'tecno pova 5': 'TECNO Pova 5', 'techno spark 20': 'TECNO Spark 20', 'itel a70': 'itel A70', 'lava agni 3': 'Lava Agni 3 5G',
   'nothing phone 2a': 'Nothing Phone (2a)', 'cmf phone 1': 'CMF Phone 1', 'pixel 8a': 'Google Pixel 8a', 'iqoo z9': 'iQOO Z9 5G', 'iqoo neo 10r': 'iQOO Neo 10R', 'rog phone 8': 'ASUS ROG Phone 8',
+  'reno 16': 'OPPO Reno16 5G', 'reno 15': 'OPPO Reno15 5G', 'oppo reno 12': 'OPPO Reno12 5G', 'reno 16c': 'OPPO Reno16 c 5G', 'a18 5g': 'Galaxy A18', 'z fold 8 ultra': 'Galaxy Z Fold8 Ultra', 'xiaomi 18 pro': 'Xiaomi 18 Pro',
 };
 test('typed names find the right phone', () => { for (const [q, n] of Object.entries(FIRST)) assert.equal(top(q)[0], n, `"${q}" gave ${top(q, 4)}`); });
 
@@ -23,6 +24,9 @@ const MESSY = {
   'redmii note 12': 'Redmi Note 12', 'remdi note 11': 'Redmi Note 11', 'samsng a14': 'Galaxy A14', 'infnix hot 30': 'Infinix Hot 30', 'relme c55': 'realme C55', 'redminote12': 'Redmi Note 12', 'galaxya14': 'Galaxy A14',
   'a 14 samsung': 'Galaxy A14', 'REDMI NOTE-12': 'Redmi Note 12', 'iphone13': 'iPhone 13', 'vivo y 21': 'vivo Y21', 'mi 11x': 'Xiaomi Mi 11X', 'oppo reno 8': 'OPPO Reno8', 'realme 9 i': 'realme 9i', 'poco x 3': 'POCO X3',
 };
+test('the bigger models of the same name are offered too', () => {
+  for (const [q, n] of [['pixel 11 pro', 'Google Pixel 11 Pro XL'], ['pixel 10 pro', 'Google Pixel 10 Pro Fold'], ['iphone 18 pro', 'iPhone 18 Pro Max'], ['reno 16', 'OPPO Reno16 c 5G']]) assert.ok(top(q, 6).includes(n), `"${q}" gave ${top(q, 6)}`);
+});
 test('spelling mistakes and missing spaces', () => { for (const [q, n] of Object.entries(MESSY)) assert.ok(top(q, 3).includes(n), `"${q}" gave ${top(q, 5)}`); });
 
 const HINDI = {

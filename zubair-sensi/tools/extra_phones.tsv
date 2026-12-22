@@ -73,7 +73,7 @@ Infinix Note 50 Pro+ 5G|Infinix|2025-03|6.78|1080x2436|144|AMOLED|hole|MediaTek 
 Infinix Note 50x 5G|Infinix|2025-03|6.67|720x1600|120|IPS LCD|hole|MediaTek Dimensity 7300|6,8|128|5500|50|8|Android 15|75.8x165x8|198
 Infinix Note 50s 5G|Infinix|2025-04|6.78|1080x2436|144|AMOLED|hole|MediaTek Dimensity 7300|8|128,256|5500|64,2|13|Android 15|74.4x164.2x7.6|180
 Infinix Note Edge|Infinix|2026-01|6.78|1208x2644|120|AMOLED|hole|MediaTek Dimensity 7100|8|128,256|6500|50|13|Android 16||
-Infinix Note 60|Infinix|2026-03|6.78|1208x2644|~144|AMOLED|hole|MediaTek Dimensity 7400|8|256|6500|50,8|13|Android 16||
+Infinix Note 60|Infinix|2026-03|6.78|1208x2644|144|AMOLED|hole|MediaTek Dimensity 7400 Ultimate|8|256|6500|50,8|13|Android 16|77.2x162.4x7.5|199
 Infinix Note 60 Pro|Infinix|2026-03|6.78|1208x2644|~144|AMOLED|hole|Snapdragon 7s Gen 4|8,12|256|6500|50,8|13|Android 16||
 Infinix Zero 8i|Infinix|2020-12|6.85|1080x2460|90|IPS LCD|hole|MediaTek Helio G90T|8|128|4500|48,8,2|16|Android 10|76.1x168.7x9.1|210
 Infinix Zero X Neo|Infinix|2021-09|6.78|1080x2460|90|IPS LCD|hole|MediaTek Helio G95|8|128|5000|48,8,2|16|Android 11|76.4x168.9x8.7|
@@ -109,7 +109,7 @@ Infinix Smart 9 HD|Infinix|2025-01|6.7|720x1600|90|IPS LCD|hole|MediaTek Helio G
 Infinix Smart 10|Infinix|2025-07|6.67|720x1600|120|IPS LCD|hole|Unisoc T7250|4|64|5000|8|8|Android 15|77x165.6x8.25|187
 Infinix Smart 10 HD|Infinix|2025-07|6.6|~720x1612|90|IPS LCD|hole|Unisoc T7100|2,3|64|5000|8|8|Android 15||
 Infinix Smart 10 Plus|Infinix|2025-08|6.67|720x1600|120|IPS LCD|hole|Unisoc T7250|4,8|128|6000|8|8|Android 15||
-Infinix Smart 20|Infinix|2026-02|6.78|~720x1576|~120|IPS LCD|hole|MediaTek Helio G81 Ultimate|4|64,128|5200|13|8|Android 16||
+Infinix Smart 20|Infinix|2026-02|6.78|~720x1576|120|IPS LCD|hole|MediaTek Helio G81 Ultimate|4|64,128|5200|13|8|Android 16||
 
 # ---------------------------------------------------------------- Tecno
 TECNO Spark 6 Air|TECNO|2020-07|7|720x1640|60|IPS LCD|notch|MediaTek Helio A22|2,3|32,64|6000|13,2|8|Android 10|79.3x174.7x9.3|216
@@ -401,7 +401,7 @@ realme P4 5G|realme|2025-08|6.77|1080x2392|144|AMOLED|hole|MediaTek Dimensity 74
 realme P4 Pro 5G|realme|2025-08|6.8|1280x2800|144|AMOLED|hole|Snapdragon 7 Gen 4|8,12|128,256|7000|50,8|50|Android 15|76.2x162.3x7.68|187
 realme P4x 5G|realme|2025-12|6.72|1080x2400|144|IPS LCD|hole|MediaTek Dimensity 7400|6,8|128,256|7000|50,2|8|Android 15|76.2x165.6x8.39|208
 realme P4 Power 5G|realme|2026-01|6.8|1280x2800|144|AMOLED|hole|MediaTek Dimensity 7400|8,12|128,256|10001|50,8|16|Android 16|76.5x162.3x9.08|219
-realme P4 Lite|realme|2026-03|6.8|720x1570|~120|IPS LCD|hole|MediaTek Dimensity 6300|4,6|64,128|7000|||||212
+realme P4 Lite 5G|realme|2026-03|6.8|720x1570|144|IPS LCD|hole|MediaTek Dimensity 6300|4,6|64,128|7000|13|5|||212
 realme GT 6|realme|2024-06|6.78|1264x2780|120|AMOLED|hole|Snapdragon 8s Gen 3|8,12,16|256,512|5500|50,50,8|32|Android 14|75.1x162x8.6|199
 realme GT 6T 5G|realme|2024-05|6.78|1264x2780|120|AMOLED|hole|Snapdragon 7+ Gen 3|8,12|128,256,512|5500|50,8|32|Android 14|75.1x162x8.65|191
 realme GT 7|realme|2025-05|6.78|1264x2780|120|AMOLED|hole|MediaTek Dimensity 9400e|8,12|256,512|7000|50,50,8|32|Android 15|76.1x162.4x8.3|206
@@ -419,9 +419,9 @@ Redmi Note 15 SE 5G|Redmi|2026-03|6.77|1080x2392|~120|AMOLED|hole|Snapdragon 6 G
 Redmi Note 15 Pro|Redmi|2025-12|6.77|1080x2392|120|AMOLED|hole|MediaTek Helio G200 Ultra|8,12|256,512|6500|200,8|32|Android 15|75.4x164x8|195
 Redmi Note 15 Pro 5G|Redmi|2026-01|6.83|1280x2772|120|AMOLED|hole|MediaTek Dimensity 7400 Ultra|8,12|128,256|6580|200,8|20|Android 15|78.1x163.6x7.96|210
 Redmi Note 15 Pro+ 5G|Redmi|2026-01|6.83|1280x2772|120|AMOLED|hole|Snapdragon 7s Gen 4|8,12|256,512|6500|200,8|32|Android 15|78.3x163.3x8.19|208
-Redmi Note 17|Redmi|2026-09|6.99|~1080x2400|~120|IPS LCD|hole|Snapdragon 6s 4G Gen 2|4,6,8|128,256|7700|||||
-Redmi Note 17 5G|Redmi|2026-08|6.99|~1080x2400|~120|IPS LCD|hole|Snapdragon 4 Gen 4|6,8|128,256|8000|||||
-Redmi Note 17 Pro 5G|Redmi|2026-08|6.83|~1280x2772|~120|AMOLED|hole|Snapdragon 6s Gen 4|8|256|8340||16|||
+Redmi Note 17|Redmi|2026-09|6.99|~1080x2396|~120||hole|Snapdragon 6s 4G Gen 2|4,6,8|128,256|7700|||||
+Redmi Note 17 5G|Redmi|2026-08|6.99|1080x2396|120|AMOLED|hole|Snapdragon 4 Gen 4|6,8|128|8000|||Android 16|79.1x169.7x8.4|225
+Redmi Note 17 Pro 5G|Redmi|2026-09|6.83|1280x2772|120|AMOLED|hole|Snapdragon 6s Gen 4|8|128,256|9000||16||78.3x163.5x8.6|223
 Redmi 15|Redmi|2025-08|6.9|1080x2340|144|IPS LCD|hole|Snapdragon 685|6,8|128,256|7000|50|8|Android 15|80.5x169.5x8.4|214
 Redmi 15 5G|Redmi|2025-08|6.9|1080x2340|144|IPS LCD|hole|Snapdragon 6s Gen 3|6,8|128,256|7000|50|8|Android 15|80.5x169.5x8.4|217
 Redmi 15C|Redmi|2025-09|6.9|720x1600|120|IPS LCD|notch|MediaTek Helio G81 Ultra|4,6,8|128,256|6000|50|8|Android 15|79.5x171.6x7.99|205
@@ -433,7 +433,7 @@ Redmi A7 Pro|Redmi|2026-03|6.9|720x1600|120|IPS LCD|notch|Unisoc T7250|4|64,128|
 Redmi A7 Pro 5G|Redmi|2026-04|6.9|720x1600|120|IPS LCD|notch|Unisoc T8300|4|64,128|6300|32|8|Android 16||
 Redmi 17|Redmi|2026-06|6.9|720x1600|120|IPS LCD|hole|MediaTek Helio G91 Ultra|4,6|128,256|7500|50|8|Android 16||
 Redmi 17 5G|Redmi|2026-06|6.9|720x1600|120|IPS LCD|hole|Snapdragon 4 Gen 5|4,6,8|128,256|7500|50|8|Android 16||
-Redmi Turbo 5|Redmi|2026-01|6.59|~1156x2510|120|AMOLED|hole|MediaTek Dimensity 8500|8,12,16|256,512|7560|50,8|20|Android 16||
+Redmi Turbo 5|Redmi|2026-01|6.59|1268x2756|120|AMOLED|hole|MediaTek Dimensity 8500|8,12,16|256,512|7560|50,8|20|Android 16||
 Redmi K90|Redmi|2025-10|6.59|1156x2510|120|AMOLED|hole|Snapdragon 8 Elite|12,16|256,512,1024|7100|50,50,8|20|Android 16|75.3x157.5x8|206
 Redmi K90 Pro Max|Redmi|2025-10|6.9|1200x2608|120|AMOLED|hole|Snapdragon 8 Elite Gen 5|12,16|256,512,1024|7560|50,50,50|32|Android 16|77.8x163.3x7.9|218
 POCO C71|POCO|2025-04|6.88|720x1640|120|IPS LCD|notch|Unisoc T7250|4,6|64,128|5200|32|8|Android 15|77.8x171.8x8.26|193
@@ -451,7 +451,7 @@ POCO F7 Pro|POCO|2025-03|6.67|1440x3200|120|AMOLED|hole|Snapdragon 8 Gen 3|12|25
 POCO F7 Ultra|POCO|2025-03|6.67|1440x3200|120|AMOLED|hole|Snapdragon 8 Elite|12,16|256,512|5300|50,50,32|32|Android 15|75x160.3x8.4|212
 POCO F8 Pro|POCO|2025-11|6.59|1156x2510|120|AMOLED|hole|Snapdragon 8 Elite|12|256,512|6210|50,50,8|20|Android 16|75.3x157.5x8|199
 POCO F8 Ultra|POCO|2025-11|6.9|1200x2608|120|AMOLED|hole|Snapdragon 8 Elite Gen 5|12,16|256,512|6500|50,50,50|32|Android 16|77.8x163.3x7.9|218
-POCO X8 5G|POCO|2026-06|6.83|1280x2772|120|AMOLED|hole|Snapdragon 6s Gen 4|6,8,12|128,256|8340|50,8|20|Android 16||
+POCO X8 5G|POCO|2026-09|6.83|1280x2772|120|AMOLED|hole|Snapdragon 6s Gen 4|6,8,12|128,256|9000|50,8|20|Android 16||
 POCO X8 Pro 5G|POCO|2026-03|6.59|1268x2756|120|AMOLED|hole|MediaTek Dimensity 8500|8,12|256,512|6500|50,8|20|Android 16||
 POCO X8 Pro Max 5G|POCO|2026-03|6.83|1280x2772|120|AMOLED|hole|MediaTek Dimensity 9500s|12|256,512|8500|50,8|20|Android 16||
 Xiaomi 15T|Xiaomi|2025-09|6.83|1280x2772|120|AMOLED|hole|MediaTek Dimensity 8400 Ultra|12|256,512|5500|50,50,12|32|Android 15|78x163.2x7.5|194
@@ -460,16 +460,16 @@ Xiaomi 17|Xiaomi|2025-09|6.3|1220x2656|120|AMOLED|hole|Snapdragon 8 Elite Gen 5|
 Xiaomi 17 Pro|Xiaomi|2025-09|6.3|1220x2656|120|AMOLED|hole|Snapdragon 8 Elite Gen 5|12,16|256,512,1024|6300|50,50,50|50|Android 16|71.8x151.1x8|192
 Xiaomi 17 Pro Max|Xiaomi|2025-09|6.9|1200x2608|120|AMOLED|hole|Snapdragon 8 Elite Gen 5|12,16|512,1024|7500|50,50,50|50|Android 16|77.6x162.9x8|219
 Xiaomi 17 Ultra|Xiaomi|2025-12|6.9|1200x2608|120|AMOLED|hole|Snapdragon 8 Elite Gen 5|12,16|512,1024|6800|50,200,50|50|Android 16|77.6x162.9x8.3|219
-Xiaomi 17T|Xiaomi|2026-09|6.59|~1268x2756|120|AMOLED|hole|MediaTek Dimensity 8500|12|256,512|6500|||Android 16||
+Xiaomi 17T|Xiaomi|2026-09|6.59|1268x2756|120|AMOLED|hole|MediaTek Dimensity 8500|12|256,512|6500|||Android 16||
 Xiaomi 17T Pro|Xiaomi|2026-09|6.83|1280x2772|144|AMOLED|hole|MediaTek Dimensity 9500|12|256,512|7000|||Android 16||
 
 # ---------------------------------------------------------------- Samsung
 Galaxy A07|Samsung|2025-08|6.7|720x1600|90|PLS LCD|notch|MediaTek Helio G99|4,6,8|64,128,256|5000|50,2|8|Android 15|77.4x167.4x7.6|184
 Galaxy A07 5G|Samsung|2026-01|6.7|720x1600|120|PLS LCD|notch|MediaTek Dimensity 6300|4,6|64,128|6000|50,2|8|Android 16|77.4x167.4x8.2|199
-Galaxy A08|Samsung|2026-08|6.7|720x1600|~90|PLS LCD|notch|MediaTek Helio G99|4,6|64,128,256|6000|50,2|8|Android 16||
+Galaxy A08|Samsung|2026-09|6.7|720x1600|90|PLS LCD|notch|MediaTek Helio G99+|4,6,8|64,128,256|6000|50,2|8|Android 17||
 Galaxy A17|Samsung|2025-08|6.7|1080x2340|90|AMOLED|notch|MediaTek Helio G99|4,6,8|128,256|5000|50,5,2|13|Android 15|77.9x164.4x7.5|190
 Galaxy A17 5G|Samsung|2025-08|6.7|1080x2340|90|AMOLED|notch|Exynos 1330|4,6,8|128,256|5000|50,5,2|13|Android 15|77.9x164.4x7.5|192
-Galaxy A18|Samsung|2026-08|6.7|1080x2340|~90|AMOLED|notch|Exynos 1610|4,6|64,128,256|5000|50,5,2|13|Android 16||
+Galaxy A18|Samsung|2026-09|6.7|1080x2340|90|AMOLED|notch|Exynos 1610|4,6,8|64,128,256|5000|50,5,2|13|Android 17||
 Galaxy A25 5G|Samsung|2023-12|6.5|1080x2340|120|AMOLED|notch|Exynos 1280|6,8|128,256|5000|50,8,2|13|Android 14|76.5x161x8.3|197
 Galaxy A27 5G|Samsung|2026-05|6.7|1080x2340|120|AMOLED|hole|Snapdragon 6 Gen 3|6,8|128,256|5000|50,5,2|12|Android 16||
 Galaxy A37 5G|Samsung|2026-03|6.7|1080x2340|120|AMOLED|hole|Exynos 1480|6,8,12|128,256|5000|50,8,5|12|Android 16|78.2x162.9x7.4|196
@@ -490,7 +490,7 @@ Galaxy M17e 5G|Samsung|2026-03|6.7|720x1600|120|PLS LCD|notch|MediaTek Dimensity
 Galaxy M35 5G|Samsung|2024-07|6.6|1080x2340|120|AMOLED|hole|Exynos 1380|6,8|128,256|6000|50,8,2|13|Android 14|78.6x162.3x9.1|222
 Galaxy M36 5G|Samsung|2025-06|6.7|1080x2340|120|AMOLED|notch|Exynos 1380|6,8|128,256|5000|50,8,2|13|Android 15|77.9x164.4x7.7|197
 Galaxy M42 5G|Samsung|2021-04|6.6|720x1600|60|AMOLED|notch|Snapdragon 750G|6,8|128|5000|48,8,5,5|20|Android 11|75.9x164.4x8.6|193
-Galaxy M47 5G|Samsung|2026-06|6.7|1080x2340|~120|AMOLED|hole|Snapdragon 6 Gen 3|6,8|128,256|6000|||||
+Galaxy M47 5G|Samsung|2026-06|6.7|1080x2340|120|AMOLED|hole|Snapdragon 6 Gen 3|6,8|128,256|6000|50,8,2|12|Android 16||
 Galaxy M55s 5G|Samsung|2024-09|6.7|1080x2400|120|AMOLED|hole|Snapdragon 7 Gen 1|8|128,256|5000|50,8,2|50|Android 14|76.5x163.9x7.8|180
 Galaxy M56 5G|Samsung|2025-04|6.74|1080x2340|120|AMOLED|hole|Exynos 1480|8|128,256|5000|50,8,2|12|Android 15|77.3x162x7.2|180
 Galaxy S25 Edge|Samsung|2025-05|6.7|1440x3120|120|AMOLED|hole|Snapdragon 8 Elite|12|256,512|3900|200,12|12|Android 15|75.6x158.2x5.8|163
@@ -498,7 +498,7 @@ Galaxy S25 FE|Samsung|2025-09|6.7|1080x2340|120|AMOLED|hole|Exynos 2400|8|128,25
 Galaxy S26|Samsung|2026-02|6.3|1080x2340|120|AMOLED|hole|Exynos 2600|12|256,512|4300|50,12,10|12|Android 16|71.7x149.6x7.2|167
 Galaxy S26+|Samsung|2026-02|6.7|1440x3120|120|AMOLED|hole|Exynos 2600|12|256,512|4900|50,12,10|12|Android 16|75.8x158.4x7.3|190
 Galaxy S26 Ultra|Samsung|2026-02|6.9|1440x3120|120|AMOLED|hole|Snapdragon 8 Elite Gen 5|12,16|256,512,1024|5000|200,50,50,10|12|Android 16|78.1x163.6x7.9|214
-Galaxy S26 FE|Samsung|2026-09|6.7|1080x2340|120|AMOLED|hole|Exynos 2500|8|128,256,512|4900|50,12,8|12|Android 16||
+Galaxy S26 FE|Samsung|2026-09|6.7|1080x2340|120|AMOLED|hole|Exynos 2500|8|128,256,512|4900|50,12,8|12|Android 17|76.9x161.6x7.4|193
 Galaxy Z Flip7|Samsung|2025-07|6.9|1080x2520|120|AMOLED|hole|Exynos 2500|12|256,512|4300|50,12|10|Android 16|75.2x166.7x6.5|188
 Galaxy Z Flip7 FE|Samsung|2025-07|6.7|1080x2640|120|AMOLED|hole|Exynos 2400|8|128,256|4000|50,12|10|Android 16|71.9x165.1x6.9|187
 Galaxy Z Fold7|Samsung|2025-07|8|1968x2184|120|AMOLED|hole|Snapdragon 8 Elite|12,16|256,512,1024|4400|200,12,10|10|Android 16|143.2x158.4x4.2|215
@@ -665,7 +665,7 @@ OnePlus 13R|OnePlus|2025-01|6.78|1264x2780|120|AMOLED|hole|Snapdragon 8 Gen 3|12
 OnePlus 13s|OnePlus|2025-06|6.32|1216x2640|120|AMOLED|hole|Snapdragon 8 Elite|12|256,512|5850|50,50|32|Android 15|71.7x150.8x8.2|185
 OnePlus 15|OnePlus|2025-11|6.78|1272x2772|165|AMOLED|hole|Snapdragon 8 Elite Gen 5|12,16|256,512|7300|50,50,50|32|Android 16|76.7x161.4x8.1|211
 OnePlus 15R|OnePlus|2025-12|6.83|1272x2800|165|AMOLED|hole|Snapdragon 8 Gen 5|12|256,512|7400|50,8|32|Android 16|77x163.4x8.1|213
-OnePlus 16|OnePlus|2026-11|6.78|~1272x2772|~165|AMOLED|hole|Snapdragon 8 Elite Gen 6|12,16|256,512,1024|9000|||Android 17||
+OnePlus 16|OnePlus|2026-11|6.78|~1272x2772|~165|AMOLED|hole|Snapdragon 8 Elite Gen 6|12,16|256,512,1024|9000|200,50,50||Android 17||
 
 # ---------------------------------------------------------------- Motorola
 Motorola Edge 60|Motorola|2025-06|6.67|1220x2712|120|AMOLED|hole|MediaTek Dimensity 7400|8,12|256,512|5500|50,50,10|50|Android 15|73.1x161.2x7.9|179
@@ -701,14 +701,14 @@ Google Pixel 10|Google|2025-08|6.3|1080x2424|120|AMOLED|hole|Google Tensor G5|12
 Google Pixel 10 Pro|Google|2025-08|6.3|1280x2856|120|AMOLED|hole|Google Tensor G5|16|128,256,512,1024|4870|50,48,48|42|Android 16|72x152.8x8.6|207
 Google Pixel 10 Pro XL|Google|2025-08|6.8|1344x2992|120|AMOLED|hole|Google Tensor G5|16|256,512,1024|5200|50,48,48|42|Android 16|76.6x162.8x8.5|232
 Google Pixel 10a|Google|2026-03|6.3|1080x2424|120|AMOLED|hole|Google Tensor G4|8|128,256|5100|48,13|13|Android 16|73x153.9x9|183
-Google Pixel 11|Google|2026-08|6.3|1080x2424|~120|AMOLED|hole|Google Tensor G6|12|256,512|4985|||Android 17||
+Google Pixel 11|Google|2026-08|6.3|1080x2424|120|AMOLED|hole|Google Tensor G6|12|256,512|4985|48,13,10.8|10.5|Android 17|72x152.8x8.6|197
 iPhone 17|Apple|2025-09|6.3|1206x2622|120|OLED|hole|Apple A19|8|256,512|3692|48,48|18|iOS 26|71.5x149.6x8|177
 iPhone Air|Apple|2025-09|6.5|1260x2736|120|OLED|hole|Apple A19 Pro|12|256,512,1024|3149|48|18|iOS 26|74.7x156.2x5.6|165
 iPhone 17 Pro|Apple|2025-09|6.3|1206x2622|120|OLED|hole|Apple A19 Pro|12|256,512,1024|3988|48,48,48|18|iOS 26|71.9x150x8.8|204
 iPhone 17 Pro Max|Apple|2025-09|6.9|1320x2868|120|OLED|hole|Apple A19 Pro|12|256,512,1024,2048|4832|48,48,48|18|iOS 26|78x163.4x8.8|231
 iPhone 17e|Apple|2026-02|6.1|1170x2532|60|OLED|notch|Apple A19|8|256,512|4005|48|12|iOS 26|71.5x146.7x7.8|169
-iPhone 18 Pro|Apple|2026-09|6.3|1206x2622|120|OLED|hole|Apple A20 Pro|12|256,512,1024,2048|4056|48,48,48|18|iOS 27||
-iPhone 18 Pro Max|Apple|2026-09|6.9|1320x2868|120|OLED|hole|Apple A20 Pro|12|256,512,1024,2048|5391|48,48,48|18|iOS 27||
+iPhone 18 Pro|Apple|2026-09|6.3|1206x2622|120|OLED|hole|Apple A20 Pro|12|256,512,1024,2048|4056|48,48,48|18|iOS 27|71.9x150x8.75|211
+iPhone 18 Pro Max|Apple|2026-09|6.9|1320x2868|120|OLED|hole|Apple A20 Pro|12|256,512,1024,2048|5391|48,48,48|18|iOS 27|78x163.4x8.75|249
 
 # ---------------------------------------------------------------- HONOR / HMD / Nokia / others
 HONOR 90|HONOR|2023-09|6.7|1200x2664|120|AMOLED|hole|Snapdragon 7 Gen 1|8,12,16|256,512|5000|200,12,2|50|Android 13|74.1x161.9x7.8|183
@@ -744,3 +744,68 @@ Micromax IN 2c|Micromax|2022-04|6.52|720x1600|60|IPS LCD|notch|Unisoc T610|3|32|
 Micromax IN Note 1|Micromax|2020-11|6.67|1080x2400|60|IPS LCD|hole|MediaTek Helio G85|4|64,128|5000|48,5,2,2|16|Android 10||196
 Micromax IN Note 2|Micromax|2022-01|6.43|1080x2400|60|AMOLED|hole|MediaTek Helio G95|4|64|5000|48,5,2,2|16|Android 11|73.7x159.9x8.3|205
 realme 11 5G|realme|2023-08|6.72|1080x2400|120|IPS LCD|hole|MediaTek Dimensity 6100+|8|128,256|5000|108,2|16|Android 13|76x165.7x8.1|190
+
+# ---------------------------------------------------------------- second half of 2026 and what was missed before
+# from the makers' pages, Wikipedia and Indian launch reports
+Galaxy Z Flip8|Samsung|2026-08|6.9|1080x2520|120|AMOLED|hole|Exynos 2600|12|256,512|4300|50,12|10|Android 17|75.4x166.9x6.1|180
+Galaxy Z Fold8|Samsung|2026-08|7.6|1848x2448|120|AMOLED|hole|Snapdragon 8 Elite Gen 5|12,16|256,512,1024|4800|50,50|10|Android 17|123.9x161.4x4.5|201
+Galaxy Z Fold8 Ultra|Samsung|2026-08|8|2256x2504|120|AMOLED|hole|Snapdragon 8 Elite Gen 5|12,16|256,512,1024|5000|200,50,10|10|Android 17|143.2x158.4x4.1|215
+Galaxy Z TriFold|Samsung|2025-12|10|1584x2160|120|AMOLED|hole|Snapdragon 8 Elite|16|512|5600|200,12,10|10|Android 16|159.2x214.1x4.2|309
+Galaxy F70 Pro 5G|Samsung|2026-08|6.7|1080x2340|120|AMOLED|hole|Snapdragon 6 Gen 3|6,8|128,256|6000|50,8,2|12|Android 16||
+Galaxy M08|Samsung|2026-10|6.7|720x1600|90|PLS LCD|notch|MediaTek Helio G99+|4,6,8|64,128,256|6000|50,2|8|Android 17||
+Galaxy F08|Samsung|2026-10|6.7|720x1600|90|PLS LCD|notch|MediaTek Helio G99+|4,6,8|64,128,256|6000|50,2|8|Android 17||
+iPhone Duo|Apple|2026-10|7.6|1878x2670|120|OLED||Apple A20 Pro|12|256,512,1024,2048|4883|48,48|12|iOS 27|117.8x164.6x5.2|254
+Google Pixel 11 Pro|Google|2026-08|6.3|1280x2856|120|AMOLED|hole|Google Tensor G6|12,16|256,512,1024|4850|50,48,48|42|Android 17|71.9x152.7x8.4|204
+Google Pixel 11 Pro XL|Google|2026-08|6.8|1344x2992|120|AMOLED|hole|Google Tensor G6|12,16|256,512,1024|5115|50,48,48|42|Android 17|76.5x162.7x8.5|226
+Google Pixel 11 Pro Fold|Google|2026-08|8|2076x2152|120|AMOLED|hole|Google Tensor G6|16|256,512,1024|4806|48,10.5,10.8|10|Android 17|150.4x155.2x5|239
+vivo V80|vivo|2026-10|6.59|1260x2750|144|AMOLED|hole|Snapdragon 7 Gen 4|8,12|128,256|7200|50||Android 17||203
+vivo V80 FE|vivo|2026-12|6.59|~1260x2750|120|AMOLED|hole|MediaTek Dimensity 7400 Turbo|8|128,256|7000|50||Android 17||
+vivo S2 FE|vivo|2026-10|6.83|1260x2800|120|AMOLED|hole|MediaTek Dimensity 7300e|6,8|128|10000|50|32|Android 16|76.5x163.9x8.6|225
+vivo S2 5G|vivo|2026-08|6.83|~1260x2800|120|AMOLED|hole|MediaTek Dimensity 7360 Turbo|8|128,256|7050|50,2|32|Android 16||
+vivo T5 5G|vivo|2026-09|6.83|~1260x2800|144|AMOLED|hole|MediaTek Dimensity 7500 Turbo|6,8,12|128,256|7050|50|32|Android 16||
+vivo T5 Lite 5G|vivo|2026-07|6.74|720x1600|120|IPS LCD|notch|MediaTek Dimensity 6300|4,6|128,256|6500|50|5|Android 16||
+vivo T5e|vivo|2026-07|6.74|~720x1600|90|IPS LCD|notch|Unisoc T7225|4|64|5500|8|5|Android 16||
+vivo Y31t 5G|vivo|2026-08|6.75|720x1608|120|IPS LCD||Snapdragon 4 Gen 2|4,6|128,256|7200|50|8|Android 16||
+vivo Y31d|vivo|2026-01|6.75|720x1570|120|IPS LCD||Snapdragon 6s 4G Gen 2|6,8|128,256|7200|50|8|Android 16|78.4x166.6x8.4|219
+vivo X300 Ultra|vivo|2026-04|6.82|1440x3168|144|AMOLED|hole|Snapdragon 8 Elite Gen 5|12,16|256,512,1024|6600|200,200,50|50|Android 16|76.8x163x8.2|232
+vivo X500|vivo|2026-11|6.59|~1260x2750|144|AMOLED|hole|MediaTek Dimensity 9600M|12|256|7500|||Android 17||211
+vivo X500 Pro|vivo|2026-11|6.36|1216x2660|144|AMOLED|hole|MediaTek Dimensity 9600 Pro|12|256|6510|50,50,64|50|Android 17||197
+vivo X500 Pro Max|vivo|2026-11|6.85|1440x3168|~144|AMOLED|hole|MediaTek Dimensity 9600 Pro|12|256,512|7800||50|Android 17||225
+vivo X Fold6|vivo|2026-10|8.02|~2200x2480|120|AMOLED|hole|MediaTek Dimensity 9500 Super Edition|12|512|6900|200||||228
+iQOO 16|iQOO|2026-12|6.85|~1440x3168|165|AMOLED|hole|Snapdragon 8 Elite Extreme Gen 6|12,16|256,512|8400|||Android 17||
+OPPO F35 5G|OPPO|2026-10|6.57|~1080x2372|120|AMOLED|hole|MediaTek Dimensity 6360 Max|6,8|128,256|8000|50||Android 16|75.8x159.1x8.8|205
+OPPO F35 Pro 5G|OPPO|2026-10|6.78|1272x2772|120|AMOLED|hole|MediaTek Dimensity 7360 Max|8,12|128,256|8000|50||Android 16|77.6x162.6x8.4|210
+OPPO Reno16 5G|OPPO|2026-07|6.32|~1216x2640|~120|AMOLED|hole|Snapdragon 7 Gen 4|8,12|256|6700|50,50,50|50|Android 16||
+OPPO Reno16 c 5G|OPPO|2026-07|6.57|~1080x2372|~120|AMOLED|hole|MediaTek Dimensity 7300|8|128,256|7000|||Android 16||
+OPPO K14 Plus 5G|OPPO|2026-09|6.78|~1080x2400|~120|AMOLED|hole|MediaTek Dimensity 7360 Max|6,8|128,256|8000|50||Android 16||
+OPPO Find X10|OPPO|2026-10|6.59|1272x2768|120|AMOLED|hole|MediaTek Dimensity 9600M|12|256,512|8000|200,200,50||||210
+OPPO Find N6|OPPO|2026-03|8.12|2248x2480|~120|AMOLED|hole|Snapdragon 8 Elite Gen 5|16|512|6000|200,50,50|20|Android 16|145.6x159.9x4.2|225
+Redmi 17C 5G|Redmi|2026-10|6.9|720x1600|120|IPS LCD|notch|MediaTek Dimensity 6300|4,6|128|6000|50|8|Android 16|79.5x171.6x8.1|211
+Redmi Note 17 Pro Max 5G|Redmi|2026-09|6.83|1280x2772|120|AMOLED|hole|Snapdragon 6 Gen 5|8,12|256|10000|50||Android 16|78.3x163.4x8.7|230
+POCO M8 Power 5G|POCO|2026-08|6.99|1080x2396|120|AMOLED|hole|Snapdragon 4 Gen 4|6,8|128|8000|50||Android 16||
+POCO M8x 5G|POCO|2026-08|6.9|~720x1600|120|IPS LCD||Snapdragon 4 Gen 5|6|128|7900|50|8|Android 16||
+POCO X8 Power 5G|POCO|2026-09|6.83|~1280x2772|120|AMOLED|hole|Snapdragon 6 Gen 5|8|128,256|10000|50,8|32|Android 16||
+Xiaomi 18 Pro|Xiaomi|2026-09|6.4|1120x2436|120|AMOLED|hole|Snapdragon 8 Elite Extreme Gen 6|12|256|7000|200,200,50||||
+Xiaomi 18 Pro Max|Xiaomi|2026-09|6.9|1208x2624|120|AMOLED|hole|Snapdragon 8 Elite Extreme Gen 6|12|256|8500|200,200,50|||77.6x163.4x8.4|229
+realme P4 Lite 4G|realme|2026-02|6.74|~720x1600|90|IPS LCD|notch|Unisoc T7250|4|64,128|6300|13|5|||201
+realme P4s Lite 4G|realme|2026-10|6.75|720x1570|120|IPS LCD||Unisoc T7250|4|64,128|7000|13|5|||
+realme P4s 5G|realme|2026-08|6.78|~1272x2772|144|AMOLED|hole|MediaTek Dimensity 7400 Ultra|8,12|128,256|8000|50,8|16|Android 16||
+Motorola Signature 27|Motorola|2026-11|6.78|1272x2772|120|AMOLED|hole|Snapdragon 8 Elite Extreme Gen 6|12,16|256,512|7000|50,200,50|50|Android 17|77x162x8|227
+Motorola Edge 70 Max|Motorola|2026-07|6.8|~1440x3120|144|AMOLED|hole|Snapdragon 8 Gen 5|8,12|256|7100|50||Android 16||
+Motorola Edge 70 Neo|Motorola|2026-11|6.8|~1272x2772|144|AMOLED|hole|Snapdragon 7s Gen 3|8|128|7000|50,2|32|Android 16||
+Moto G Max|Motorola|2026-08|6.72|1080x2400|120|IPS LCD|hole|Snapdragon 6s Gen 4|6,8|128,256|7000|50||Android 16||
+Moto G06|Motorola|2025-09|6.88|720x1640|120|IPS LCD|hole|MediaTek Helio G81 Ultra|4,8|64,128,256|5200|50|8|Android 15||194
+Nothing Phone (4b)|Nothing|2026-07|6.77|1080x2344|120|AMOLED|hole|Snapdragon 6 Gen 4|6,8|128,256|6000|50||Android 16|78.2x164.4x8.6|
+Lava Virat V1 5G|Lava|2026-07|6.75|~720x1600|120|IPS LCD|notch|Unisoc T8200|4|128|6000|13||Android 15||
+Lava Virat V1 Pro 5G|Lava|2026-08|6.75|720x1612|120|IPS LCD|notch|Unisoc T8200|6|128|6000|50||Android 15||
+Lava Shark 2 Pro 5G|Lava|2026-09|6.75|720x1612|120|IPS LCD|notch|Unisoc T8200|6|128|6000|50||Android 15||
+Lava Bold N4 Lite|Lava|2026-08|6.56|~720x1612|~60|IPS LCD|notch|Unisoc SC9863A|3|32|5000|||Android 15 Go||
+Infinix Smart 20 HD|Infinix|2026-10|6.67|720x1600|120|IPS LCD||Unisoc T7250|3|64|5000|8|8|Android 15||
+TECNO Camon 50 Ultra 5G|TECNO|2026-07|6.78|~1224x2720|144|AMOLED|hole|MediaTek Dimensity 7400 Ultimate|8,12|256|6500|50,50|50|Android 16||
+itel A100|itel|2026-02|6.6|~720x1612|90|IPS LCD||Unisoc T7100|3,4|64|5000|8||Android 15 Go||
+itel A100 Pro|itel|2026-05|6.56|720x1612|90|IPS LCD||Unisoc T7100|3,4|64|5000|8|5|Android 15 Go||
+itel A300+|itel|2026-12|6.78|~720x1600|120|IPS LCD||MediaTek Helio G81|4|64|7000|||Android 16 Go||
+itel Zeno 200|itel|2026-05|6.75|720x1600|120|IPS LCD||Unisoc T7250|4|128|5000|13||Android 15 Go||
+HMD Luma|HMD|2026-02|6.67|720x1604|120|IPS LCD|hole|Unisoc T615|4|128,256|5000|50|8|Android 15|76.5x165.7x8.7|198
+HMD Vibe 2 Pro 5G|HMD|2026-09|6.78|~1080x2400|120|||MediaTek Dimensity 6300|6,8|128|6000|64,2|13|||
+HONOR Magic8 Lite|HONOR|2026-01|6.79|~1200x2640|120|AMOLED|hole|Snapdragon 6 Gen 4|8|512|7500|108||Android 15||

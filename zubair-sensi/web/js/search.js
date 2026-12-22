@@ -122,6 +122,8 @@ export function search(phones, index, text, limit = 12) {
   if (!q.length) return [];
   const tight = q.join(''), code = String(text).toLowerCase().replace(/[^a-z0-9]/g, '');
   const wantNet = q.some(isNet);
+  // some makers use the shop name as the model code ("Pixel 11 Pro"), then the name decides and not the code
+  const isCode = code.length >= 5 && /\d/.test(code) && !index.some(e => e.tight.includes(code));
   // every different word in the list is compared once, then the phones only look the score up
   const table = q.map((w, k) => {
     const opts = ALIAS[w] || [w], t = new Float32Array(index.vocab.length);
@@ -144,20 +146,21 @@ export function search(phones, index, text, limit = 12) {
     // everything typed without spaces: "redminote12pro", "galaxya14"
     if (miss && tight.length >= 4) {
       const at = e.tight.indexOf(tight), end = at + tight.length;
-      if (at >= 0 && !(/\d$/.test(tight) && /\d/.test(e.tight[end] || ''))) {
+      let sum = 0;
+      const span = e.w.map(w => [sum, sum += w.length]), whole = span.some(s => s[1] === end);
+      // "reno16" ends a word in "Reno16 5G", but "a1" must not find "A14"
+      if (at >= 0 && (whole || !(/\d$/.test(tight) && /\d/.test(e.tight[end] || '')))) {
         // the match may stop inside a word ("redmi9a" in "redmi9activ"), which is worth less
-        let sum = 0;
-        const whole = e.w.some(w => (sum += w.length) === end);
         score = 9 * q.length + (whole ? 4 : -7) - at * 0.4; miss = 0; used = e.w.length;
-        for (let j = 0; j < e.w.length; j++) taken.add(j);
+        taken.clear(); span.forEach(([a, z], j) => { if (a < end && z > at) taken.add(j); });
       }
     }
-    if (code.length >= 5 && /\d/.test(code)) {
-      const c = e.codes.find(c => c === code) ? 60 : e.codes.some(c => c.startsWith(code)) ? 30 : 0;
+    if (isCode) {
+      const c = e.codes.includes(code) ? 60 : e.codes.some(c => c.startsWith(code)) ? 30 : 0;
       if (c > score) { score = c; miss = 0; }
     }
     if (!used && !score) continue;
-    if (miss > (q.length > 2 ? 1 : 0)) continue;
+    if (miss > (q.length > 2 ? 1 : 0.25)) continue;               // 0.25: only a "5G" was typed too much
     let extra = 0;
     e.w.forEach((w, j) => { if (!taken.has(j)) extra += isNet(w) ? (wantNet ? 0.6 : 0.25) : w === '+' || /^(pro|max|ultra|plus|lite|mini|prime|se)$/.test(w) ? 1.3 : j === 0 || w === 'galaxy' || w === 'phone' ? 0.1 : 1; });
     res.push({ i: e.i, score: score - miss * 7 - extra * 1.1 + e.pop * 0.28 });

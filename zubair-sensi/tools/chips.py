@@ -8,12 +8,12 @@ import re
 
 SPEED = [
     # Qualcomm
-    (r'snapdragon 8 elite gen 6', 4300), (r'snapdragon 8 elite gen 5', 3700), (r'snapdragon 8 gen 5', 3000), (r'snapdragon 8 elite', 2700),
+    (r'snapdragon 8 elite (?:extreme )?gen 6', 4300), (r'snapdragon 8 elite gen 5', 3700), (r'snapdragon 8 gen 5', 3000), (r'snapdragon 8 elite', 2700),
     (r'snapdragon 8s gen 4', 1950), (r'snapdragon 8 gen 3', 2050), (r'snapdragon 8s gen 3', 1500),
     (r'snapdragon 8\+? gen 2', 1550), (r'snapdragon 8\+ gen 1', 1280), (r'snapdragon 8 gen 1', 1180),
     (r'snapdragon 7\+ gen 3', 1400), (r'snapdragon 7\+ gen 2', 1100), (r'snapdragon 7 gen 4', 1050),
     (r'snapdragon 7s gen 4', 860), (r'snapdragon 7 gen 3', 820), (r'snapdragon 7s gen 3', 800),
-    (r'snapdragon 7 gen 1', 690), (r'snapdragon 7s gen 2', 600), (r'snapdragon 6 gen 4', 720),
+    (r'snapdragon 7 gen 1', 690), (r'snapdragon 7s gen 2', 600), (r'snapdragon 6 gen 5', 800), (r'snapdragon 6 gen 4', 720),
     (r'snapdragon 6 gen 3', 620), (r'snapdragon 6 gen 1', 570), (r'snapdragon 6s gen 4', 520),
     (r'snapdragon 6s gen 3', 450), (r'snapdragon 6s', 350), (r'snapdragon 4 gen 5', 520), (r'snapdragon 4 gen 4', 480), (r'snapdragon 4 gen 2', 460),
     (r'snapdragon 4 gen 1', 410), (r'snapdragon 4s gen 2', 400),
@@ -32,9 +32,9 @@ SPEED = [
     (r'snapdragon 2\d\d', 40), (r'qcm6490', 600), (r'qcm4490', 430),
     # MediaTek
     (r'dimensity 9500s', 2300), (r'dimensity 9500', 3600), (r'dimensity 9400', 2700), (r'dimensity 9300', 2100), (r'dimensity 9200', 1520),
-    (r'dimensity 9000', 1090), (r'dimensity 9600', 4200), (r'dimensity 8500', 2100), (r'dimensity 8450|dimensity 8400', 1700), (r'dimensity 83[05]0', 1400),
+    (r'dimensity 9000', 1090), (r'dimensity 9600m', 3600), (r'dimensity 9600', 4200), (r'dimensity 8500', 2100), (r'dimensity 8450|dimensity 8400', 1700), (r'dimensity 83[05]0', 1400),
     (r'dimensity 82[05]0', 960), (r'dimensity 8100', 850), (r'dimensity 8050', 750), (r'dimensity 8020', 680),
-    (r'dimensity 8000', 780), (r'dimensity 7400|dimensity 7360', 740), (r'dimensity 7350', 750), (r'dimensity 7300', 680),
+    (r'dimensity 8000', 780), (r'dimensity 7500', 800), (r'dimensity 7400|dimensity 7360', 740), (r'dimensity 7350', 750), (r'dimensity 7300', 680),
     (r'dimensity 7200', 720), (r'dimensity 7100', 560), (r'dimensity 7050|dimensity 7060', 530), (r'dimensity 7030', 510), (r'dimensity 7025', 500),
     (r'dimensity 7020', 460), (r'dimensity 6[34]\d\d', 430), (r'dimensity 6100', 420), (r'dimensity 6080', 420),
     (r'dimensity 6020', 390), (r'dimensity 1300', 770), (r'dimensity 1200', 730), (r'dimensity 1100', 680),
@@ -48,8 +48,8 @@ SPEED = [
     (r'helio a25', 95), (r'helio a22', 85), (r'helio a20', 70), (r'helio x30', 160), (r'helio x2\d', 115), (r'helio x10', 65),
     (r'mt6750', 60), (r'mt6739', 50), (r'mt675\d', 48), (r'mt673\d', 40), (r'mt65[89]\d', 28), (r'mt8\d+', 45),
     # Unisoc / Spreadtrum
-    (r'unisoc t8[0-9]\d\d', 560), (r'unisoc t820', 540), (r'unisoc t9100', 540), (r'unisoc t765', 480), (r'unisoc t760', 470), (r'unisoc t750', 400),
-    (r'unisoc t7300', 330), (r'unisoc t7280', 300), (r'unisoc t72\d\d', 270), (r'unisoc t71\d\d', 240), (r'unisoc t62\d', 310), (r'unisoc t61[568]', 265), (r'unisoc t612', 250),
+    (r'unisoc t8200', 480), (r'unisoc t8100', 470), (r'unisoc t8[0-9]\d\d', 560), (r'unisoc t820', 540), (r'unisoc t9100', 540), (r'unisoc t765', 480), (r'unisoc t760', 470), (r'unisoc t750', 400),
+    (r'unisoc t7300', 330), (r'unisoc t7280', 300), (r'unisoc t72\d\d', 270), (r'unisoc t7100|unisoc t603', 120), (r'unisoc t62\d', 310), (r'unisoc t61[568]', 265), (r'unisoc t612', 250),
     (r'unisoc t61\d', 235), (r'unisoc t60\d', 235), (r'unisoc t70\d', 200), (r'unisoc t310', 95), (r'sc986\d', 95),
     (r'sc985\d', 65), (r'sc98[023]\d', 42), (r'sc77\d\d|sc88\d\d', 28),
     # Samsung

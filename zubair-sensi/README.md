@@ -18,12 +18,12 @@ Free Fire की headshot sensitivity बनाने वाला Android ऐ�
 - "Head ke upar gaya" / "Chest par ruk gaya" बटन और Drag Lab नंबरों को खिलाड़ी के हाथ के हिसाब से ठीक करते हैं।
 
 ये हिसाब से निकले शुरुआती नंबर हैं। कोई भी setting 100% headshot की गारंटी नहीं देती।
-Touch response कंपनियाँ कम ही बताती हैं, इसलिए वह अंदाज़ा है और ऐप में "andaza" लिखा आता है।
+Touch response कंपनियाँ कम ही बताती हैं। जहाँ पता है वहाँ वही लिया है, बाकी जगह अंदाज़ा है और ऐप में "andaza" लिखा आता है।
 
 ## फ़ोल्डर
 | फ़ोल्डर | क्या है |
 |---|---|
-| `web/` | पूरा ऐप: HTML, CSS, JavaScript, 3D (three.js) और 7,992 फ़ोन की लिस्ट |
+| `web/` | पूरा ऐप: HTML, CSS, JavaScript, 3D (three.js) और 8,106 फ़ोन की लिस्ट |
 | `android/` | WebView वाला Android ऐप और `build.sh` |
 | `tools/` | फ़ोन की लिस्ट, लोगो और आइकन बनाने वाली scripts |
 | `test/` | `npm test` |
@@ -39,9 +39,21 @@ ANDROID_JAR=$PWD/android-all-13-robolectric-9030017.jar KEYSTORE=/path/zubair-se
 Signing key इस repo में **नहीं** है और होनी भी नहीं चाहिए। पुराने ऐप के ऊपर update तभी इंस्टॉल होता है जब वही key लगे।
 नया version बनाते समय `android/AndroidManifest.xml` में `versionCode` बढ़ाओ।
 
+## फ़ोन की लिस्ट (`web/data/phones.json`)
+```bash
+python3 tools/build_phones.py phonedb25k.json supported_devices.csv
+```
+तीन जगह से बनती है: PhoneDB का dataset, उससे नए फ़ोनों की शीट (`tools/phonedb_new.json`) और हाथ से लिखे फ़ोन
+(`tools/extra_phones.tsv`: Infinix, TECNO, itel, Lava और 2025-26 के नए मॉडल)। एक ही फ़ोन दो जगह हो तो हाथ से लिखी बात मानी जाती है।
+`~` का मतलब है कि बात पक्की नहीं है, और ऐप में उसके आगे "andaza" लिखा आता है।
+
+PhoneDB अपना पूरा certificate chain नहीं भेजता, इसलिए Android उसकी फ़ोटो रोक देता है। `android/res/xml/network.xml` सिर्फ़ phonedb.net के लिए
+DigiCert के दो certificate जोड़ता है। बाकी हर site पर Android की सामान्य जाँच रहती है।
+
 ## Credits
-- फ़ोन की जानकारी: [PhoneDB](https://phonedb.net), Hugging Face dataset [Nadirova/Phone_SpecsDataset_25K](https://huggingface.co/datasets/Nadirova/Phone_SpecsDataset_25K) से (dataset पर कोई licence नहीं लिखा है)
+- फ़ोन की जानकारी: [PhoneDB](https://phonedb.net), Hugging Face dataset [Nadirova/Phone_SpecsDataset_25K](https://huggingface.co/datasets/Nadirova/Phone_SpecsDataset_25K) से (dataset पर कोई licence नहीं लिखा है)। PhoneDB अपने database का [licence बेचता है](https://phonedb.net/index.php?m=device&s=database_license): Play Store पर डालने, ads लगाने या कमाई करने से पहले उनसे licence लो।
 - [KotoPorbe](https://huggingface.co/datasets/kotoporbe/bangladesh-laptop-phone-tablet-prices), CC BY 4.0
 - Model code: Google Play की supported devices लिस्ट
+- 2026 के नए फ़ोन: कंपनियों के spec पेज, [Wikipedia](https://en.wikipedia.org) और भारत में launch की ख़बरें
 - फ़ोटो ऐप में PhoneDB, Wikipedia या Wikimedia Commons से सीधे आती है और नीचे उसका नाम लिखा रहता है। repo में कोई फ़ोटो नहीं है।
 - [three.js](https://threejs.org) (MIT), फ़ॉन्ट [Teko](https://fonts.google.com/specimen/Teko) और [Mukta](https://fonts.google.com/specimen/Mukta) (OFL)

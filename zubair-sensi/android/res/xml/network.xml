@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- phonedb.net (the real phone photos) sends its certificate without the one above it, and Android before 14 does not
+     know the DigiCert root behind it. Both are added here, for that site only. They are DigiCert's public certificates:
+     https://www.digicert.com/kb/digicert-root-certificates.htm -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config>
+        <domain includeSubdomains="true">phonedb.net</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/rapidssl_g5" />
+            <certificates src="@raw/digicert_g5" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>

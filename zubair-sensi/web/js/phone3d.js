@@ -74,7 +74,7 @@ export class Phone3D {
     this.sheet = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 2.2), new THREE.MeshBasicMaterial({ map: sheet, color: 0xff7a32, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); s.add(this.sheet);
     this.dust = particles({ count: 46, color: 0xff8a45, size: 0.05, loop: 9, soft: 1, make: () => [[(Math.random() - 0.5) * 11, -4.5 + Math.random() * 2, -3 + Math.random() * 6], [0, 0.35 + Math.random() * 0.4, 0]] }); s.add(this.dust);
     this.decor = [back, halo, this.dust, this.sheet, rg];                 // left out of the share card
-    this.t = 0; this.yaw = -0.6; this.want = null; this.spin = 1; this.since = 9; this.scan = -1; this.pitch = 0;
+    this.t = 0; this.top = 0; this.room = null; this.yaw = -0.6; this.want = null; this.spin = 1; this.since = 9; this.scan = -1; this.pitch = 0;
   }
 
   set(p) {
@@ -148,8 +148,11 @@ export class Phone3D {
   update(dt, aspect, height) {
     const t = this.t += dt; this.since += dt;
     // enough distance for the whole phone, whatever the picture's shape
-    const k = Math.tan(13 * Math.PI / 180), d = Math.max((this.H + 2.35) / (2 * k), (Math.max(this.W, 3.6) + 1.6) / (2 * k * aspect));
-    this.cam.aspect = aspect; this.cam.updateProjectionMatrix(); this.cam.position.set(0, 1.5, d); this.cam.lookAt(0, -0.26, 0);
+    // top: the part of the picture that lies under the buttons; the phone stays below it
+    this.room = this.room == null ? this.top : this.room + (this.top - this.room) * Math.min(1, dt * 6);
+    const k = Math.tan(13 * Math.PI / 180), tall = Math.max(this.H + 2.35, (this.H + 1.6) / (1 - this.room)), at = Math.max(-0.26, this.room * tall + 0.3 - (tall - this.H) / 2);
+    const d = Math.max(tall / (2 * k), (Math.max(this.W, 3.6) + 1.6) / (2 * k * aspect));
+    this.cam.aspect = aspect; this.cam.updateProjectionMatrix(); this.cam.position.set(0, at + 1.76, d); this.cam.lookAt(0, at, 0);
     const come = ease.out(clamp((this.born ??= t, (t - this.born) / 0.9)));
     if (this.want != null) { let a = (this.want - this.yaw) % (Math.PI * 2); if (a > Math.PI) a -= Math.PI * 2; if (a < -Math.PI) a += Math.PI * 2; this.yaw += a * Math.min(1, dt * 5); if (this.hold > 0 && (this.hold -= dt) <= 0) { this.want = null; this.spin = 0; this.since = 2.5; } }
     else { if (this.since > 2.5) this.spin = Math.min(1, this.spin + dt); this.yaw += dt * 0.55 * this.spin * (0.55 + 0.45 * Math.abs(Math.sin(this.yaw))); }
@@ -160,5 +163,5 @@ export class Phone3D {
     this.ringMat.color.setHex(on ? 0xffb070 : 0xff6a2a);
     this.dust.material.uniforms.t.value = t; this.dust.material.uniforms.px.value = height * 1.6;
   }
-  arrive() { this.born = this.t; this.hold = 0; }
+  arrive() { this.born = this.t; this.hold = 0; this.room = null; }
 }

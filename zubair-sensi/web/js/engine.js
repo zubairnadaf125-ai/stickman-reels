@@ -40,8 +40,9 @@ export function chipScore(v) {
 
 const GAMING = /ROG|REDMAGIC|Red Magic|Black Shark|Legion/i;
 
-/** Makers rarely publish the touch sampling rate, so it is estimated from the screen unless it was measured. */
+/** Makers rarely publish the touch sampling rate, so it is estimated from the screen unless it is known (tr) or was measured. */
 export function touchRate(p) {
+  if (p.tr) return p.tr;
   const h = p.h || 60;
   if (GAMING.test(p.n || '')) return h >= 120 ? 720 : 240;
   if (p.b === 'Apple') return h >= 120 ? 240 : 120;
@@ -91,7 +92,7 @@ export function analyse(p, { ram = null, live = null } = {}) {
     `Har ${(1000 / hz).toFixed(1)} ms me nayi tasveer`, !L.hz && p.hq);
   add('touch', 'Touch response', `${Math.round(touch)} Hz`,
     clamp(-3.2 * log2(touch / 180), -5, 5),
-    `Ungli har ${(1000 / touch).toFixed(1)} ms me padhi jaati hai`, !L.touch);
+    `Ungli har ${(1000 / touch).toFixed(1)} ms me padhi jaati hai`, !L.touch && !p.tr);
   add('chip', 'Chip speed', `${chip}/100`,
     -0.16 * (chip - 55),
     chip < 38 ? 'Fight me frame girte hain, aim bhaari lagti hai' : chip > 78 ? 'Frame nahi girte, aim tez chalti hai' : 'Game theek chalta hai');

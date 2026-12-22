@@ -6,6 +6,7 @@
 Sources
   * PhoneDB.net specs, from the Hugging Face dataset Nadirova/Phone_SpecsDataset_25K
   * Google Play supported devices (model code -> marketing name)
+  * tools/phonedb_new.json: PhoneDB datasheets newer than that dataset, in the same shape
   * tools/extra_phones.tsv: phones PhoneDB does not carry (Infinix, Tecno, itel, Lava)
     and phones newer than the dataset, typed in by hand
 
@@ -23,6 +24,7 @@ from chips import chip_name, chip_speed  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'web', 'data', 'phones.json')
+NEWER = os.path.join(HERE, 'phonedb_new.json')
 MIN_YEAR = 2014
 
 # ---------------------------------------------------------------- names
@@ -114,6 +116,8 @@ def split_title(title):
         base = re.sub(r'^Moto ([ge])(\d)', lambda m: 'Moto ' + m.group(1).upper() + m.group(2), base)
         if not re.match(r'^(Moto|Motorola)', base):
             base = 'Motorola ' + base
+    if brand == 'Huawei':
+        base = re.sub(r'^Huawei Nova\b', 'Huawei nova', base)
     if brand == 'OPPO':
         base = re.sub(r'\bReno (\d)', r'Reno\1', base)
         if base.startswith('OPPO Narzo'):
@@ -125,7 +129,11 @@ def split_title(title):
         base = re.sub(r'\bNote (\d\d)', r'Note\1', base)
         base = re.sub(r'\s+(?:Star Wars|BTS Edition|Olympic Games Edition|Thom Browne.*|BMW.*|Maison.*)$', '', base)
     base = re.sub(r'\s+\d{2,3}W\b', '', base)            # charging speed is not a model name
-    base = re.sub(r'\s+', ' ', base).strip()
+    base = re.sub(r'\s+', ' ', base).strip(' /')
+    if ' / ' in base and brand in ('Redmi', 'Motorola') and re.match(r'(Redmi|Moto)\b', base.split(' / ')[-1]):
+        base = base.split(' / ')[-1]                     # "Hongmi 4X / Redmi 4X": the last one is the shop name
+    if base in ('Redmi', 'Redmi Redmi'):
+        base = 'Redmi 1'                                 # the very first one had no number
     return dict(brand=brand, base=base, year=year, g4=g4, g5=g5, codes=codes, region=rest)
 
 
@@ -209,9 +217,9 @@ def fix_refresh(name, brand, year, hz):
 
 
 # inner screen sizes, which PhoneDB leaves blank for phones that open like a book
-FOLD = [(r'z fold special', 8.0), (r'z fold[2-6]|w2[1-5]$', 7.6), (r'galaxy fold|w20', 7.3), (r'pixel 9 pro fold', 8.0), (r'pixel fold', 7.6),
+FOLD = [(r'z fold special', 8.0), (r'z fold7|w26$', 8.0), (r'z fold[2-6]|w2[1-5]$', 7.6), (r'galaxy fold|w20', 7.3), (r'pixel (?:9|10) pro fold', 8.0), (r'pixel fold', 7.6),
         (r'find n2?$', 7.1), (r'find n3$|oneplus open', 7.82), (r'x fold', 8.03), (r'mix fold 4', 7.98), (r'mix fold', 8.02),
-        (r'magic v', 7.9), (r'mate x ?[35]', 7.85), (r'mate x', 8.0), (r'phantom v fold', 7.85)]
+        (r'magic v', 7.9), (r'mate x ?[35]', 7.85), (r'mate x ?6', 7.93), (r'mate x', 8.0), (r'phantom v fold', 7.85)]
 
 
 def inner_screen(name, s):
@@ -236,13 +244,15 @@ RENAME = {
     'Redmi K50 5G': 'Redmi K50', 'Redmi K60 5G': 'Redmi K60', 'Redmi K70 5G': 'Redmi K70', 'Redmi K80 5G': 'Redmi K80', 'Nothing CMF Phone 1': 'CMF Phone 1',
     'iPhone SE 2nd gen': 'iPhone SE 2020', 'iPhone SE 3rd gen': 'iPhone SE 2022', 'Moto G62': 'Moto G62 5G', 'Moto G84': 'Moto G84 5G', 'Moto G85': 'Moto G85 5G',
     'Moto G73': 'Moto G73 5G', 'Moto G82': 'Moto G82 5G', 'Moto G71': 'Moto G71 5G', 'Moto G64': 'Moto G64 5G', 'Moto G45': 'Moto G45 5G', 'Moto G34': 'Moto G34 5G',
-    'iQOO Neo7': 'iQOO Neo 7',
+    'iQOO Neo7': 'iQOO Neo 7', 'Moto G 2nd gen 5G': 'Moto G 5G 2023',
+    'Redmi K90 Max 5G': 'Redmi K90 Max', 'Redmi K90 Ultra 5G': 'Redmi K90 Ultra', 'Redmi K100 Pro 5G': 'Redmi K100 Pro', 'Redmi K100 Pro Max 5G': 'Redmi K100 Pro Max',
+    'POCO F9 Pro 5G': 'POCO F9 Pro', 'POCO F9 Ultra 5G': 'POCO F9 Ultra',
 }
 # single facts where the big list is wrong and the shops agree on something else
-PATCH = {'OPPO Reno8 T 5G': {'d': 'AMOLED'}}
+PATCH = {'OPPO Reno8 T 5G': {'d': 'AMOLED'}, 'Galaxy M17e 5G': {'im': ''}}        # PhoneDB shows a Galaxy A07 for the M17e
 CHIP_5G = re.compile(
     r'Dimensity|Snapdragon (?:[4-8]s?\+? (?:Gen|Elite)|695|480|690|750G|765|768|778G|780G|782G|855\+? 5G|865|870|888)|Snapdragon 8 Elite|Unisoc (?:T7[4567]\d$|T8\d\d)'
-    r'|Exynos (?:9[89]\d\b.*5G|880|980|990|1080|1280|1330|1380|1480|1580|1610|1680|2\d00)|Apple A(?:1[4-9]|20)|Tensor|Kirin (?:985|990 5G|9000)')
+    r'|Exynos (?:9[89]\d\b.*5G|880|980|990|1080|1280|1330|1380|1480|1580|1680|2\d00)|Apple A(?:1[4-9]|20)|Tensor|Kirin (?:985|990 5G|9000)')
 
 
 def tidy_names(final):
@@ -288,29 +298,44 @@ def play_rows(path):
             yield [x.strip() for x in r[:4]]
 
 
+def read_row(r):
+    """One PhoneDB datasheet -> name parts, facts, picture; None when it is not a phone we list."""
+    s = {k: clean(v.get('value') if isinstance(v, dict) else v) for k, v in r['specs'].items() if k and k != 'null' and v}
+    rel = s.get('Released', '')
+    if s.get('Device Category') != 'Smartphone' or s.get('Platform') not in ('Android', 'iOS / iPadOS'):
+        return None
+    if not rel[:4].isdigit() or int(rel[:4]) < MIN_YEAR:
+        return None
+    t = split_title(r['title'])
+    if not t['base'] or t['base'].lower() == t['brand'].lower():
+        return None
+    t.update(s=s, img=r['img'], url=r['url'], rel=rel)
+    return t
+
+
 def main(phonedb, play):
     raw = json.load(open(phonedb, encoding='utf-8'))
+    have = {re.search(r'id=(\d+)', r['url']).group(1) for r in raw}
+    named = collections.defaultdict(list)       # newer datasheets of phones that are typed in under this name
+    for r in json.load(open(NEWER, encoding='utf-8')):
+        if r.get('name'):
+            named[r['name']].append(r)
+        elif re.search(r'id=(\d+)', r['url']).group(1) not in have:
+            raw.append(r)
     by_code = collections.defaultdict(set)
     for b, m, dev, model in play_rows(play):
         by_code[model.upper()].add((b, m))
 
     groups = collections.defaultdict(list)
     for r in raw:
-        s = {k: clean(v.get('value')) for k, v in r['specs'].items() if k and k != 'null' and v}
-        rel = s.get('Released', '')
-        if s.get('Device Category') != 'Smartphone' or s.get('Platform') not in ('Android', 'iOS / iPadOS'):
+        t = read_row(r)
+        if not t:
             continue
-        if not rel[:4].isdigit() or int(rel[:4]) < MIN_YEAR:
-            continue
-        t = split_title(r['title'])
-        if not t['base'] or t['base'].lower() == t['brand'].lower():
-            continue
-        t.update(s=s, img=r['img'], url=r['url'], rel=rel)
         # Google's own marketing name settles Samsung and most model-coded phones
         for c in t['codes']:
             hits = [m for b, m in by_code.get(c.upper(), ()) if not re.search(r'[^\x00-\x7f]', m) and m.upper() != c.upper()]
             if hits:
-                t['play'] = sorted(hits, key=len)[-1]
+                t['play'] = max(hits, key=lambda m: (len(m), -m.count('-'), m))      # same pick on every run
                 break
         if t['brand'] == 'Samsung' and t.get('play') and t['play'].startswith('Galaxy'):
             p = re.sub(r'\s*\(\s*(20\d\d)\s*\)', r' \1', t['play'])
@@ -356,6 +381,8 @@ def main(phonedb, play):
             if same[g5] > 1 and lead.get(g5) != i and (yr or xs[0]['rel'][:4]) and not re.search(r'20\d\d', name):
                 name += ' ' + (yr or xs[0]['rel'][:4])
             phones.append(record(name, xs))
+    for name, rows in named.items():
+        phones.append(record(name, [t for t in map(read_row, rows) if t]))
 
     # second pass: same final name -> keep the richer one, merge codes
     final = {}
@@ -378,7 +405,7 @@ def main(phonedb, play):
         while m:
             base = m.group(1)
             q = final.get(key_of(base)) or final.get(key_of(base + ' 5G'))
-            if q and q is not p:
+            if q and q is not p and q.get('c') == p.get('c') and abs(int(q['y'][:4]) - int(p['y'][:4])) < 2 and abs((q.get('s') or 0) - (p.get('s') or 0)) < 0.13:
                 q['k'] = sorted(set(q.get('k', []) + p.get('k', [])))
                 q['m'] = sorted(set(q.get('m', []) + p.get('m', [])))
                 q['st'] = sorted(set(q.get('st', []) + p.get('st', [])))
@@ -460,6 +487,9 @@ def record(name, xs):
     year = int(first['rel'][:4])
     mon = MONTHS.get(first['rel'][5:8])
     chip, code = chip_name(s.get('CPU'))
+    if chip == 'Unisoc T615' and 'T7250' in s['CPU'] and year >= 2025:
+        chip = 'Unisoc T7250'          # same chip, sold under its new number since 2025
+        s['Graphical Controller'] = 'ARM Mali-G57MP1'
     nm = re.search(r'(\d+) nm', s.get('CPU', ''))
     cores = re.search(r'\b(single|dual|quad|hexa|octa|deca)-core', s.get('CPU', ''))
     hz, guess = fix_refresh(name, x['brand'], year, num(s.get('Display Refresh Rate')))
@@ -494,7 +524,7 @@ def record(name, xs):
     return dict(
         n=name, b=x['brand'], y='%d%s' % (year, '-%02d' % mon if mon else ''),
         s=round(diag / 25.4, 2) if diag else None, r='%dx%d' % (a, b) if a else '', p=int(ppi) if ppi else None,
-        h=hz, hq=guess, d=display_type(s.get('Display Type'), x['brand']),
+        h=hz, hq=guess, tr=int(num(s.get('Touchscreen Sampling rate'), 0)) or None, d=display_type(s.get('Display Type'), x['brand']),
         cut='hole' if s.get('Display Hole') else 'notch' if s.get('Display Notch') else '',
         gl=clean(s.get('Scratch Resistant Screen')),
         c=chip, cc=code, nm=int(nm.group(1)) if nm else None, co=cores.group(1) if cores else '',
@@ -528,14 +558,15 @@ CHIPS = {
     'MediaTek Dimensity 9500': (3, 'octa', 4.21, 'Mali-G1 Ultra MC12'), 'MediaTek Dimensity 9500s': (3, 'octa', 3.73, 'Immortalis-G925 MC12'),
     'MediaTek Helio G50': (12, 'octa', 2.2, 'PowerVR GE8320'), 'MediaTek Helio G200': (6, 'octa', 2.2, 'Mali-G57 MC2'),
     'MediaTek Helio G92': (12, 'octa', 2.0, 'Mali-G52 MC2'),
-    'Unisoc T7100': (12, 'octa', 1.8, 'Mali-G57 MC1'), 'Unisoc T7225': (12, 'octa', 1.8, 'Mali-G57 MC1'), 'Unisoc T7250': (12, 'octa', 1.8, 'Mali-G57 MC1'),
-    'Unisoc T615': (12, 'octa', 1.8, 'Mali-G57 MC1'), 'Unisoc T620': (12, 'octa', 2.2, 'Mali-G57 MC1'), 'Unisoc T603': (22, 'octa', 1.8, 'PowerVR GE8322'),
-    'Unisoc T765': (6, 'octa', 2.3, 'Mali-G57 MC2'), 'Unisoc T7300': (6, 'octa', 2.2, 'Mali-G57 MC2'),
+    'Unisoc T7100': (28, 'octa', 1.6, 'PowerVR GE8322'), 'Unisoc T7225': (12, 'octa', 1.8, 'Mali-G57 MC1'), 'Unisoc T7250': (12, 'octa', 1.8, 'Mali-G57 MC1'),
+    'Unisoc T615': (12, 'octa', 1.8, 'Mali-G57 MC1'), 'Unisoc T620': (12, 'octa', 2.2, 'Mali-G57 MC1'), 'Unisoc T603': (28, 'octa', 1.8, 'PowerVR GE8322'),
+    'Unisoc T765': (6, 'octa', 2.3, 'Mali-G57 MC2'), 'Unisoc T8200': (6, 'octa', 2.3, 'Mali-G57 MC2'), 'Snapdragon 4 Gen 4': (None, 'octa', 2.3, 'Adreno 613'), 'Unisoc T7300': (6, 'octa', 2.2, 'Mali-G57 MC2'),
     'Snapdragon 6 Gen 4': (4, 'octa', 2.3, 'Adreno 810'), 'Snapdragon 6s Gen 4': (4, 'octa', 2.4, 'Adreno 710'),
     'Snapdragon 7 Gen 4': (4, 'octa', 2.8, 'Adreno 722'), 'Snapdragon 7s Gen 4': (4, 'octa', 2.7, 'Adreno 810'),
     'Snapdragon 8 Gen 5': (3, 'octa', 3.8, 'Adreno 829'), 'Snapdragon 8 Elite Gen 5': (3, 'octa', 4.6, 'Adreno 840'),
     'Exynos 2500': (3, 'deca', 3.3, 'Xclipse 950'), 'Exynos 2600': (2, 'deca', 3.8, 'Xclipse 960'), 'Exynos 1680': (4, 'octa', 2.9, 'Xclipse 550'),
-    'Google Tensor G5': (3, 'octa', 3.78, 'IMG DXT-48-1536'), 'Apple A19': (3, 'hexa', 4.26, 'Apple GPU'), 'Apple A19 Pro': (3, 'hexa', 4.26, 'Apple GPU'),
+    'Google Tensor G5': (3, 'octa', 3.78, 'IMG DXT-48-1536'), 'Google Tensor G6': (None, 'hepta', 4.11, 'PowerVR CXTP-48-1536'),
+    'Snapdragon 8 Elite Extreme Gen 6': (None, 'octa', 5.01, 'Adreno 850'), 'MediaTek Helio G99+': (6, 'octa', 2.2, 'Mali-G57 MC2'), 'Apple A19': (3, 'hexa', 4.26, 'Apple GPU'), 'Apple A19 Pro': (3, 'hexa', 4.26, 'Apple GPU'),
 }
 
 
@@ -550,7 +581,7 @@ def chip_facts(phones):
         if not p.get('x'):
             continue
         c = plain(p['c'])
-        f = seen[c].most_common(1)[0][0] if c in seen and c else CHIPS.get(c)
+        f = CHIPS.get(c) or (seen[c].most_common(1)[0][0] if c in seen and c else None)
         if f:
             for k, v in zip(('nm', 'co', 'ck', 'g'), f):
                 if not p.get(k):

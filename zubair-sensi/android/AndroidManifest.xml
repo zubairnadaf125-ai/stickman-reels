@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.zubair.sensi" android:versionCode="1" android:versionName="1.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.zubair.sensi" android:versionCode="2" android:versionName="1.1">
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
     <!-- INTERNET: only for the real photo of a phone. VIBRATE: short buzz on a headshot. -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -15,7 +15,7 @@
         android:theme="@style/App"
         android:allowBackup="true"
         android:hardwareAccelerated="true"
-        android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/network"
         android:appCategory="productivity">
         <activity
             android:name=".MainActivity"

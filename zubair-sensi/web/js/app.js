@@ -92,7 +92,7 @@ function list(hits, head) {
     hits.length > limit && h('button', { type: 'button', class: 'row', onclick: () => { limit += 16; find(); } }, h('span', { class: 'slot' }, icon('search')), h('span', null, h('b', null, 'Aur phone dikhao'))),
     h('button', { type: 'button', class: 'row', onclick: () => askOwn({ n: brandOf(q.value.trim()) ? '' : q.value.trim() }) }, h('span', { class: 'slot' }, icon('edit')), h('span', null, h('b', null, 'Mera phone yahan nahi hai'), h('small', null, 'Screen size aur RAM khud bharo'))));
 }
-q.addEventListener('input', () => { limit = 8; clearTimeout(timer); timer = setTimeout(find, 90); });
+q.addEventListener('input', () => { limit = 8; active = -1; clearTimeout(timer); timer = setTimeout(find, 90); });
 q.addEventListener('focus', () => { if (innerWidth < 900) setTimeout(() => $('#find').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' }), 120); });
 q.addEventListener('keydown', e => {
   const rows = $$('a.row', results);
@@ -100,7 +100,7 @@ q.addEventListener('keydown', e => {
     if (!rows.length) return; e.preventDefault();
     active = (active + (e.key === 'ArrowDown' ? 1 : -1) + rows.length) % rows.length;
     rows.forEach((r, i) => { r.classList.toggle('on', i === active); r.setAttribute('aria-selected', i === active); }); q.setAttribute('aria-activedescendant', rows[active].id); rows[active].scrollIntoView({ block: 'nearest' });
-  } else if (e.key === 'Enter') { clearTimeout(timer); find(); const r = $$('a.row', results)[Math.max(0, active)]; if (r) { q.blur(); go(r.getAttribute('href')); } }
+  } else if (e.key === 'Enter') { const pick = active; clearTimeout(timer); if (pick < 0) find(); const r = $$('a.row', results)[Math.max(0, pick)]; if (r) { q.blur(); go(r.getAttribute('href')); } }
   else if (e.key === 'Escape') { q.value = ''; find(); }
 });
 $('#clear').append(icon('close')); $('#clear').addEventListener('click', () => { q.value = ''; find(); q.focus(); });
@@ -174,7 +174,7 @@ function openPhone(p) {
       h('section', null, h('h2', { style: { 'margin-bottom': '12px' } }, 'Phone ka analysis'), p.m?.length > 1 && P.ram, P.facts, P.about),
       P.extra,
       h('section', null, h('h2', { style: { 'margin-bottom': '12px' } }, 'Phone ki poori detail'), h('div', { class: 'sheets' }, sheet(p).map(t => h('dl', { class: 'table' }, h('h3', null, t.title), t.rows.map(([a, b, guess]) => h('div', null, h('dt', null, a), h('dd', null, String(b), guess ? h('small', null, 'andaza') : null)))))),
-        h('p', { class: 'about' }, p.own ? 'Ye detail tumne khud bhari hai.' : p.id ? ['Source: ', h('a', { href: `https://phonedb.net/index.php?m=device&id=${p.id}`, target: '_blank', rel: 'noopener noreferrer' }, 'PhoneDB'), '. RAM aur storage ke options jagah ke hisaab se alag ho sakte hain.'] : 'Source: phone ke spec pages. Kuch baatein market ke hisaab se alag ho sakti hain.'))));
+        h('p', { class: 'about' }, p.own ? 'Ye detail tumne khud bhari hai.' : p.id ? ['Source: ', h('a', { href: `https://phonedb.net/index.php?m=device&id=${p.id}`, target: '_blank', rel: 'noopener noreferrer' }, 'PhoneDB'), (p.x ? ' aur phone ke spec pages' : '') + '. RAM aur storage ke options jagah ke hisaab se alag ho sakte hain.'] : 'Source: phone ke spec pages. Kuch baatein market ke hisaab se alag ho sakti hain.'))));
   paintRam();
   S.stage.mount(P.stage); S.stage.showPhone(p); S.tab = 'phone'; paintTabs(); paintCredit();
   photo(p).then(r => { if (S.p !== p || !r) return; S.photo = r; fill(P.photo, r.img); r.img.alt = 'Photo: ' + p.n; const t = r.img.cloneNode(); t.alt = ''; fill(P.snap, t); paintTabs(); paintCredit(); });
@@ -190,7 +190,7 @@ function paintRam() {
 
 function paintTabs() {
   const t = [S.set && ['head', 'Headshot'], ['phone', S.stage.flat ? 'Phone' : '3D phone'], S.photo && ['photo', 'Photo']].filter(Boolean);
-  P.tabs.hidden = t.length < 2;
+  P.tabs.hidden = t.length < 2; S.stage.headroom = P.tabs.hidden ? 0 : 58;
   fill(P.tabs, t.map(([id, name]) => h('button', { type: 'button', 'aria-pressed': S.tab === id ? 'true' : 'false', onclick: () => tab(id) }, name)));
   P.snap.hidden = !(S.photo && S.tab === 'phone');
 }

@@ -16,7 +16,7 @@ export const brief = p => [!p.own && (p.y || '').slice(0, 4), inch(p) && inch(p)
 const sharp = p => { const a = Math.min(...p.r.split('x').map(Number)); return a >= 2160 ? '4K' : a >= 1440 ? 'QHD+' : a >= 1080 ? 'Full HD+' : a >= 720 ? 'HD+' : a >= 540 ? 'qHD' : 'WVGA'; };
 const long = p => { const [a, b] = p.r.split('x').map(Number); return Math.max(a, b) / Math.min(a, b) > 1.8; };
 const list = (a, u) => a.length > 1 ? `${a.slice(0, -1).join(', ')} ya ${a[a.length - 1]} ${u}` : `${a[0]} ${u}`;
-const CORES = { octa: '8 core', hexa: '6 core', quad: '4 core', dual: '2 core', single: '1 core', deca: '10 core' };
+const CORES = { octa: '8 core', hexa: '6 core', quad: '4 core', dual: '2 core', single: '1 core', deca: '10 core', hepta: '7 core' };
 const VIDEO = { '8K': '8K tak', '4K': '4K tak', FHD: 'Full HD (1080p)', HD: 'HD (720p)' };
 const gb = v => v >= 1024 ? v / 1024 + ' TB' : v < 1 ? v * 1024 + ' MB' : v + ' GB';
 
@@ -29,6 +29,7 @@ export function sheet(p) {
     ['Size', inch(p) && inch(p) + ' inch'],
     ['Resolution', res && `${Math.min(...res)} × ${Math.max(...res)} (${long(p) ? sharp(p) : sharp(p).replace('+', '')})`, p.rq],
     ['Refresh rate', p.h && p.h + ' Hz', p.hq],
+    ['Touch sampling', p.tr && p.tr + ' Hz'],
     ['Pixel density', p.p && p.p + ' ppi', p.rq],
     ['Panel', p.d],
     ['Glass', p.gl],

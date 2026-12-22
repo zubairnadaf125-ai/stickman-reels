@@ -51,6 +51,7 @@ export class Stage {
   draw(dt) {
     if (!this.w) return;
     this.step(dt);
+    if (this._phone) this._phone.top = clamp((this.headroom || 0) / this.h, 0, 0.32);
     this.view.update(dt, this.w / this.h, this.h * this.dpr);
     this.after?.();
     this.r.render(this.view.scene, this.view.cam);
@@ -117,13 +118,13 @@ export class Stage {
   snapshot(p, w, h) {
     const keep = [this.view, this.w, this.h, this.dpr], P = this.phone;
     if (P.p !== p) P.set(p);
-    const yaw = P.yaw, want = P.want, t = P.t, born = P.born, scan = P.scan;
-    P.born = -9; P.yaw = 0.42; P.want = 0.42; P.t = 0; P.scan = -1;
+    const yaw = P.yaw, want = P.want, t = P.t, born = P.born, scan = P.scan, room = P.room;
+    P.born = -9; P.yaw = 0.42; P.want = 0.42; P.t = 0; P.scan = -1; P.top = P.room = 0;
     this.r.setPixelRatio(1); this.r.setSize(w, h, false); P.update(0, w / h, h);
     P.decor.forEach(o => { o.visible = false; }); this.r.setClearAlpha(0); this.r.render(P.scene, P.cam);
     const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(this.el, 0, 0);
     P.decor.forEach(o => { o.visible = true; }); this.r.setClearAlpha(1);
-    P.yaw = yaw; P.want = want; P.t = t; P.born = born; P.scan = scan;
+    P.yaw = yaw; P.want = want; P.t = t; P.born = born; P.scan = scan; P.room = room;
     [this.view, this.w, this.h, this.dpr] = keep; this.r.setPixelRatio(this.dpr); this.r.setSize(this.w, this.h, false); this.draw(0);
     return c;
   }

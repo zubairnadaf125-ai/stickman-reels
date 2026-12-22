@@ -39,6 +39,12 @@ test('what is measured on the phone beats the list', () => {
   assert.ok(analyse(p, { live: { saver: true } }).factors.some(f => f.id === 'saver'));
   assert.equal(analyse(p, { live: { touch: 360 } }).touch, 360);
 });
+test('a published touch rate is used as it is, a missing one is marked as an estimate', () => {
+  const touch = (p, o) => analyse(p, o).factors.find(f => f.id === 'touch'), a = get('POCO X8 Pro 5G'), b = get('Galaxy S26');
+  assert.ok(a.tr > 0 && !b.tr); assert.equal(touch(a).value, a.tr + ' Hz'); assert.equal(touch(a).guess, false); assert.equal(touch(b).guess, true);
+  assert.equal(touch(a, { live: { touch: 180 } }).value, '180 Hz');
+  for (const p of phones) assert.ok(!p.tr || (p.tr >= 60 && p.tr <= 1000), p.n + ' ' + p.tr);
+});
 test('each refresh gives a different set', () => {
   for (const n of ['Redmi 9A', 'Galaxy S24 Ultra', 'vivo Y21', 'iPhone 13']) { const s = TUNINGS.map(t => JSON.stringify(set(n, t.id))); assert.equal(new Set(s).size, TUNINGS.length, n); }
 });
