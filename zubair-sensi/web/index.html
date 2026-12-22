@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<title>Zubair Sensi</title>
+<meta name="claude:search" content="Free Fire headshot sensitivity app by Zubair. Type any phone name to see its full details, let the app analyse it, then generate General, Red Dot, 2x, 4x, Sniper and Free Look values on default DPI. Includes a drag test, saved sets and a share card.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c0709">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="fonts/teko.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="boot">
+<svg width="0" height="0" class="defs" aria-hidden="true"><!--logo--><symbol id="zubair" viewBox="0.05 0 4.3331 1"><path fill="currentColor" fill-rule="evenodd" d="M0.6916 0L0.0514 0L0.0514 0.1947L0.4065 0.1947L0.0312 0.8053L0.0312 1L0.6807 1L0.6807 0.8053L0.3162 0.8053L0.6916 0.1947ZM1.2009 0.771Q1.2009 0.7882 1.1915 0.7967Q1.1822 0.8053 1.162 0.8053L1.0965 0.8053Q1.0763 0.8053 1.0669 0.7967Q1.0576 0.7882 1.0576 0.771L1.0576 0L0.785 0L0.785 0.8069Q0.785 0.8941 0.8372 0.947Q0.8894 1 1.014 1L1.2445 1Q1.3691 1 1.4213 0.947Q1.4735 0.8941 1.4735 0.8069L1.4735 0L1.2009 0ZM1.5981 0L1.5981 1L2.056 1Q2.1807 1 2.2328 0.947Q2.285 0.8941 2.285 0.8069L2.285 0.6573Q2.285 0.5981 2.2702 0.5576Q2.2554 0.5171 2.2103 0.4969Q2.2554 0.472 2.2702 0.4268Q2.285 0.3816 2.285 0.3209L2.285 0.1931Q2.285 0.1059 2.2328 0.053Q2.1807 0 2.056 0ZM2.0171 0.7866Q2.0171 0.8037 2.0078 0.8123Q1.9984 0.8209 1.9782 0.8209L1.866 0.8209L1.866 0.5888L1.9782 0.5888Q1.9984 0.5888 2.0078 0.5974Q2.0171 0.6059 2.0171 0.6231ZM2.0171 0.3754Q2.0171 0.3925 2.0078 0.4011Q1.9984 0.4097 1.9782 0.4097L1.866 0.4097L1.866 0.1791L1.9782 0.1791Q1.9984 0.1791 2.0078 0.1877Q2.0171 0.1963 2.0171 0.2134ZM3.1853 1L2.9283 0L2.5965 0L2.3395 1L2.6074 1L2.6402 0.8505L2.8793 0.8505L2.9112 1ZM2.8382 0.6573L2.6826 0.6573L2.7616 0.2975L2.8382 0.6573ZM3.2476 1L3.2476 0.36L3.5202 0.36L3.5202 1ZM3.6448 0L3.6448 1L3.9174 1L3.9174 0.6449L3.9349 0.6449L4.0934 1L4.3862 1L4.2024 0.6348Q4.2548 0.6217 4.2842 0.5919Q4.3364 0.5389 4.3364 0.4517L4.3364 0.1931Q4.3364 0.1059 4.2842 0.053Q4.232 0 4.1074 0ZM4.0638 0.4252Q4.0638 0.4424 4.0545 0.4509Q4.0451 0.4595 4.0249 0.4595L3.9174 0.4595L3.9174 0.1947L4.0249 0.1947Q4.0451 0.1947 4.0545 0.2033Q4.0638 0.2118 4.0638 0.229Z"/><circle cx="3.3839" cy="0.152" r="0.152" fill="#ffd23f"/></symbol><!--/logo--></svg>
+
+<div id="opening" class="opening">
+  <div class="stage" id="opening-stage"></div>
+  <div class="opening-name"><svg class="wordmark" role="img" aria-label="ZUBAIR"><use href="#zubair"/></svg><span>App creator</span></div>
+  <p class="opening-title" aria-hidden="true"><b>FREE</b><b>FIRE</b></p>
+  <p class="opening-line">Headshot sensitivity</p>
+  <p class="opening-load" id="load" role="status">App khul rahi hai</p>
+</div>
+
+<div id="shell" class="shell">
+  <header class="top">
+    <a class="brand" href="#home" aria-label="Zubair Sensi, home"><svg class="wordmark" aria-hidden="true"><use href="#zubair"/></svg><span>Sensi</span></a>
+    <button type="button" class="round" id="sound" aria-label="Awaaz"></button>
+    <a class="pill" href="#saved">Saved</a>
+  </header>
+
+  <main id="home" class="view home">
+    <div class="hero">
+      <div class="stage" id="home-stage"></div>
+      <div class="hero-text">
+        <h1>Apne mobile ka naam likho</h1>
+        <p>Phone ki poori detail aayegi, fir ek click me headshot sensitivity.</p>
+      </div>
+    </div>
+    <div class="find" id="find">
+      <div class="field">
+        <label class="vh" for="q">Mobile ka naam</label>
+        <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Jaise: Redmi Note 12 5G" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" maxlength="60">
+        <button type="button" class="clear" id="clear" aria-label="Naam hatao" hidden></button>
+      </div>
+      <div id="results" class="results" role="listbox" aria-label="Phone" hidden></div>
+      <button type="button" class="wide-btn" id="mine">Mera phone khud pehchano</button>
+      <p class="hint" id="mine-hint" role="status" hidden></p>
+    </div>
+    <div class="rest" id="rest"></div>
+  </main>
+
+  <main id="phone" class="view phone" hidden></main>
+  <main id="lab" class="view lab" hidden></main>
+  <main id="saved" class="view saved" hidden></main>
+
+  <footer class="foot">
+    <p>Ye number phone ki detail se nikaale gaye hain. Har haath alag hota hai, isliye 2-3 match khel kar fine-tune karo. Koi bhi setting 100% headshot ki guarantee nahi de sakti.</p>
+    <p>Unofficial fan app. Garena ya Free Fire se juda nahi hai aur game ki koi file nahi badalta.</p>
+    <p>Phone ki detail: PhoneDB, KotoPorbe (CC BY 4.0) aur Google Play ki device list.</p>
+  </footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="own" class="sheet" aria-labelledby="own-title"></dialog>
+<noscript><p class="noscript">Ye app JavaScript ke bina nahi chalti.</p></noscript>
+<script>
+// Old Android System WebView: say what to do instead of showing a dead page.
+setTimeout(function () {
+  if (window.zsUp) return;
+  var l = document.getElementById('load');
+  if (l) l.textContent = 'App start nahi ho payi. Play Store me "Android System WebView" aur Chrome ko update karo, fir app dobara kholo.';
+  document.body.className += ' stuck';
+}, 12000);
+</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

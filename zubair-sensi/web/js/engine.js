@@ -11,12 +11,12 @@ export const LIGHT_DRAG = 10;                 // mm
 export const BASE = { general: 184, red: 176, x2: 162, x4: 144, sniper: 90, free: 124 };
 
 export const SLIDERS = [
-  { id: 'general', name: 'General', use: 'Bina scope ki aim aur ghoomna' },
-  { id: 'red', name: 'Red Dot', use: 'Head tak drag isi se hota hai' },
-  { id: 'x2', name: '2x Scope', use: 'Medium range ke headshot' },
-  { id: 'x4', name: '4x Scope', use: 'Door ke headshot' },
-  { id: 'sniper', name: 'Sniper Scope', use: 'AWM, M82B, Kar98k' },
-  { id: 'free', name: 'Free Look', use: 'Sirf dekhne ke liye, aim par asar nahi' },
+  { id: 'general', name: 'General', use: 'Bina scope' },
+  { id: 'red', name: 'Red Dot', use: 'Drag headshot' },
+  { id: 'x2', name: '2x Scope', use: 'Medium range' },
+  { id: 'x4', name: '4x Scope', use: 'Long range' },
+  { id: 'sniper', name: 'Sniper Scope', use: 'AWM, M82B' },
+  { id: 'free', name: 'Free Look', use: 'Sirf dekhna' },
 ];
 
 // Every refresh moves to the next one. Numbers are percent of the phone's own base.
