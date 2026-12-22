@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { analyse, build, landing, verdict, nudge, fromDrag, dragWindow, fireButton, toHundred, TUNINGS, SLIDERS, HEAD, LIGHT_DRAG, FRESH } from '../web/js/engine.js';
+import { analyse, build, resume, landing, verdict, nudge, fromDrag, dragWindow, fireButton, toHundred, TUNINGS, SLIDERS, HEAD, LIGHT_DRAG, FRESH } from '../web/js/engine.js';
 
 const phones = JSON.parse(readFileSync(new URL('../web/data/phones.json', import.meta.url)));
 const get = n => { const p = phones.find(p => p.n === n); assert.ok(p, n); return p; };
@@ -58,6 +58,12 @@ test('fine tuning', () => {
 test('drag test: long drags lower the numbers, short drags raise them', () => {
   assert.ok(fromDrag(FRESH, [15, 16, 17]).off < 0); assert.ok(fromDrag(FRESH, [6, 7, 6]).off > 0); assert.equal(fromDrag(FRESH, [10, 10, 10]).off, 0);
   assert.ok(fromDrag(FRESH, [400, 500, 600]).off >= -14); assert.ok(fromDrag(FRESH, [0.1, 0.1, 0.1]).off <= 12);
+});
+test('a saved set keeps its own numbers and is tuned on from them', () => {
+  const a = analyse(get('Redmi Note 12')), now = build(a, 'light', 0), old = { off: 0, set: Object.fromEntries(Object.entries(now).map(([k, v]) => [k, v - 3])) };
+  assert.deepEqual(resume(a, 'light', 0, old), old.set);
+  const s = resume(a, 'light', -6, old), t = build(a, 'light', -6); for (const { id } of SLIDERS) assert.equal(s[id], t[id] - 3);
+  for (const off of [-40, 30]) for (const v of Object.values(resume(a, 'light', off, old))) assert.ok(Number.isInteger(v) && v >= 1 && v <= 200);
 });
 test('drag window sits around 10 mm', () => { const a = analyse(get('realme C55')), w = dragWindow(a, build(a, 'light')); assert.ok(w.from < LIGHT_DRAG && w.to > LIGHT_DRAG && Math.abs(w.best - LIGHT_DRAG) < 0.4, JSON.stringify(w)); });
 test('small things', () => { assert.equal(toHundred(184), 92); assert.ok(HEAD.low < 1 && HEAD.high > 1); for (const p of phones) { const b = fireButton(analyse(p)); assert.ok(b >= 42 && b <= 58); } });

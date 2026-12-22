@@ -1,8 +1,8 @@
 // Zubair Sensi: pages, buttons and the order things happen in.
 import { $, $$, h, fill, icon, mini, toast, count, calm } from './dom.js';
 import { store } from './store.js';
-import { buildIndex, search } from './search.js';
-import { SLIDERS, TUNINGS, MAX, FRESH, analyse, build, landing, dragWindow, nudge, toHundred, fireButton, signed, BASE } from './engine.js';
+import { buildIndex, byName, search } from './search.js';
+import { SLIDERS, TUNINGS, MAX, FRESH, analyse, build, resume, landing, dragWindow, nudge, toHundred, fireButton, signed, BASE } from './engine.js';
 import { brief, sheet, when, inch } from './fmt.js';
 import { native, facts, whoAmI, measureHz, buzz } from './device.js';
 import { photo, pictures } from './photo.js';
@@ -10,7 +10,7 @@ import { shareText, shareCard } from './share.js';
 import { sound } from './sound.js';
 import { openLab, closeLab } from './lab.js';
 
-const S = { phones: [], index: null, stage: null, mine: null, view: '', p: null, an: null, set: null, ti: 0, st: { ...FRESH }, ram: null, live: {}, job: 0, homeY: 0, hundred: store.get('hundred', false) };
+const S = { phones: [], index: null, stage: null, mine: null, view: '', p: null, an: null, set: null, ti: 0, st: { ...FRESH }, ram: null, pin: null, live: {}, job: 0, homeY: 0, hundred: store.get('hundred', false) };
 const BRANDS = ['Redmi', 'realme', 'vivo', 'OPPO', 'Samsung', 'POCO', 'Infinix', 'TECNO', 'iQOO', 'Motorola', 'OnePlus', 'iPhone', 'Nothing', 'Lava', 'itel'];
 const BYTES = 3.6e6;                                  // size of the phone list, for the loading line
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -22,7 +22,7 @@ const RESULT = () => ({ tall: 1.62, wide: 1.25, at: 1.42, ndcX: -0.04, ndcY: -0.
 // ------------------------------------------------------------------ remembering
 
 const key = p => (p.own ? '~' : '') + p.n;
-const byKey = k => k[0] === '~' ? store.get('own', []).find(p => p.n === k.slice(1)) : S.phones.find(p => p.n === k);
+const byKey = k => k[0] === '~' ? store.get('own', []).find(p => p.n === k.slice(1)) : byName(S.phones, k);
 const link = p => '#/phone=' + encodeURIComponent(key(p));          // the slash keeps the browser from jumping to an element of that name
 function memory(p, v) {
   const all = store.get('tune', {}), k = key(p);
@@ -31,7 +31,13 @@ function memory(p, v) {
   for (const old of Object.keys(all).slice(0, -40)) delete all[old];
   store.set('tune', all);
 }
-const keep = () => memory(S.p, { ti: S.ti, st: S.st, ram: S.ram, made: !!S.set });
+const keep = () => memory(S.p, { ti: S.ti, st: S.st, ram: S.ram, made: !!S.set, pin: S.pin });
+/** The six numbers for what is chosen now. S.pin is the saved set the page was opened from, until another style or RAM is chosen. */
+function numbers() {
+  const id = TUNINGS[S.ti].id;
+  if (S.pin && (S.pin.ti !== S.ti || S.pin.ram !== S.ram)) S.pin = null;
+  return S.pin ? resume(S.an, id, S.st.off, S.pin) : build(S.an, id, S.st.off);
+}
 const isMine = p => !!S.mine && key(S.mine) === key(p);
 
 // ------------------------------------------------------------------ pages
@@ -65,7 +71,7 @@ function showHome() {
 const row = (p, extra = {}) => h('a', { class: 'row', href: link(p), ...extra }, h('span', { class: 'slot' }, mini(p)), h('span', null, h('b', null, p.n), h('small', null, brief(p))), icon('next', 20));
 
 function paintRest() {
-  const recent = store.get('recent', []).map(byKey).filter(Boolean).slice(0, 4);
+  const recent = [...new Set(store.get('recent', []).map(byKey).filter(Boolean))].slice(0, 4);
   fill($('#rest'),
     recent.length > 0 && h('section', null, h('h2', null, 'Pichhle phone'), h('div', { class: 'list' }, recent.map(p => row(p)))),
     h('section', null, h('h2', null, 'Brand se chuno'), h('div', { class: 'brands' }, BRANDS.map(b => h('button', { type: 'button', onclick: () => { q.value = b; find(); $('#find').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' }); } }, b)))),
@@ -155,7 +161,7 @@ function openPhone(p) {
   if (again) return;
   show('phone', p.n);
   const m = memory(p);
-  Object.assign(S, { p, an: null, set: null, ti: m.ti || 0, st: { ...FRESH, ...m.st }, ram: m.ram && p.m?.includes(m.ram) ? m.ram : null, want: false, photo: null });
+  Object.assign(S, { p, an: null, set: null, ti: m.ti || 0, st: { ...FRESH, ...m.st }, ram: m.ram && p.m?.includes(m.ram) ? m.ram : null, pin: m.pin || null, want: false, photo: null });
   store.set('recent', [key(p), ...store.get('recent', []).filter(k => k !== key(p))].slice(0, 6)); store.set('last', key(p));
 
   P.stage = h('div', { class: 'stage' }); P.photo = h('div', { class: 'photo', hidden: true }); P.credit = h('p', { class: 'credit' }); P.stamp = h('p', { class: 'stamp', 'aria-hidden': 'true' }, 'HEADSHOT');
@@ -277,8 +283,8 @@ function paintProgress() {
 
 function generate({ quiet = false } = {}) {
   if (!S.an) { S.want = true; return; }
-  const before = S.set, T = TUNINGS[S.ti];
-  S.set = build(S.an, T.id, S.st.off); S.want = false; keep();
+  const before = S.set;
+  S.set = numbers(); S.want = false; keep();
   P.result.classList.remove('wait'); if (P.result.hidden) buildResult();
   P.result.hidden = P.tune.hidden = P.extra.hidden = false;
   paintResult(before); paintBar();
@@ -328,7 +334,7 @@ function paintResult(before) {
 
 function correct(what) {
   const before = S.set; S.st = nudge(S.st, what); buzz(12); sound.tick();
-  S.set = build(S.an, TUNINGS[S.ti].id, S.st.off); keep(); paintResult(before);
+  S.set = numbers(); keep(); paintResult(before);
   if (what === 'ok') return toast('Set yaad rahega. Dost ko bhi bhejo.', ['Share', share]);
   const d = S.set.red - before.red;
   toast(d ? `Red Dot ${shown(before.red)} se ${shown(S.set.red)} kar diya.` : 'Is se aage number nahi jaate. Drag thoda badlo.');
@@ -418,7 +424,7 @@ function showSaved() {
   const all = saved(), root = $('#saved');
   fill(root, h('h1', null, 'Saved sensitivity'), all.length ? h('div', { class: 'list' }, all.map(x => {
     const p = byKey(x.k), T = TUNINGS[x.ti] || TUNINGS[0];
-    return h('div', { class: 'item' }, h('button', { type: 'button', class: 'row', onclick: () => { if (!p) return toast('Ye phone ab list me nahi hai.'); memory(p, { ti: x.ti, st: x.st, ram: x.ram, made: true }); S.p = null; go(link(p)); } }, h('span', { class: 'slot' }, mini(p || {})), h('span', null, h('b', null, x.n), h('small', null, `${T.name}, ${new Date(x.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })}`), h('span', { class: 'six' }, SLIDERS.map(s => shown(x.set[s.id])).join('  ')))),
+    return h('div', { class: 'item' }, h('button', { type: 'button', class: 'row', onclick: () => { if (!p) return toast('Ye phone ab list me nahi hai.'); memory(p, { ti: x.ti, st: x.st, ram: x.ram, made: true, pin: { ti: x.ti, ram: x.ram, off: x.st?.off || 0, set: x.set } }); S.p = null; go(link(p)); } }, h('span', { class: 'slot' }, mini(p || {})), h('span', null, h('b', null, x.n), h('small', null, `${T.name}, ${new Date(x.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })}`), h('span', { class: 'six' }, SLIDERS.map(s => shown(x.set[s.id])).join('  ')))),
       h('button', { type: 'button', class: 'round', 'aria-label': `${x.n} hatao`, onclick: () => { const now = saved(); store.set('saved', now.filter(y => y.at !== x.at)); showSaved(); toast('Hata diya.', ['Wapas lao', () => { store.set('saved', now); showSaved(); }]); } }, icon('trash')));
   })) : h('div', { class: 'empty' }, h('p', null, 'Abhi koi set save nahi hai. Phone chuno, sensitivity banao aur Save dabao.'), h('a', { class: 'btn hot', href: '#/home' }, 'Phone chuno')),
     all.length > 0 && h('p', { class: 'about' }, 'Number is order me hain: ' + SLIDERS.map(s => s.name).join(', ') + '.'));

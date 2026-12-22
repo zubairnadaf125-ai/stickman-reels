@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { search, buildIndex, byCode, words, typo } from '../web/js/search.js';
+import { search, buildIndex, byCode, byName, words, typo } from '../web/js/search.js';
 
 const phones = JSON.parse(readFileSync(new URL('../web/data/phones.json', import.meta.url)));
 const index = buildIndex(phones);
@@ -40,6 +40,10 @@ test('model codes from the phone itself', () => {
   is('SM-A146B', /Galaxy A14 5G/); is('SM-S918B', /S23 Ultra/); is('CPH2477', /OPPO A17/); is('Redmi Note 8 Pro', /Redmi Note 8 Pro/, 'Xiaomi'); is('RMX3710', /realme C55/); is('SM-A146XYZ', /Galaxy A14/);
   assert.equal(byCode(phones, index, 'NO-SUCH-PHONE-1'), null);
   assert.equal(byCode(phones, index, ''), null);
+});
+test('names kept by an older version of the app still open the phone', () => {
+  for (const [k, n] of [['Redmi Note 12', 'Redmi Note 12'], ['Huawei Nova 5T', 'Huawei nova 5T'], ['Redmi Note 4 / Redmi Note 4', 'Redmi Note 4'], ['realme P4 Lite', 'realme P4 Lite 5G']]) assert.equal(byName(phones, k)?.n, n);
+  for (const k of ['', '/', ' / ', 'No Such Phone 9']) assert.equal(byName(phones, k), null);
 });
 test('every phone is found by its own full name', () => {
   // a sample spread over the list keeps this fast

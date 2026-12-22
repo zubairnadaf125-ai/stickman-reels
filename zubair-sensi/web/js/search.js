@@ -170,6 +170,12 @@ export function search(phones, index, text, limit = 12) {
   return res.filter(r => r.score > top - 14).slice(0, limit).map(r => ({ p: phones[r.i], score: r.score }));
 }
 
+/** A name the app has kept. Some names were tidied since: other capitals, "Redmi Note 4 / Redmi Note 4", a "5G" added. */
+export function byName(phones, name) {
+  const n = String(name).split('/').map(s => s.trim().toLowerCase()).filter(Boolean).pop();
+  return phones.find(p => p.n === name) || (n && (phones.find(p => p.n.toLowerCase() === n) || phones.find(p => p.n.toLowerCase() === n + ' 5g'))) || null;
+}
+
 /** Phone in hand: Build.MODEL such as "22101316I" or "SM-A146B" -> the list entry. */
 export function byCode(phones, index, model, maker = '') {
   const c = String(model || '').toLowerCase().replace(/[^a-z0-9]/g, '');

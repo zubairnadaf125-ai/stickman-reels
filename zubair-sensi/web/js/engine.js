@@ -142,6 +142,13 @@ export function build(an, tuning, off = 0) {
   return out;
 }
 
+/** A saved set opens with the numbers it was saved with and is tuned on from there, even if a newer app would start elsewhere. */
+export function resume(an, tuning, off, old) {
+  const now = build(an, tuning, off), then = build(an, tuning, old.off), out = {};
+  for (const { id } of SLIDERS) out[id] = clamp(old.set[id] + now[id] - then[id], 1, MAX);
+  return out;
+}
+
 /** Same numbers on the old 0 to 100 sliders. */
 export const toHundred = v => Math.round(v / 2);
 
