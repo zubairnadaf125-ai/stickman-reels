@@ -54,6 +54,6 @@ DigiCert के दो certificate जोड़ता है। बाकी ह
 - फ़ोन की जानकारी: [PhoneDB](https://phonedb.net), Hugging Face dataset [Nadirova/Phone_SpecsDataset_25K](https://huggingface.co/datasets/Nadirova/Phone_SpecsDataset_25K) से (dataset पर कोई licence नहीं लिखा है)। PhoneDB अपने database का [licence बेचता है](https://phonedb.net/index.php?m=device&s=database_license): Play Store पर डालने, ads लगाने या कमाई करने से पहले उनसे licence लो।
 - [KotoPorbe](https://huggingface.co/datasets/kotoporbe/bangladesh-laptop-phone-tablet-prices), CC BY 4.0
 - Model code: Google Play की supported devices लिस्ट
-- 2026 के नए फ़ोन: कंपनियों के spec पेज, [Wikipedia](https://en.wikipedia.org) और भारत में launch की ख़बरें
+- 2026 के नए फ़ोन: कंपनियों के spec पेज, [Wikipedia](https://en.wikipedia.org) और भारत में launch की ख़बरें। पूरी सूची: [`tools/SOURCES.md`](tools/SOURCES.md)
 - फ़ोटो ऐप में PhoneDB, Wikipedia या Wikimedia Commons से सीधे आती है और नीचे उसका नाम लिखा रहता है। repo में कोई फ़ोटो नहीं है।
 - [three.js](https://threejs.org) (MIT), फ़ॉन्ट [Teko](https://fonts.google.com/specimen/Teko) और [Mukta](https://fonts.google.com/specimen/Mukta) (OFL)
