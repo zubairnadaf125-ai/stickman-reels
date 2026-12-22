@@ -21,7 +21,9 @@ rm -f "$out.idsig"
 apksigner verify --min-sdk-version 24 "$out" && ls -la "$out"
 
 # The bundle for Google Play: the same app in the bundle's own layout, signed with the same (upload) key.
+# Google Play does not allow selling features by QR code, so the membership is always off in here.
 aab="${out%.apk}.aab"; m="$b/bundle"; mkdir -p "$m/base/manifest" "$m/base/dex"
+rm -f "$b"/assets/web/img/pay.*; sed -i -E "s/^(  (qr|upi|name|contact): )'[^']*'/\\1''/" "$b/assets/web/js/plan.js"
 aapt2 link --proto-format -o "$b/proto.apk" -I "$ANDROID_JAR" --manifest "$here/AndroidManifest.xml" -A "$b/assets" --min-sdk-version 24 --target-sdk-version 36 "$b/res.zip"
 (cd "$m/base" && unzip -q "$b/proto.apk" && mv AndroidManifest.xml manifest/ && cp "$b/classes.dex" dex/)
 printf '\x0a\x08\x12\x061.18.1' > "$m/BundleConfig.pb"          # bundletool version the layout follows

@@ -4,6 +4,8 @@ import { store } from './store.js';
 import { buildIndex, byName, search } from './search.js';
 import { SLIDERS, TUNINGS, MAX, analyse, build, landing, dragWindow, toHundred, fireButton, signed, BASE } from './engine.js';
 import { brief, sheet, when, inch } from './fmt.js';
+import { on as paid, member, till, owner, start as startMember } from './member.js';
+import { openPay } from './pay.js';
 import { native, facts, whoAmI, measureHz, buzz } from './device.js';
 import { photo, pictures } from './photo.js';
 import { shareText, shareCard } from './share.js';
@@ -158,6 +160,7 @@ function openPhone(p) {
   if (again) return;
   show('phone', p.n);
   const m = memory(p);
+  if (m.ti && !member()) { m.ti = 0; m.pin = null; }
   Object.assign(S, { p, an: null, set: null, ti: m.ti || 0, ram: m.ram && p.m?.includes(m.ram) ? m.ram : null, pin: m.pin || null, want: false, photo: null });
   store.set('recent', [key(p), ...store.get('recent', []).filter(k => k !== key(p))].slice(0, 6)); store.set('last', key(p));
 
@@ -278,8 +281,13 @@ function paintProgress() {
 
 // ---- the numbers
 
-function paintKind() { $$('button', P.kind).forEach((b, i) => b.setAttribute('aria-checked', i === S.ti ? 'true' : 'false')); }
+function paintKind() {
+  $$('button', P.kind).forEach((b, i) => { const shut = i === 1 && !member(); b.setAttribute('aria-checked', i === S.ti ? 'true' : 'false'); fill(b, shut && icon('lock', 18), TUNINGS[i].name, shut && h('span', { class: 'vh' }, ' (membership)')); });
+}
+const membership = () => openPay({ copy: toClipboard, done: () => { if (P.kind) paintKind(); paintPlan(); } });
+function paintPlan() { const b = $('#plan'); b.hidden = !paid; if (paid) document.body.classList.add('paid'), fill(b, owner() ? 'Owner' : till() && member() ? 'Member' : 'Membership'); }
 function pick(i) {
+  if (i === 1 && !member()) return membership();
   if (i === S.ti) return;
   S.ti = i; paintKind(); sound.tick(); buzz(8);
   if (S.set && !S.busy) { S.set = null; generate({ quiet: true }); } else keep();
@@ -461,6 +469,7 @@ async function start() {
   const fonts = Promise.race([Promise.all(['600 40px Teko', '400 16px Mukta'].map(f => document.fonts.load(f))), wait(2500)]).catch(() => {});
   data.catch(() => {});
   [S.stage] = await Promise.all([makeStage(), fonts]);
+  await startMember().catch(() => {}); paintPlan(); $('#plan').onclick = membership;
   window.zsUp = true; history.scrollRestoration = 'manual';
   const known = data.then(async () => {
     const last = store.get('mine'); if (last) { S.mine = byKey(last) || null; }

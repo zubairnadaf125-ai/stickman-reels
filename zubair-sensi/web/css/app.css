@@ -350,3 +350,13 @@ dl.table > div { display: flex; justify-content: space-between; gap: 18px; paddi
 .kind { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
 .kind button { min-height: 54px; padding: 4px 8px 0; border: 2px solid transparent; border-radius: 12px; background: var(--panel2); font: 600 21px/1 var(--show); }
 .kind button[aria-checked=true] { border-color: var(--hot2); color: var(--hot2); }
+.kind button .ic { vertical-align: -3px; margin-right: 6px; }
+.price { margin: 0; } .price b { font: 700 40px/1 var(--show); color: var(--hot2); }
+.qr { display: block; width: min(100%, 300px); max-height: 440px; object-fit: contain; margin: 0 auto; border-radius: 12px; background: #fff; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .pair .btn { padding: 4px 8px 0; font-size: 22px; text-decoration: none; }
+.code { letter-spacing: .06em; user-select: all; -webkit-user-select: all; } .code.long { margin: 0; letter-spacing: 0; overflow-wrap: anywhere; padding: 12px; border-radius: 10px; background: var(--deep); }
+.made { display: grid; gap: 12px; }
+@media (max-width: 420px) { .paid .brand span { display: none; } }
+.plan { border: 0; color: var(--hot2); } .plan[hidden] { display: none; }
+@media (max-width: 420px) { .paid .top .pill { padding: 0 12px; } .paid .brand .mark { display: none; } }
+.kind button { display: flex; align-items: center; justify-content: center; text-align: center; } .kind button .ic { flex: none; }

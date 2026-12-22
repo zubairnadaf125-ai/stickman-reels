@@ -72,6 +72,11 @@ public final class Bridge {
         return o.toString();
     }
 
+    /** Tells phones apart for the membership code. The page only ever shows a short hash of it. */
+    @SuppressLint("HardwareIds")
+    @JavascriptInterface
+    public String id() { return android.provider.Settings.Secure.getString(app.getContentResolver(), android.provider.Settings.Secure.ANDROID_ID); }
+
     @JavascriptInterface
     public void copy(final String text) {
         app.runOnUiThread(new Runnable() { @Override public void run() { ((ClipboardManager) app.getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Sensi X Esports", text)); } });

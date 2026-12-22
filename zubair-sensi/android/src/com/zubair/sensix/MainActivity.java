@@ -166,7 +166,7 @@ public class MainActivity extends Activity {
         public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
             Uri u = r.getUrl();
             if (HOST.equals(u.getHost())) return false;
-            if ("https".equals(u.getScheme())) try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (ActivityNotFoundException noBrowser) { /* nothing can open it */ }
+            if ("https".equals(u.getScheme()) || "upi".equals(u.getScheme())) try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (ActivityNotFoundException noBrowser) { android.widget.Toast.makeText(MainActivity.this, "Ise kholne wala app nahi mila.", android.widget.Toast.LENGTH_LONG).show(); }
             return true;
         }
 
