@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zubair Sensi</string>
+    <string name="no_webview">Is phone me Android System WebView band hai. Play Store se use on ya update karo, fir app kholo.</string>
+</resources>

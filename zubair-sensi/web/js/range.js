@@ -109,16 +109,15 @@ export class Range {
     this.zone = new THREE.Mesh(new THREE.ExtrudeGeometry(ring(0.118, 0.02), { depth: 0.006, bevelEnabled: false, curveSegments: 40 }), new THREE.MeshStandardMaterial({ color: C.head, emissive: C.head, emissiveIntensity: 0.55, roughness: 0.5 })); this.zone.position.set(0, HEADY - 1.6, 0.071);
     const neck = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.16, 0.03), dark); neck.position.set(0, -0.01, -0.02);
     head.position.z = 0.012; H.add(head, this.zone, neck);
-    const post = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.9, 0.06), dark); post.position.set(0, 0.42, -0.045);
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.62, 0.06), dark); post.position.set(0, 0.31, -0.045);
     const foot = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.05, 0.42), dark); foot.position.set(0, 0.025, -0.02);
-    const brace = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.05, 0.04), dark); brace.position.set(0, 0.95, -0.05);
     // old hits
     const dent = canvasTexture(64, 64, g => { const r = g.createRadialGradient(32, 32, 2, 32, 32, 30); r.addColorStop(0, 'rgba(20,5,4,.95)'); r.addColorStop(0.32, 'rgba(50,16,10,.8)'); r.addColorStop(0.42, 'rgba(255,226,205,.85)'); r.addColorStop(0.6, 'rgba(255,190,150,.25)'); r.addColorStop(1, 'rgba(255,190,150,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
     this.dentMat = new THREE.MeshBasicMaterial({ map: dent, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
     const dg = this.dentGeo = new THREE.PlaneGeometry(0.075, 0.075);
     for (const [x, y] of [[-0.21, 1.33], [0.25, 1.02], [-0.1, 0.8], [0.12, 1.36]]) { const m = new THREE.Mesh(dg, this.dentMat); m.position.set(x, y, 0.067); body.add(m); }
     this.dents = [];
-    this.swingGroup = new THREE.Group(); this.swingGroup.add(body, H, brace, post);
+    this.swingGroup = new THREE.Group(); this.swingGroup.add(body, H, post);
     T.add(this.swingGroup, foot);
     const sh = shadow(1.9, 0.95, 0.9); sh.position.set(0.1, 0.012, 0.1); this.scene.add(sh, T);
     this.shadowBlob = sh;
@@ -228,7 +227,7 @@ export class Range {
     // the camera circles the letters so that their depth shows, then dives into the crosshair
     const k = ease.out(span(t, 0, 1.9)), slide = span(t, 0.2, INTRO), push = ease.in(span(t, INTRO - 0.75, INTRO));
     const hy = this.T.position.y + HEADY * this.T.scale.x, d = lerp(end.d * 0.74, end.d, k) - 0.3 * slide, x = lerp(-3.4, -0.9, k) + 1.5 * slide * k;
-    this.pose = { x: lerp(x, 0, push), y: lerp(lerp(0.5, end.y - 0.42, k), hy, push), d: lerp(d, 0.4, push), tilt: lerp(lerp(0.17, 0.42 / d, k), 0, push), yaw: lerp(Math.atan(x / d), 0, push) };
+    this.pose = { x: lerp(x, 0, push), y: lerp(lerp(0.5, end.y - 0.42, k), hy, push), d: lerp(d, -1.28, push), tilt: lerp(lerp(0.17, 0.42 / d, k), 0, push), yaw: lerp(Math.atan(x / d), 0, push) };
     // letters slam in from the camera side
     this.glyphs.forEach((m, i) => {
       const a = 0.18 + i * 0.1, q = span(t, a, a + 0.42), e = ease.out(q);

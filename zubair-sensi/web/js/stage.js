@@ -5,9 +5,9 @@ import { Phone3D } from './phone3d.js';
 
 export class Stage {
   constructor() {
-    const r = this.r = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    const r = this.r = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.12;
-    r.setClearColor(0x1a070a);
+    r.setClearColor(0x1a070a, 1);
     this.el = r.domElement; this.el.className = 'gl'; this.el.setAttribute('aria-hidden', 'true');
     this.env = studio(r);
     this.range = new Range(this.env);
@@ -116,9 +116,11 @@ export class Stage {
     const keep = [this.view, this.w, this.h, this.dpr], P = this.phone;
     if (P.p !== p) P.set(p);
     const yaw = P.yaw, want = P.want, t = P.t, born = P.born, scan = P.scan;
-    P.born = -9; P.yaw = 0.42; P.want = 0.42; P.t = 0; P.scan = -1; this.sheetOff?.();
-    this.r.setPixelRatio(1); this.r.setSize(w, h, false); P.update(0, w / h, h); this.r.render(P.scene, P.cam);
+    P.born = -9; P.yaw = 0.42; P.want = 0.42; P.t = 0; P.scan = -1;
+    this.r.setPixelRatio(1); this.r.setSize(w, h, false); P.update(0, w / h, h);
+    P.decor.forEach(o => { o.visible = false; }); this.r.setClearAlpha(0); this.r.render(P.scene, P.cam);
     const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(this.el, 0, 0);
+    P.decor.forEach(o => { o.visible = true; }); this.r.setClearAlpha(1);
     P.yaw = yaw; P.want = want; P.t = t; P.born = born; P.scan = scan;
     [this.view, this.w, this.h, this.dpr] = keep; this.r.setPixelRatio(this.dpr); this.r.setSize(this.w, this.h, false); this.draw(0);
     return c;
@@ -126,12 +128,13 @@ export class Stage {
 
   // ---- opening
   /** Resolves when it is over or skipped. */
-  opening({ onthud, onshot } = {}) {
+  opening({ onthud, onshot, onstep } = {}) {
     const R = this.range; this.view = R; this.playing = true; R.resetIntro(); R.onthud = onthud; R.onshot = onshot;
     this.after = () => R.introFix();
     let t = 0;
-    const run = this.tween(INTRO, (_, s) => { t = s; R.intro(t, this.w / this.h); });
-    const end = run.then(() => { this.after = null; R.settle(); this.playing = false; });
+    const run = this.tween(INTRO, (_, s) => { t = s; R.intro(t, this.w / this.h); onstep?.(t); });
+    // the last picture stays behind as a still, because the canvas moves on to the home page
+    const end = run.then(() => { const c = document.createElement('canvas'); c.width = this.el.width; c.height = this.el.height; c.className = 'gl'; c.getContext('2d').drawImage(this.el, 0, 0); this.after = null; R.settle(); this.playing = false; return c; });
     end.skip = () => { if (t < INTRO - 0.8) run.stop(); };
     return end;
   }

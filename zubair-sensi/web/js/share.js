@@ -1,7 +1,7 @@
 // The set as text and as a picture to send to friends.
 import { SLIDERS, MAX } from './engine.js';
 import { LETTERS } from './letters.js';
-import { brief } from './fmt.js';
+import { inch } from './fmt.js';
 
 export function shareText(p, tuning, set, fire) {
   return ['ZUBAIR SENSI', 'Free Fire headshot sensitivity', '', `Phone: ${p.n}`, `Set: ${tuning.name}`, '', ...SLIDERS.map(s => `${s.name}: ${set[s.id]}`), '', `Fire button: ${fire}%`, 'DPI: default (mat badlo)'].join('\n');
@@ -26,24 +26,27 @@ export async function shareCard(p, tuning, set, fire, shot) {
   const fit = (t, x, y, size, min, width, color) => { let s = size; do { g.font = `600 ${s}px Teko`; s -= 2; } while (g.measureText(t).width > width && s > min); g.fillStyle = color; g.textAlign = 'left'; g.fillText(t, x, y); return s; };
   const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#3a0f0e'); bg.addColorStop(0.42, '#250a0c'); bg.addColorStop(1, '#16060a'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
   const sun = g.createRadialGradient(W * 0.76, 330, 20, W * 0.76, 330, 520); sun.addColorStop(0, 'rgba(255,106,38,.75)'); sun.addColorStop(0.45, 'rgba(255,90,31,.24)'); sun.addColorStop(1, 'rgba(255,90,31,0)'); g.fillStyle = sun; g.fillRect(0, 0, W, 900);
-  if (shot) { g.save(); g.globalCompositeOperation = 'lighten'; g.drawImage(shot, W - 520, 40, 480, 560); g.restore(); }
-  const end = wordmark(g, M - 4, M, 74, '#fff1e4'); text('SENSI', end + 16, M + 74, '500 60px Teko', '#d9a793');
-  text('Free Fire headshot sensitivity', M, 236, '600 34px Mukta', '#ffb489');
+  if (shot) g.drawImage(shot, W - 500, 24, 480, 560);
+  const end = wordmark(g, M - 4, M, 80, '#fff1e4'); text('SENSI', end + 16, M + 80, '500 64px Teko', '#dcae99');
+  text('Free Fire headshot sensitivity', M, 226, '600 38px Mukta', '#ffb489');
   // name in up to three lines
-  const ws = p.n.split(' '), lines = []; g.font = '600 112px Teko';
-  for (const w of ws) { const l = lines[lines.length - 1]; if (l && g.measureText(l + ' ' + w).width < 540) lines[lines.length - 1] = l + ' ' + w; else lines.push(w); }
-  let y = 352; const size = lines.length > 2 ? 92 : 112; for (const l of lines.slice(0, 3)) { fit(l, M, y, size, 50, 540, '#fff1e4'); y += size * 0.84; }
-  g.font = '400 27px Mukta'; const b = brief(p).split(' · ').slice(0, 3).join(', '); text(b, M, Math.max(y - 20, 480), '400 27px Mukta', '#d9a793');
+  const room = 530, ws = p.n.split(' '), lines = []; g.font = '600 116px Teko';
+  for (const w of ws) { const l = lines[lines.length - 1]; if (l && g.measureText(l + ' ' + w).width < room) lines[lines.length - 1] = l + ' ' + w; else lines.push(w); }
+  const size = lines.length > 2 ? 88 : 116; let y = 260 + size * 0.8;
+  for (const l of lines.slice(0, 3)) { fit(l, M, y, size, 46, room, '#fff1e4'); y += size * 0.86; }
+  const facts = [inch(p) && inch(p) + ' inch', p.h && p.h + ' Hz', (p.c || '').replace('MediaTek ', '')].filter(Boolean);
+  text(facts.slice(0, 2).join(', '), M, y - size * 0.86 + 58, '400 36px Mukta', '#dcae99'); if (facts[2]) text(facts[2], M, y - size * 0.86 + 104, '400 36px Mukta', '#dcae99');
   // panel with the six numbers
-  const top = 600, ph = 560; g.fillStyle = '#2b0d10'; g.beginPath(); g.roundRect(M - 16, top, W - 2 * M + 32, ph, 26); g.fill();
-  text(tuning.name, M + 24, top + 76, '600 64px Teko', '#ff8a3d'); text(tuning.what, W - M - 24, top + 70, '400 27px Mukta', '#d9a793', 'right');
+  const top = 592, ph = 594; g.fillStyle = '#2b0d10'; g.beginPath(); g.roundRect(M - 20, top, W - 2 * M + 40, ph, 28); g.fill();
+  text(tuning.name, M + 20, top + 80, '600 70px Teko', '#ff8a3d'); text(tuning.what, W - M - 20, top + 74, '400 32px Mukta', '#dcae99', 'right');
   SLIDERS.forEach((s, i) => {
-    const cw = (W - 2 * M - 48 - 44) / 2, x = M + 24 + (i % 2) * (cw + 44), yy = top + 196 + Math.floor(i / 2) * 148;
-    text(s.name, x, yy, '600 32px Mukta', '#fff1e4'); text(String(set[s.id]), x + cw, yy + 4, '600 92px Teko', '#fff1e4', 'right');
-    g.fillStyle = '#14060a'; g.beginPath(); g.roundRect(x, yy + 26, cw, 16, 8); g.fill();
-    g.fillStyle = '#ff5a1f'; g.beginPath(); g.roundRect(x, yy + 26, Math.max(16, cw * set[s.id] / MAX), 16, 8); g.fill();
+    const cw = (W - 2 * M - 40 - 52) / 2, x = M + 20 + (i % 2) * (cw + 52), yy = top + 206 + Math.floor(i / 2) * 158;
+    text(s.name, x, yy, '600 38px Mukta', '#fff1e4'); text(String(set[s.id]), x + cw, yy + 4, '600 108px Teko', '#fff1e4', 'right');
+    g.fillStyle = '#14060a'; g.beginPath(); g.roundRect(x, yy + 28, cw, 18, 9); g.fill();
+    g.fillStyle = '#ff5a1f'; g.beginPath(); g.roundRect(x, yy + 28, Math.max(18, cw * set[s.id] / MAX), 18, 9); g.fill();
+    g.fillStyle = '#fff1e4'; g.beginPath(); g.roundRect(x + cw * set[s.id] / MAX - 8, yy + 20, 16, 34, 6); g.fill();
   });
-  text(`Fire button ${fire}%   ·   DPI default   ·   Aim Precision Default`, W / 2, 1226, '600 30px Mukta', '#fff1e4', 'center');
-  text('Phone ki detail se calculate kiya gaya. Unofficial fan app.', W / 2, 1282, '400 25px Mukta', '#d9a793', 'center');
+  text(`Fire button ${fire}%, DPI default, Aim Precision Default`, W / 2, 1252, '600 36px Mukta', '#fff1e4', 'center');
+  text('Unofficial fan app. Phone ki detail se calculate kiya gaya.', W / 2, 1306, '400 30px Mukta', '#dcae99', 'center');
   return c;
 }

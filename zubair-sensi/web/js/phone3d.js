@@ -73,6 +73,7 @@ export class Phone3D {
     const sheet = canvasTexture(8, 128, (g, w, h) => { const l = g.createLinearGradient(0, 0, 0, h); l.addColorStop(0, 'rgba(255,255,255,0)'); l.addColorStop(0.9, 'rgba(255,255,255,.55)'); l.addColorStop(0.97, 'rgba(255,255,255,1)'); l.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = l; g.fillRect(0, 0, w, h); });
     this.sheet = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 2.2), new THREE.MeshBasicMaterial({ map: sheet, color: 0xff7a32, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); s.add(this.sheet);
     this.dust = particles({ count: 46, color: 0xff8a45, size: 0.05, loop: 9, soft: 1, make: () => [[(Math.random() - 0.5) * 11, -4.5 + Math.random() * 2, -3 + Math.random() * 6], [0, 0.35 + Math.random() * 0.4, 0]] }); s.add(this.dust);
+    this.decor = [back, halo, this.dust, this.sheet, rg];                 // left out of the share card
     this.t = 0; this.yaw = -0.6; this.want = null; this.spin = 1; this.since = 9; this.scan = -1; this.pitch = 0;
   }
 

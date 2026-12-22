@@ -12,8 +12,8 @@ export const BASE = { general: 184, red: 176, x2: 162, x4: 144, sniper: 90, free
 
 export const SLIDERS = [
   { id: 'general', name: 'General', use: 'Bina scope' },
-  { id: 'red', name: 'Red Dot', use: 'Drag headshot' },
-  { id: 'x2', name: '2x Scope', use: 'Medium range' },
+  { id: 'red', name: 'Red Dot', use: 'Drag shot' },
+  { id: 'x2', name: '2x Scope', use: 'Medium' },
   { id: 'x4', name: '4x Scope', use: 'Long range' },
   { id: 'sniper', name: 'Sniper Scope', use: 'AWM, M82B' },
   { id: 'free', name: 'Free Look', use: 'Sirf dekhna' },

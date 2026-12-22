@@ -16,14 +16,14 @@ const BYTES = 3.6e6;                                  // size of the phone list,
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 // camera for each place the target is shown
-const HOME = a => a > 1.7 ? { tall: 1.62, wide: 1.2, at: 1.44, ndcX: 0.52, ndcY: 0.02 } : { tall: 1.72, wide: 1.1, at: 1.45, ndcX: 0.47, ndcY: 0.14 };
+const HOME = a => a > 1.7 ? { tall: 1.62, wide: 1.2, at: 1.44, ndcX: 0.52, ndcY: 0.02 } : { tall: 2.02, wide: 1.1, at: 1.45, ndcX: 0.5, ndcY: 0.16 };
 const RESULT = () => ({ tall: 1.62, wide: 1.25, at: 1.42, ndcX: -0.04, ndcY: -0.04 });
 
 // ------------------------------------------------------------------ remembering
 
 const key = p => (p.own ? '~' : '') + p.n;
 const byKey = k => k[0] === '~' ? store.get('own', []).find(p => p.n === k.slice(1)) : S.phones.find(p => p.n === k);
-const link = p => '#phone=' + encodeURIComponent(key(p));
+const link = p => '#/phone=' + encodeURIComponent(key(p));          // the slash keeps the browser from jumping to an element of that name
 function memory(p, v) {
   const all = store.get('tune', {}), k = key(p);
   if (!v) return all[k] || {};
@@ -38,7 +38,7 @@ const isMine = p => !!S.mine && key(S.mine) === key(p);
 
 function go(hash) { if (location.hash === hash) return route(); location.hash = hash; if (location.hash !== hash) route(hash); }
 function route(force) {
-  const raw = (typeof force === 'string' ? force : location.hash).slice(1), i = raw.indexOf('='), name = i < 0 ? raw : raw.slice(0, i);
+  const raw = (typeof force === 'string' ? force : location.hash).replace(/^#\/?/, ''), i = raw.indexOf('='), name = i < 0 ? raw : raw.slice(0, i);
   let arg = ''; try { arg = i < 0 ? '' : decodeURIComponent(raw.slice(i + 1)); } catch { /* broken link */ }
   if (name === 'phone') { const p = byKey(arg); if (p) return openPhone(p); }
   if (name === 'lab') return showLab();
@@ -48,7 +48,7 @@ function route(force) {
 function show(v, title) {
   if (S.view === 'home') S.homeY = scrollY;
   if (S.view === 'lab') closeLab();
-  S.job++; S.busy = false; S.stage.stopDrill();
+  S.job++; S.busy = false; S.stage.stopDrill(); $('#toast').classList.remove('on');
   for (const id of ['home', 'phone', 'lab', 'saved']) $('#' + id).hidden = id !== v;
   S.view = v; document.title = title ? title + ' | Zubair Sensi' : 'Zubair Sensi';
   scrollTo(0, v === 'home' ? S.homeY : 0);
@@ -68,7 +68,7 @@ function paintRest() {
   fill($('#rest'),
     recent.length > 0 && h('section', null, h('h2', null, 'Pichhle phone'), h('div', { class: 'list' }, recent.map(p => row(p)))),
     h('section', null, h('h2', null, 'Brand se chuno'), h('div', { class: 'brands' }, BRANDS.map(b => h('button', { type: 'button', onclick: () => { q.value = b; find(); $('#find').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' }); } }, b)))),
-    h('a', { class: 'lab-card', href: '#lab' }, h('h2', { style: { margin: 0 } }, 'Drag Lab'), h('p', null, 'Apna halka drag naapo. Sensitivity tumhare haath ke hisaab se set ho jayegi.'), icon('aim', 40)));
+    h('a', { class: 'lab-card', href: '#/lab' }, h('h2', { style: { margin: 0 } }, 'Drag Lab'), h('p', null, 'Apna halka drag naapo. Sensitivity tumhare haath ke hisaab se set ho jayegi.'), icon('aim', 40)));
 }
 
 const q = $('#q'), results = $('#results');
@@ -159,10 +159,10 @@ function openPhone(p) {
 
   P.stage = h('div', { class: 'stage' }); P.photo = h('div', { class: 'photo', hidden: true }); P.credit = h('p', { class: 'credit' }); P.stamp = h('p', { class: 'stamp', 'aria-hidden': 'true' }, 'HEADSHOT');
   P.thumb = h('div', { class: 'thumb', hidden: true, 'aria-hidden': 'true' }, h('b'), h('span', null, 'Halka drag, 10 mm')); P.tabs = h('div', { class: 'tabs', role: 'group', 'aria-label': 'Picture' }); P.snap = h('button', { type: 'button', class: 'snap', hidden: true, 'aria-label': 'Asli photo dekho', onclick: () => tab('photo') });
-  P.screen = h('div', { class: 'screen' }, P.stage, P.photo, P.snap, P.stamp, P.thumb, h('a', { class: 'round back', href: '#home', 'aria-label': 'Wapas' }, icon('back')), P.tabs);
+  P.screen = h('div', { class: 'screen' }, P.stage, P.photo, P.snap, P.stamp, P.thumb, h('a', { class: 'round back', href: '#/home', 'aria-label': 'Wapas' }, icon('back')), P.tabs);
   P.bar = h('div', { class: 'bar' });
   P.result = h('section', { class: 'result', hidden: true }); P.tune = h('section', { class: 'tune', hidden: true }); P.extra = h('section', { hidden: true });
-  P.facts = h('div', { class: 'table' }); P.level = h('p'); P.about = h('p', { class: 'about' });
+  P.facts = h('div', { class: 'table' }); P.about = h('p', { class: 'about' });
   P.ram = h('div', { class: 'chips ram' });
   const line = [inch(p) && inch(p) + '\u2033', p.h && p.h + ' Hz', (p.c || '').replace('MediaTek ', ''), !p.own && when(p)?.replace(/^(\w{3})\w+/, '$1')].filter(Boolean).join(' · ');
   fill($('#phone'),
@@ -170,7 +170,7 @@ function openPhone(p) {
     h('div', { class: 'body' },
       h('section', { class: 'name' }, h('h1', null, p.n), h('p', null, line)),
       P.result, P.tune,
-      h('section', null, h('div', { class: 'head-row' }, h('h2', null, 'Phone ka analysis'), P.level), p.m?.length > 1 && P.ram, P.facts, P.about),
+      h('section', null, h('h2', { style: { 'margin-bottom': '12px' } }, 'Phone ka analysis'), p.m?.length > 1 && P.ram, P.facts, P.about),
       P.extra,
       h('section', null, h('h2', { style: { 'margin-bottom': '12px' } }, 'Phone ki poori detail'), h('div', { class: 'sheets' }, sheet(p).map(t => h('dl', { class: 'table' }, h('h3', null, t.title), t.rows.map(([a, b, guess]) => h('div', null, h('dt', null, a), h('dd', null, String(b), guess ? h('small', null, 'andaza') : null)))))),
         h('p', { class: 'about' }, p.own ? 'Ye detail tumne khud bhari hai.' : p.id ? ['Source: ', h('a', { href: `https://phonedb.net/index.php?m=device&id=${p.id}`, target: '_blank', rel: 'noopener noreferrer' }, 'PhoneDB'), '. RAM aur storage ke options jagah ke hisaab se alag ho sakte hain.'] : 'Source: phone ke spec pages. Kuch baatein market ke hisaab se alag ho sakti hain.'))));
@@ -188,7 +188,7 @@ function paintRam() {
 }
 
 function paintTabs() {
-  const t = [S.set && ['head', 'Headshot'], ['phone', '3D phone'], S.photo && ['photo', 'Photo']].filter(Boolean);
+  const t = [S.set && ['head', 'Headshot'], ['phone', S.stage.flat ? 'Phone' : '3D phone'], S.photo && ['photo', 'Photo']].filter(Boolean);
   P.tabs.hidden = t.length < 2;
   fill(P.tabs, t.map(([id, name]) => h('button', { type: 'button', 'aria-pressed': S.tab === id ? 'true' : 'false', onclick: () => tab(id) }, name)));
   P.snap.hidden = !(S.photo && S.tab === 'phone');
@@ -196,7 +196,7 @@ function paintTabs() {
 function paintCredit() {
   const p = S.p;
   if (S.tab === 'photo') fill(P.credit, 'Photo: ', h('a', { href: S.photo.page, target: '_blank', rel: 'noopener noreferrer' }, S.photo.by));
-  else if (S.tab === 'phone') fill(P.credit, p.own ? 'Tumhari bhari hui detail se bana model.' : ['3D model asli naap se bana hai, rang aur camera ka design andaza hai. ', !S.photo && h('a', { href: pictures(p), target: '_blank', rel: 'noopener noreferrer' }, 'Asli photo dekho')]);
+  else if (S.tab === 'phone') fill(P.credit, p.own ? 'Tumhari bhari hui detail se bana model.' : [S.stage.flat ? 'Picture asli naap se bani hai. ' : '3D model asli naap se bana hai, rang aur camera ka design andaza hai. ', !S.photo && h('a', { href: pictures(p), target: '_blank', rel: 'noopener noreferrer' }, 'Asli photo dekho')]);
   else fill(P.credit);
 }
 function tab(id) {
@@ -220,12 +220,12 @@ function paintFacts(an, upTo) {
   if (P.an !== an) {
     P.an = an;
     P.rows = an.factors.map(f => h('div', { class: 'fact' }, h('b', null, f.label), h('span', { class: 'v' }, f.value), h('small', null, f.why + (f.guess ? ' (andaza)' : '')), h('span', { class: 'push' }, h('i', { class: f.points < 0 ? 'down' : '', style: { '--n': 0 } }), h('em', null, signed(f.points)))));
-    P.sum = h('div', { class: 'sum' }, h('span', null, `Average phone ${BASE.general}, is phone ka General`), h('b', null, Math.round(an.base.general)));
+    P.level = h('b'); P.sum = h('div', { class: 'sum' }, h('span', null, 'Aim response', P.level), h('span', null, `General (average phone ${BASE.general})`, h('b', null, Math.round(an.base.general))));
     fill(P.facts, h('div', { class: 'key', style: { 'padding-top': '14px' } }, h('span', null, 'Kya dekha'), h('span', { class: 'ends' }, h('span', null, 'kam'), h('span', null, 'zyada'))), P.rows, P.sum);
   }
   P.rows.forEach((r, i) => { const on = i < upTo; if (on && !r.classList.contains('on')) { r.classList.add('on'); $('i', r).style.setProperty('--n', Math.abs(an.factors[i].points) / Math.max(4, ...an.factors.map(f => Math.abs(f.points)))); } });
   P.sum.style.opacity = upTo > P.rows.length ? 1 : 0.35;
-  fill(P.level, upTo > P.rows.length ? ['Aim response ', h('b', null, an.level)] : 'Dekha ja raha hai');
+  P.level.textContent = upTo > P.rows.length ? an.level : '...';
 }
 
 /** Goes over the whole phone. Runs when a phone is opened and again on every refresh. */
@@ -301,9 +301,10 @@ function buildResult() {
   P.said = h('p', { role: 'status' });
   fill(P.tune, h('h2', null, 'Game me khel kar batao'), P.said,
     h('div', { class: 'three' }, [['over', 'Head ke upar gaya'], ['under', 'Chest par ruk gaya'], ['ok', 'Head par laga']].map(([id, t]) => h('button', { type: 'button', onclick: () => correct(id) }, t))),
-    h('a', { class: 'lab-card', href: '#lab', style: { 'margin-top': '8px' } }, h('h3', null, 'Drag Lab me naapo'), h('p', null, 'Apna halka drag naap kar set ko apne haath ke hisaab se karo.'), icon('aim', 40)));
+    h('a', { class: 'lab-card', href: '#/lab', style: { 'margin-top': '8px' } }, h('h3', null, 'Drag Lab me naapo'), h('p', null, 'Apna halka drag naap kar set ko apne haath ke hisaab se karo.'), icon('aim', 40)));
 }
 
+const games = () => { try { return native ? JSON.parse(native.games()) : []; } catch { return []; } };
 const shown = v => S.hundred ? toHundred(v) : v;
 function paintResult(before) {
   const T = TUNINGS[S.ti], w = dragWindow(S.an, S.set), fire = fireButton(S.an);
@@ -320,7 +321,7 @@ function paintResult(before) {
     ['DPI', 'Default, mat badlo'], ['Aim Precision', 'Default'], ['Fire button size', fire + '%'], ['Graphics', 'Smooth'], ['High FPS', S.an.chip >= 38 ? 'High ya Max' : 'Normal, taaki frame na gire'], hz > 60 && ['Phone ki refresh rate', `${hz} Hz`],
   ].filter(Boolean).map(([a, b]) => h('div', null, h('dt', null, a), h('dd', null, b)))),
     h('h3', { style: { margin: '22px 0 8px' } }, 'Kaise lagana hai'), h('ol', { class: 'steps' }, ['Free Fire kholo, Settings me jao.', 'Sensitivity kholo aur upar wale 6 number daalo.', 'Training me chest par aim rakho, FIRE button ko halka upar kheencho aur chhod do.'].map(t => h('li', null, t))),
-    native && h('button', { type: 'button', class: 'btn', style: { 'margin-top': '16px', width: '100%' }, onclick: () => { if (native.game() !== 'ok') toast('Free Fire is phone me nahi mila.'); } }, icon('aim'), h('span', null, 'Free Fire kholo')));
+    games().map(g => h('button', { type: 'button', class: 'btn', style: { 'margin-top': '12px', width: '100%' }, onclick: () => native.play(g.id) }, icon('aim'), h('span', null, g.name + ' kholo'))));
   paintSave();
 }
 
@@ -391,7 +392,7 @@ async function share() {
 function showCard(url, text) {
   const d = $('#own');
   fill(d, h('form', { method: 'dialog' }, h('div', { class: 'head-row' }, h('h2', { id: 'own-title' }, 'Dost ko bhejo'), h('button', { class: 'round', 'aria-label': 'Band karo' }, icon('close'))), h('img', { src: url, alt: `${S.p.n} ki sensitivity ka card`, style: { width: '100%', 'border-radius': '12px', display: 'block' } }),
-    h('div', { style: { display: 'flex', gap: '8px' } }, h('a', { class: 'btn hot', style: { flex: 1 }, href: url, download: 'zubair-sensi.png' }, 'Photo save karo'), h('button', { type: 'button', class: 'btn', style: { flex: 1 }, onclick: async () => { d.close(); toast(await toClipboard(text) ? 'Text copy ho gaya.' : 'Copy nahi hua.'); } }, 'Text copy karo'))));
+    h('div', { style: { display: 'flex', gap: '8px' } }, h('a', { class: 'btn hot', style: { flex: 1 }, href: url, download: 'zubair-sensi.png' }, 'Photo save'), h('button', { type: 'button', class: 'btn', style: { flex: 1 }, onclick: async () => { d.close(); toast(await toClipboard(text) ? 'Text copy ho gaya.' : 'Copy nahi hua.'); } }, 'Text copy'))));
   if (!d.open) d.showModal(); d.scrollTop = 0; d.addEventListener('close', () => URL.revokeObjectURL(url), { once: true });
 }
 
@@ -400,7 +401,7 @@ const sameSet = x => x.k === key(S.p) && SLIDERS.every(s => x.set[s.id] === S.se
 function paintSave() { const on = saved().some(sameSet); fill(P.save, icon(on ? 'check' : 'save', 20), h('span', { style: { 'margin-left': '8px' } }, on ? 'Saved' : 'Save')); P.save.setAttribute('aria-pressed', on); }
 function save() {
   const all = saved(), i = all.findIndex(sameSet);
-  if (i >= 0) { all.splice(i, 1); toast('Saved se hata diya.'); } else { all.unshift({ k: key(S.p), n: S.p.n, ti: S.ti, st: S.st, ram: S.ram, set: S.set, at: Date.now() }); toast('Save ho gaya.', ['Dekho', () => go('#saved')]); }
+  if (i >= 0) { all.splice(i, 1); toast('Saved se hata diya.'); } else { all.unshift({ k: key(S.p), n: S.p.n, ti: S.ti, st: S.st, ram: S.ram, set: S.set, at: Date.now() }); toast('Save ho gaya.', ['Dekho', () => go('#/saved')]); }
   store.set('saved', all.slice(0, 60)); paintSave();
 }
 
@@ -411,7 +412,7 @@ function showSaved() {
     const p = byKey(x.k), T = TUNINGS[x.ti] || TUNINGS[0];
     return h('div', { class: 'item' }, h('button', { type: 'button', class: 'row', onclick: () => { if (!p) return toast('Ye phone ab list me nahi hai.'); memory(p, { ti: x.ti, st: x.st, ram: x.ram, made: true }); S.p = null; go(link(p)); } }, h('span', { class: 'slot' }, mini(p || {})), h('span', null, h('b', null, x.n), h('small', null, `${T.name}, ${new Date(x.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })}`), h('span', { class: 'six' }, SLIDERS.map(s => shown(x.set[s.id])).join('  ')))),
       h('button', { type: 'button', class: 'round', 'aria-label': `${x.n} hatao`, onclick: () => { const now = saved(); store.set('saved', now.filter(y => y.at !== x.at)); showSaved(); toast('Hata diya.', ['Wapas lao', () => { store.set('saved', now); showSaved(); }]); } }, icon('trash')));
-  })) : h('div', { class: 'empty' }, h('p', null, 'Abhi koi set save nahi hai. Phone chuno, sensitivity banao aur Save dabao.'), h('a', { class: 'btn hot', href: '#home' }, 'Phone chuno')),
+  })) : h('div', { class: 'empty' }, h('p', null, 'Abhi koi set save nahi hai. Phone chuno, sensitivity banao aur Save dabao.'), h('a', { class: 'btn hot', href: '#/home' }, 'Phone chuno')),
     all.length > 0 && h('p', { class: 'about' }, 'Number is order me hain: ' + SLIDERS.map(s => s.name).join(', ') + '.'));
 }
 
@@ -423,7 +424,7 @@ function showLab() {
   openLab($('#lab'), {
     stage: S.stage, phone: p, mine: S.mine, an: p ? analyse(p, { ram: memory(p).ram, live: isMine(p) ? S.live : null }) : analyse({}), state: p ? { ...FRESH, ...memory(p).st } : { ...FRESH }, tuning: p ? TUNINGS[memory(p).ti || 0] : TUNINGS[0],
     onTouch: hz => { S.touch = hz; },
-    onApply: st => { if (!p) { toast('Pehle apna phone chuno.'); return go('#home'); } const m = memory(p); memory(p, { ti: m.ti || 0, ram: m.ram || null, st, made: true }); S.p = null; go(link(p)); },
+    onApply: st => { if (!p) { toast('Pehle apna phone chuno.'); return go('#/home'); } const m = memory(p); memory(p, { ti: m.ti || 0, ram: m.ram || null, st, made: true }); S.p = null; go(link(p)); },
   });
 }
 
@@ -442,23 +443,23 @@ async function makeStage() {
 }
 
 async function opening(stage, data) {
-  const o = $('#opening'), end = () => { o.classList.add('gone'); };
+  const o = $('#opening'); let ready = false; data.then(() => { ready = true; }, () => {});
   const flat = stage.flat || calm();
   let skip; const tapped = new Promise(r => { skip = r; }), tap = () => skip(); o.addEventListener('pointerdown', tap); addEventListener('keydown', tap);
   sound.wake();
-  let at = { x: innerWidth / 2, y: innerHeight * 0.42 };
+  const at = { x: innerWidth / 2, y: innerHeight / 2 };
   if (flat) { o.classList.add('flat', 'play'); await Promise.race([wait(calm() ? 1300 : 1900), tapped]); }
   else {
     stage.mount($('#opening-stage')); o.classList.add('play');
-    const run = stage.opening({ onthud: i => { sound.thud(i); buzz(8); }, onshot: () => { sound.shot(); sound.ring(); buzz(40); } });
-    tapped.then(() => run.skip()); await run;
+    const run = stage.opening({ onthud: i => { sound.thud(i); buzz(8); }, onshot: () => { sound.shot(); sound.ring(); buzz(40); }, onstep: t => o.classList.toggle('line', t > 2.45 && t < 3.3) });
+    tapped.then(() => run.skip()); $('#opening-stage').append(await run); o.classList.remove('line');
   }
-  $('#load').style.opacity = 1; await data;             // slow internet: the list may still be on its way
+  if (!ready) { o.classList.add('late'); await data; }   // slow internet: the list may still be on its way
   removeEventListener('keydown', tap);
   // the home page opens out of the crosshair
   const shell = $('#shell'); route(); document.body.classList.remove('boot'); shell.style.zIndex = 60;
   if (!flat && shell.animate) { const R = Math.hypot(innerWidth, innerHeight); await shell.animate([{ clipPath: `circle(0px at ${at.x}px ${at.y}px)` }, { clipPath: `circle(${R}px at ${at.x}px ${at.y}px)` }], { duration: 620, easing: 'cubic-bezier(.45, 0, .2, 1)' }).finished.catch(() => {}); }
-  shell.style.zIndex = ''; end(); o.remove();
+  shell.style.zIndex = ''; o.remove();
 }
 
 async function start() {
@@ -469,7 +470,7 @@ async function start() {
   const fonts = Promise.race([Promise.all(['600 40px Teko', '400 16px Mukta'].map(f => document.fonts.load(f))), wait(2500)]).catch(() => {});
   data.catch(() => {});
   [S.stage] = await Promise.all([makeStage(), fonts]);
-  window.zsUp = true;
+  window.zsUp = true; history.scrollRestoration = 'manual';
   const known = data.then(async () => {
     const last = store.get('mine'); if (last) { S.mine = byKey(last) || null; }
     if (!S.mine) { const r = await whoAmI(S.phones, S.index).catch(() => ({})); if (r.phone) S.mine = r.phone; }
@@ -478,15 +479,15 @@ async function start() {
   known.catch(() => {});
   try {
     // a reload on a phone's page means "look at my phone again": no opening, straight to the next set
-    const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload' && /^#phone=/.test(location.hash);
+    const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload' && /^#\/?phone=/.test(location.hash);
     if (reload) {
-      await known; const p = byKey(decodeURIComponent(location.hash.slice(7))), m = p && memory(p);
+      await known; const p = byKey(decodeURIComponent(location.hash.slice(location.hash.indexOf('=') + 1))), m = p && memory(p);
       if (m?.made) memory(p, { ...m, ti: ((m.ti || 0) + 1) % TUNINGS.length });
       route(); document.body.classList.remove('boot'); $('#opening').remove();
     } else { await Promise.race([data, wait(1500)]); await opening(S.stage, known); }
     addEventListener('hashchange', () => route());
   } catch (e) {
-    console.error(e); $('#load').style.opacity = 1; $('#load').textContent = 'Phone list nahi khuli. Internet dekho aur app dobara kholo.'; document.body.classList.add('stuck');
+    console.error(e); $('#load').textContent = 'Phone list nahi khuli. Internet dekho aur app dobara kholo.'; document.body.classList.add('stuck');
   }
 }
 window.zs = S;

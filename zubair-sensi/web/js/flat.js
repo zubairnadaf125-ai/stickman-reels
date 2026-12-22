@@ -20,7 +20,7 @@ export class Flat {
   mount(box) { this.box = box; box.prepend(this.el); }
   loop() { if (this.id) return; let last = performance.now(); const f = t => { const dt = Math.min(0.05, (t - last) / 1000); last = t; for (const x of [...this.tasks]) x(dt); this.id = this.tasks.length ? requestAnimationFrame(f) : 0; }; this.id = requestAnimationFrame(f); }
   tween(sec, fn) { let t = 0; return new Promise(done => { const s = dt => { t += dt; const k = Math.min(1, t / sec); fn(k, t); if (k >= 1) { this.tasks = this.tasks.filter(x => x !== s); done(); } }; this.tasks.push(s); this.loop(); }); }
-  showRange(framing) { const f = framing(1.2); this.view = 'range'; this.el.replaceChildren(this.range); this.range.setAttribute('viewBox', f.ndcX > 0.1 ? '-150 -95 220 170' : '-90 -98 180 160'); }
+  showRange(framing) { const f = framing(1.2); this.view = 'range'; this.el.replaceChildren(this.range); this.range.setAttribute('viewBox', f.ndcX > 0.1 ? '-150 -95 220 170' : '-95 -125 190 190'); }
   rise() { return this.tween(0.5, k => { this.figure.style.opacity = k; }); }
   drill({ y = 1, from = 0.7, every = 4.6, ondrag, onshot } = {}) {
     this.stopDrill(); let t = from, shot = false;

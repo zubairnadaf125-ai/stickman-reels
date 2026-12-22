@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Builds the Android app without Android Studio or Gradle.
+#   ANDROID_JAR=/path/android-all.jar KEYSTORE=/path/zubair-sensi.jks KEYSTORE_PASS=... android/build.sh out.apk
+# ANDROID_JAR: org.robolectric:android-all 13 from Maven (aapt2 of Debian cannot read newer ones), or android.jar of an SDK with a newer aapt2.
+# KEYSTORE:    keep this file outside the repo. An update only installs over the old app when it is signed with the same key.
+# Debian/Ubuntu: apt-get install aapt2 dalvik-exchange zipalign apksigner zip openjdk-21-jdk-headless
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"; root="$(dirname "$here")"; out="$(realpath -m "${1:-$root/ZubairSensi.apk}")"
+: "${ANDROID_JAR:?}" "${KEYSTORE:?}" "${KEYSTORE_PASS:?}"
+b="$(mktemp -d)"; trap 'rm -rf "$b"' EXIT
+mkdir -p "$b/assets" "$b/gen" "$b/classes"
+cp -r "$root/web" "$b/assets/web"
+aapt2 compile --dir "$here/res" -o "$b/res.zip"
+aapt2 link -o "$b/app.apk" -I "$ANDROID_JAR" --manifest "$here/AndroidManifest.xml" --java "$b/gen" -A "$b/assets" --min-sdk-version 24 --target-sdk-version 34 "$b/res.zip"
+javac --release 8 -Xlint:-options -nowarn -encoding UTF-8 -cp "$ANDROID_JAR" -d "$b/classes" $(find "$here/src" "$b/gen" -name '*.java')
+dalvik-exchange --dex --min-sdk-version=24 --output="$b/classes.dex" "$b/classes"
+(cd "$b" && zip -q -9 app.apk classes.dex)
+zipalign -f 4 "$b/app.apk" "$b/aligned.apk"
+KEYSTORE_PASS="$KEYSTORE_PASS" apksigner sign --ks "$KEYSTORE" --ks-pass env:KEYSTORE_PASS --min-sdk-version 24 --out "$out" "$b/aligned.apk"
+rm -f "$out.idsig"
+apksigner verify --min-sdk-version 24 "$out" && ls -la "$out"
