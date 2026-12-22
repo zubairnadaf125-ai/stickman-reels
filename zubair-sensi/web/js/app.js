@@ -387,13 +387,20 @@ async function share() {
     if (native) { native.share(c.toDataURL('image/png').split(',')[1], text); return; }
     const blob = await new Promise(r => c.toBlob(r, 'image/png')), file = new File([blob], 'zubair-sensi.png', { type: 'image/png' });
     if (navigator.canShare?.({ files: [file] })) try { await navigator.share({ files: [file], text }); return; } catch (e) { if (e.name === 'AbortError') return; }
-    showCard(URL.createObjectURL(blob), text);
+    showCard(blob, text);
   } catch { toast('Card nahi bana. Copy button se text bhej do.'); } finally { sharing = false; }
 }
-function showCard(url, text) {
-  const d = $('#own');
+// The preview on claude.ai blocks normal downloads and offers its own way to save a file. Elsewhere this is null.
+const saver = window.claude?.use ? window.claude.use('downloads').catch(() => null) : null;
+function showCard(blob, text) {
+  const d = $('#own'), url = URL.createObjectURL(blob), name = 'zubair-sensi.png', note = h('p', { class: 'about', role: 'status', hidden: true, style: { margin: 0 } });
+  const viaClaude = async () => {
+    try { const s = await Promise.race([saver, wait(2000)]); await s.save({ filename: name, data: blob }); d.close(); toast('Photo save ho gayi.'); }
+    catch (e) { if (e?.code === 'declined') return; note.hidden = false; note.textContent = 'Yahan save nahi hua. Photo ko daba kar rakho aur save karo.'; }
+  };
+  const style = { flex: 1 };
   fill(d, h('form', { method: 'dialog' }, h('div', { class: 'head-row' }, h('h2', { id: 'own-title' }, 'Dost ko bhejo'), h('button', { class: 'round', 'aria-label': 'Band karo' }, icon('close'))), h('img', { src: url, alt: `${S.p.n} ki sensitivity ka card`, style: { width: '100%', 'border-radius': '12px', display: 'block' } }),
-    h('div', { style: { display: 'flex', gap: '8px' } }, h('a', { class: 'btn hot', style: { flex: 1 }, href: url, download: 'zubair-sensi.png' }, 'Photo save'), h('button', { type: 'button', class: 'btn', style: { flex: 1 }, onclick: async () => { d.close(); toast(await toClipboard(text) ? 'Text copy ho gaya.' : 'Copy nahi hua.'); } }, 'Text copy'))));
+    h('div', { style: { display: 'flex', gap: '8px' } }, saver ? h('button', { type: 'button', class: 'btn hot', style, onclick: viaClaude }, 'Photo save') : h('a', { class: 'btn hot', style, href: url, download: name }, 'Photo save'), h('button', { type: 'button', class: 'btn', style, onclick: async () => { d.close(); toast(await toClipboard(text) ? 'Text copy ho gaya.' : 'Copy nahi hua.'); } }, 'Text copy')), note));
   if (!d.open) d.showModal(); d.scrollTop = 0; d.addEventListener('close', () => URL.revokeObjectURL(url), { once: true });
 }
 
