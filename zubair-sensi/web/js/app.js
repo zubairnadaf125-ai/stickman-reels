@@ -120,7 +120,7 @@ $('#mine').addEventListener('click', async () => {
   hint.hidden = false;
   if (r.name) { hint.textContent = `Phone ka model ${r.name} hai, par list me nahi mila.`; askOwn(guessOwn(r)); } else { hint.textContent = 'Ye browser phone ka naam nahi batata. Upar naam likho.'; q.focus(); }
 });
-function setMine(p) { S.mine = p; store.set('mine', key(p)); paintMine(); }
+function setMine(p) { S.mine = p; store.set('mine', key(p)); $('#mine-hint').hidden = true; paintMine(); }
 const guessOwn = r => { const f = r.facts || {}; return { n: r.name || '', s: f.inch, h: f.hz, r: f.w && f.h ? `${f.w}x${f.h}` : null, m: f.ram, mine: true }; };
 
 // ---- details typed in by hand
