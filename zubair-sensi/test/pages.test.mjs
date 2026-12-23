@@ -48,3 +48,7 @@ test('nothing on the page suggests changing the DPI', () => {
   const all = readdirSync(new URL('js/', web)).map(f => read('js/' + f)).join('\n') + read('index.html');
   for (const [m] of all.matchAll(/[^\n]{0,40}DPI[^\n]{0,60}/g)) assert.ok(/default|Default|never part|DPI is/i.test(m), m);
 });
+test('the version on the pages is the version of the app', () => {
+  const v = readFileSync(new URL('../android/AndroidManifest.xml', import.meta.url), 'utf8').match(/versionName="([\d.]+)"/)[1], html = read('index.html');
+  assert.equal(html.match(/id="version">Version ([\d.]+)</)[1], v); assert.ok(html.includes(`App creator, version ${v}<`));
+});

@@ -39,7 +39,7 @@ function numbers() {
   if (S.pin && (S.pin.ti !== S.ti || S.pin.ram !== S.ram)) S.pin = null;
   return S.pin ? S.pin.set : build(S.an, id);
 }
-const ramOf = p => S.ram || (isMine(p) && S.ownRam) || null;
+const ramOf = p => S.ram || (isMine(p) && p.m?.includes(S.ownRam) && S.ownRam) || null;
 const isMine = p => !!S.mine && key(S.mine) === key(p);
 
 // ------------------------------------------------------------------ pages
@@ -202,7 +202,9 @@ function paintTabs() {
   P.snap.hidden = !(S.photo && S.tab === 'phone');
 }
 function paintCredit() {
-  const p = S.p;
+  // hidden, not emptied: if the page moved here, a tap on an option at that moment would miss it
+  const p = S.p; P.credit.style.visibility = S.tab === 'head' ? 'hidden' : '';
+  if (S.tab === 'head' && P.credit.firstChild) return;
   if (S.tab === 'photo') fill(P.credit, 'Photo: ', h('a', { href: S.photo.page, target: '_blank', rel: 'noopener noreferrer' }, S.photo.by));
   else if (S.tab === 'phone') fill(P.credit, p.own ? 'Tumhari bhari hui detail se bana model.' : [S.stage.flat ? 'Picture asli naap se bani hai. ' : '3D model asli naap se bana hai, rang aur camera ka design andaza hai. ', !S.photo && h('a', { href: pictures(p), target: '_blank', rel: 'noopener noreferrer' }, 'Asli photo dekho')]);
   else fill(P.credit);
@@ -296,7 +298,10 @@ function pick(i) {
 function generate({ quiet = false } = {}) {
   if (!S.an) { S.want = true; return; }
   const before = S.set;
-  S.set = numbers(); S.want = false; keep();
+  S.set = numbers(); S.want = false;
+  // from here on this phone keeps this RAM, so the numbers cannot move later
+  if (!S.ram && S.p.m?.includes(S.an.ram)) { S.ram = S.an.ram; if (S.pin) S.pin.ram = S.ram; }
+  keep();
   P.result.classList.remove('wait'); if (P.result.hidden) buildResult();
   P.result.hidden = P.extra.hidden = false;
   paintResult(before); paintBar();
