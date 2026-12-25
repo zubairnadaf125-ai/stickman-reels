@@ -347,8 +347,8 @@ dl.table > div { display: flex; justify-content: space-between; gap: 18px; paddi
 /* the arena behind is bright, so writing on top of it gets a shade */
 .opening .stage::after { content: ''; position: absolute; inset: 0 0 auto; height: 190px; background: linear-gradient(rgba(9, 6, 21, .94) 45%, rgba(9, 6, 21, 0)); pointer-events: none; }
 .opening .stage::after { height: 130px; }
-.kind { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
-.kind button { min-height: 54px; padding: 4px 8px 0; border: 2px solid transparent; border-radius: 12px; background: var(--panel2); font: 600 21px/1 var(--show); }
+.kind { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 18px; }
+.kind button { min-height: 54px; padding: 4px 8px 0; border: 2px solid transparent; border-radius: 12px; background: var(--panel2); font: 600 20px/1 var(--show); }
 .kind button[aria-checked=true] { border-color: var(--hot2); color: var(--hot2); }
 .kind button .ic { vertical-align: -3px; margin-right: 6px; }
 .price { margin: 0; } .price b { font: 700 40px/1 var(--show); color: var(--hot2); }

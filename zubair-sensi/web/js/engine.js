@@ -5,9 +5,16 @@
 // How far the aim moves for those 10 mm depends on the phone, so every fact about the phone adds or removes
 // points from the numbers that work on an average phone (6.6 inch, 1080x2400, 90 Hz, mid-range chip).
 // Screen DPI is never part of the result: the phone stays on its default.
+//
+// Safety: nobody drags exactly 10 mm every time and some facts are estimates. A drag that is off should rather stop
+// below the head than fly over it, so all aim numbers are lowered until a drag DRIFT longer than usual (2.4 standard
+// deviations) still ends inside the head. More estimates mean a bigger margin. These spreads are assumptions, not measurements.
 
 export const MAX = 200;                       // Free Fire sliders go from 0 to 200
 export const LIGHT_DRAG = 10;                 // mm
+/** Heights on the target in the unit "chest to head centre = 1". */
+export const HEAD = { low: 0.71, high: 1.29 };
+const DRIFT = 0.13, GUESS = { touch: 0.05, hz: 0.05, ppi: 0.04 }, POWER = 1.15;
 export const BASE = { general: 184, red: 176, x2: 162, x4: 144, sniper: 90, free: 124 };
 
 export const SLIDERS = [
@@ -19,11 +26,12 @@ export const SLIDERS = [
   { id: 'free', name: 'Free Look', use: 'Sirf dekhna' },
 ];
 
-// The two kinds of set. The same phone, RAM and kind always give the same numbers, however often the player refreshes.
+// The kinds of set, in the order of the buttons. The same phone, RAM and kind always give the same numbers, however often the player refreshes.
 // Numbers are percent of the phone's own base.
 export const TUNINGS = [
   { id: 'head', name: 'Only Headshot', what: 'Halka sa drag, seedha head.', d: {} },
-  { id: 'long', name: 'Long Range Headshot', what: 'Door ke dushman, chhota head.', d: { general: -1, red: -1.6, x2: 2.6, x4: 4.2, sniper: 6 } },
+  { id: 'mid', name: 'Mid Range Headshot', what: 'Beech ki doori, 2x scope ke liye.', d: { general: -0.5, red: -0.8, x2: 3, x4: 1.6, sniper: 2 } },
+  { id: 'long', name: 'Long Range Headshot', what: 'Door ke dushman, chhota head.', paid: true, d: { general: -1, red: -1.6, x2: 2.6, x4: 4.2, sniper: 6 } },
 ];
 
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -102,8 +110,17 @@ export function analyse(p, { ram = null } = {}) {
   const quick = clamp(-(f[2].points + f[3].points + f[4].points) / 11, -1, 1);
   const response = Math.round(clamp(62 + quick * 34 - Math.max(0, total) * 0.4, 12, 98));
   const base = shape(BASE.general + total, quick);
-  return { factors: f, total: Math.round(total * 10) / 10, quick, response, level: level(response), base, hz, touch, ppi, size, ram: gb, chip };
+  const safe = margin(f.filter(x => x.guess).map(x => x.id));
+  add('safe', 'Safety', `${Math.round((1 - safe) * 100)}% kam`, base.general * (safe - 1), 'Drag thoda lamba ho jaye tab bhi aim head ke upar na jaye');
+  return { safe, factors: f, total: Math.round(total * 10) / 10, quick, response, level: level(response), base, hz, touch, ppi, size, ram: gb, chip };
 }
+
+/** How much of the exact numbers is kept, see "Safety" at the top. */
+function margin(guessed) {
+  const spread = Math.hypot(DRIFT, ...guessed.map(id => GUESS[id] || 0));
+  return Math.min(1, HEAD.high * Math.exp(-2.4 * spread)) ** (1 / POWER);
+}
+export const AVERAGE = Math.round(BASE.general * margin(['touch']));      // General of an average phone, as shown to the player
 
 const level = r => r >= 84 ? 'Bahut tez' : r >= 66 ? 'Tez' : r >= 46 ? 'Normal' : 'Dheema';
 
@@ -125,7 +142,7 @@ export function build(an, tuning) {
   const t = TUNINGS.find(x => x.id === tuning) || TUNINGS[0];
   const out = {};
   for (const { id } of SLIDERS)
-    out[id] = Math.round(clamp(an.base[id] * (1 + (t.d[id] || 0) / 100), 1, MAX));
+    out[id] = Math.round(clamp(an.base[id] * (id === 'free' ? 1 : an.safe) * (1 + (t.d[id] || 0) / 100), 1, MAX));
   // a stronger scope never gets a higher number than a weaker one
   out.red = Math.min(out.red, out.general - (out.general > 20 ? 2 : 0));
   out.x2 = Math.min(out.x2, out.red - 4);
@@ -142,12 +159,9 @@ export const fireButton = an => Math.round(clamp(50 - (an.size - 6.6) * 9, 42, 5
 
 // ------------------------------------------------------------------ where the aim ends up
 
-/** Heights on the target in the unit "chest to head centre = 1". */
-export const HEAD = { low: 0.71, high: 1.29 };
-
 /** Where the aim stops after a drag of so many mm with these numbers (0 = chest, 1 = middle of the head). */
 export function landing(an, set, mm = LIGHT_DRAG, scope = 'red') {
-  return mm / LIGHT_DRAG * (set[scope] / an.base[scope]) ** 1.15;
+  return mm / LIGHT_DRAG * (set[scope] / an.base[scope]) ** POWER;
 }
 
 export const verdict = y => y > HEAD.high ? 'over' : y < HEAD.low ? 'under' : 'head';

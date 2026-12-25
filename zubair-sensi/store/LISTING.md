@@ -12,7 +12,7 @@ Sensi X Esports works out headshot sensitivity values for your own phone. Type t
 • 8,100+ phones: screen, chip, RAM, battery, camera and more, with a 3D model
 • Six values: General, Red Dot, 2x, 4x, Sniper and Free Look
 • Always on default DPI, nothing to change on your phone
-• Two choices: Only Headshot and Long Range Headshot
+• Three choices: Only Headshot, Mid Range Headshot and Long Range Headshot
 • Same phone, same numbers: refreshing never changes them
 • Save sets, copy them or share them as a picture
 • No account and no ads

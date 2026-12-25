@@ -2,7 +2,7 @@
 import { $, $$, h, fill, icon, mini, toast, count, calm } from './dom.js';
 import { store } from './store.js';
 import { buildIndex, byName, search } from './search.js';
-import { SLIDERS, TUNINGS, MAX, analyse, build, landing, dragWindow, toHundred, fireButton, signed, BASE } from './engine.js';
+import { SLIDERS, TUNINGS, MAX, analyse, build, landing, dragWindow, toHundred, fireButton, signed, AVERAGE } from './engine.js';
 import { brief, sheet, when, inch } from './fmt.js';
 import { on as paid, member, till, owner, start as startMember } from './member.js';
 import { openPay } from './pay.js';
@@ -32,7 +32,9 @@ function memory(p, v) {
   for (const old of Object.keys(all).slice(0, -40)) delete all[old];
   store.set('sets', all);
 }
-const keep = () => memory(S.p, { ti: S.ti, ram: S.ram, made: !!S.set, pin: S.pin });
+/** Up to version 2.2 there were two kinds of set, the second one was Long Range. */
+const kindOf = x => x.v === 3 ? x.ti || 0 : x.ti === 1 ? 2 : 0;
+const keep = () => memory(S.p, { v: 3, ti: S.ti, ram: S.ram, made: !!S.set, pin: S.pin });
 /** The six numbers for what is chosen now. S.pin is the saved set the page was opened from, until another style or RAM is chosen. */
 function numbers() {
   const id = TUNINGS[S.ti].id;
@@ -160,8 +162,9 @@ function openPhone(p) {
   if (again) return;
   show('phone', p.n);
   const m = memory(p);
-  if (m.ti && !member()) { m.ti = 0; m.pin = null; }
-  Object.assign(S, { p, an: null, set: null, ti: m.ti || 0, ram: m.ram && p.m?.includes(m.ram) ? m.ram : null, pin: m.pin || null, want: false, photo: null });
+  let ti = kindOf(m), pin = m.pin && { ...m.pin, ti };
+  if (TUNINGS[ti].paid && !member()) { ti = 0; pin = null; }
+  Object.assign(S, { p, an: null, set: null, ti, ram: m.ram && p.m?.includes(m.ram) ? m.ram : null, pin: pin || null, want: false, photo: null });
   store.set('recent', [key(p), ...store.get('recent', []).filter(k => k !== key(p))].slice(0, 6)); store.set('last', key(p));
 
   P.stage = h('div', { class: 'stage' }); P.photo = h('div', { class: 'photo', hidden: true }); P.credit = h('p', { class: 'credit' }); P.stamp = h('p', { class: 'stamp', 'aria-hidden': 'true' }, 'HEADSHOT');
@@ -230,10 +233,10 @@ function paintFacts(an, upTo) {
   if (P.an !== an) {
     P.an = an;
     P.rows = an.factors.map(f => h('div', { class: 'fact' }, h('b', null, f.label), h('span', { class: 'v' }, f.value), h('small', null, f.why + (f.guess ? ' (andaza)' : '')), h('span', { class: 'push' }, h('i', { class: f.points < 0 ? 'down' : '', style: { '--n': 0 } }), h('em', null, signed(f.points)))));
-    P.level = h('b'); P.sum = h('div', { class: 'sum' }, h('span', null, 'Aim response', P.level), h('span', null, `General (average phone ${BASE.general})`, h('b', null, Math.round(an.base.general))));
+    P.level = h('b'); P.sum = h('div', { class: 'sum' }, h('span', null, 'Aim response', P.level), h('span', null, `General (average phone ${AVERAGE})`, h('b', null, build(an, 'head').general)));
     fill(P.facts, h('div', { class: 'key', style: { 'padding-top': '14px' } }, h('span', null, 'Kya dekha'), h('span', { class: 'ends' }, h('span', null, 'kam'), h('span', null, 'zyada'))), P.rows, P.sum);
   }
-  P.rows.forEach((r, i) => { const on = i < upTo; if (on && !r.classList.contains('on')) { r.classList.add('on'); $('i', r).style.setProperty('--n', Math.abs(an.factors[i].points) / Math.max(4, ...an.factors.map(f => Math.abs(f.points)))); } });
+  P.rows.forEach((r, i) => { const on = i < upTo; if (on && !r.classList.contains('on')) { r.classList.add('on'); $('i', r).style.setProperty('--n', Math.min(1, Math.abs(an.factors[i].points) / Math.max(4, ...an.factors.filter(f => f.id !== 'safe').map(f => Math.abs(f.points))))); } });
   P.sum.style.opacity = upTo > P.rows.length ? 1 : 0.35;
   P.level.textContent = upTo > P.rows.length ? an.level : '...';
 }
@@ -284,12 +287,12 @@ function paintProgress() {
 // ---- the numbers
 
 function paintKind() {
-  $$('button', P.kind).forEach((b, i) => { const shut = i === 1 && !member(); b.setAttribute('aria-checked', i === S.ti ? 'true' : 'false'); fill(b, shut && icon('lock', 18), TUNINGS[i].name, shut && h('span', { class: 'vh' }, ' (membership)')); });
+  $$('button', P.kind).forEach((b, i) => { const shut = TUNINGS[i].paid && !member(); b.setAttribute('aria-checked', i === S.ti ? 'true' : 'false'); fill(b, shut && icon('lock', 18), TUNINGS[i].name, shut && h('span', { class: 'vh' }, ' (membership)')); });
 }
 const membership = () => openPay({ copy: toClipboard, done: () => { if (P.kind) paintKind(); paintPlan(); } });
 function paintPlan() { const b = $('#plan'); b.hidden = !paid; if (paid) document.body.classList.add('paid'), fill(b, owner() ? 'Owner' : till() && member() ? 'Member' : 'Membership'); }
 function pick(i) {
-  if (i === 1 && !member()) return membership();
+  if (TUNINGS[i].paid && !member()) return membership();
   if (i === S.ti) return;
   S.ti = i; paintKind(); sound.tick(); buzz(8);
   if (S.set && !S.busy) { S.set = null; generate({ quiet: true }); } else keep();
@@ -417,7 +420,7 @@ const sameSet = x => x.k === key(S.p) && SLIDERS.every(s => x.set[s.id] === S.se
 function paintSave() { const on = saved().some(sameSet); fill(P.save, icon(on ? 'check' : 'save', 20), h('span', { style: { 'margin-left': '8px' } }, on ? 'Saved' : 'Save')); P.save.setAttribute('aria-pressed', on); }
 function save() {
   const all = saved(), i = all.findIndex(sameSet);
-  if (i >= 0) { all.splice(i, 1); toast('Saved se hata diya.'); } else { all.unshift({ k: key(S.p), n: S.p.n, v: 2, ti: S.ti, ram: S.ram, set: S.set, at: Date.now() }); toast('Save ho gaya.', ['Dekho', () => go('#/saved')]); }
+  if (i >= 0) { all.splice(i, 1); toast('Saved se hata diya.'); } else { all.unshift({ k: key(S.p), n: S.p.n, v: 3, ti: S.ti, ram: S.ram, set: S.set, at: Date.now() }); toast('Save ho gaya.', ['Dekho', () => go('#/saved')]); }
   store.set('saved', all.slice(0, 60)); paintSave();
 }
 
@@ -425,8 +428,8 @@ function showSaved() {
   show('saved', 'Saved');
   const all = saved(), root = $('#saved');
   fill(root, h('h1', null, 'Saved sensitivity'), all.length ? h('div', { class: 'list' }, all.map(x => {
-    const p = byKey(x.k), ti = x.v === 2 ? x.ti : 0, T = TUNINGS[ti];
-    return h('div', { class: 'item' }, h('button', { type: 'button', class: 'row', onclick: () => { if (!p) return toast('Ye phone ab list me nahi hai.'); memory(p, { ti, ram: x.ram, made: true, pin: { ti, ram: x.ram, set: x.set } }); S.p = null; go(link(p)); } }, h('span', { class: 'slot' }, mini(p || {})), h('span', null, h('b', null, x.n), h('small', null, `${T.name}, ${new Date(x.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })}`), h('span', { class: 'six' }, SLIDERS.map(s => shown(x.set[s.id])).join('  ')))),
+    const p = byKey(x.k), ti = x.v >= 2 ? kindOf(x) : 0, T = TUNINGS[ti];
+    return h('div', { class: 'item' }, h('button', { type: 'button', class: 'row', onclick: () => { if (!p) return toast('Ye phone ab list me nahi hai.'); memory(p, { v: 3, ti, ram: x.ram, made: true, pin: { ti, ram: x.ram, set: x.set } }); S.p = null; go(link(p)); } }, h('span', { class: 'slot' }, mini(p || {})), h('span', null, h('b', null, x.n), h('small', null, `${T.name}, ${new Date(x.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })}`), h('span', { class: 'six' }, SLIDERS.map(s => shown(x.set[s.id])).join('  ')))),
       h('button', { type: 'button', class: 'round', 'aria-label': `${x.n} hatao`, onclick: () => { const now = saved(); store.set('saved', now.filter(y => y.at !== x.at)); showSaved(); toast('Hata diya.', ['Wapas lao', () => { store.set('saved', now); showSaved(); }]); } }, icon('trash')));
   })) : h('div', { class: 'empty' }, h('p', null, 'Abhi koi set save nahi hai. Phone chuno, sensitivity banao aur Save dabao.'), h('a', { class: 'btn hot', href: '#/home' }, 'Phone chuno')),
     all.length > 0 && h('p', { class: 'about' }, 'Number is order me hain: ' + SLIDERS.map(s => s.name).join(', ') + '.'));
